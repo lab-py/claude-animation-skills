@@ -1,6 +1,6 @@
 GOLDSBORO — 1961 | audio loudness report
 =========================================
-Final mix: -16.03 LUFS integrated, -1.89 dBTP true peak, LRA 6.8 LU
+Final mix: -16.03 LUFS integrated, -1.89 dBTP true peak, LRA 7.0 LU
 Target: -16 LUFS integrated (online video), true peak <= -1.5 dBTP
 Format: 48 kHz stereo, 24-bit WAV, 115.0 s
 
@@ -15,6 +15,6 @@ Layer roles (pre-duck, see loudness_report.json):
 
 Ducking: music gain 0.45 while narration is active (about -6.9 dB);
 aircraft/wind/radio reduced further; music always below narration.
-Silence before the word SAFE: 67.66-68.15 s, max RMS -179.2 dBFS; SAFE spoken at 68.186 s.
+No pause before SAFE: the sentence runs straight into 'SAFE position.' (SAFE spoken at 67.736 s).
 Brief silence after 'Neither weapon detonated.': 81.07-81.42 s, max RMS -61.5 dBFS.
-Master chain: volume + alimiter(0.80, attack 5 ms, release 80 ms) via ffmpeg; final gain +2.05 dB
+Master chain: volume + alimiter(0.80, attack 5 ms, release 80 ms) via ffmpeg; final gain +2.06 dB

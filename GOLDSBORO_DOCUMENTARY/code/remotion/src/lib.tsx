@@ -7,6 +7,9 @@ export const WIDTH = timing.width;
 export const HEIGHT = timing.height;
 export const DURATION = timing.duration;
 export const MARKS = timing.marks;
+export type ChunkTime = {start: number; end: number; duration: number};
+/** Real speech timing of every narration chunk (absolute seconds). */
+export const CH = timing.chunks as Record<string, ChunkTime>;
 
 export const C = {
   bg: '#070a0d',
@@ -79,6 +82,44 @@ export const LineReveal: React.FC<{
   return (
     <div style={{overflow: 'hidden', paddingBottom: '0.08em', marginBottom: '-0.08em', ...style}}>
       <div style={{transform: `translateY(${(1 - p) * 112}%)`, willChange: 'transform', ...innerStyle}}>{children}</div>
+    </div>
+  );
+};
+
+/**
+ * On-screen display line. It fades in at `at` and out at `out` (absolute seconds),
+ * so each line follows the narration it belongs to.
+ */
+export const Display: React.FC<{
+  a: number;
+  at: number;
+  out: number;
+  size?: number;
+  align?: 'left' | 'center';
+  color?: string;
+  style?: CSSProperties;
+  children: React.ReactNode;
+}> = ({a, at, out, size = 84, align = 'left', color = C.inkStrong, style, children}) => {
+  const p = eOut(a, at, at + 0.26);
+  const q = 1 - eOut(a, out - 0.2, out);
+  const op = Math.min(p, q);
+  if (op <= 0.001) return null;
+  return (
+    <div
+      style={{
+        opacity: op,
+        transform: `translateY(${(1 - p) * 16}px)`,
+        fontFamily: FONT.display,
+        fontWeight: 800,
+        fontSize: size,
+        lineHeight: 1.0,
+        letterSpacing: '-0.02em',
+        color,
+        textAlign: align,
+        ...style,
+      }}
+    >
+      {children}
     </div>
   );
 };
@@ -331,7 +372,7 @@ export const Subtitles: React.FC = () => {
     <>
       <AbsoluteFill
         style={{
-          zIndex: 95,
+          zIndex: 390,
           pointerEvents: 'none',
           opacity: opacity * 0.9,
           background: 'linear-gradient(to top, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.34) 12%, rgba(0,0,0,0) 24%)',
@@ -339,7 +380,7 @@ export const Subtitles: React.FC = () => {
       />
       <AbsoluteFill
         style={{
-          zIndex: 110,
+          zIndex: 400,
           pointerEvents: 'none',
           justifyContent: 'flex-end',
           alignItems: 'center',

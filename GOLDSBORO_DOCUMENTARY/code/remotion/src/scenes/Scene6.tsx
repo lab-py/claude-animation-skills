@@ -1,47 +1,28 @@
 import React from 'react';
 import {Img, staticFile} from 'remotion';
-import {
-  ArchivalChip,
-  Background,
-  C,
-  Chrome,
-  FONT,
-  Kicker,
-  MARKS,
-  Reveal,
-  SceneFade,
-  eIO,
-  eOut,
-  eOutQ,
-  prog,
-  useT,
-} from '../lib';
+import {Background, C, CH, Display, FONT, MARKS, SceneFade, eIO, eOut, eOutQ, prog, useT} from '../lib';
 
-/** Illustrative reconstruction of Weapon 2's free-fall, impact and break-up (no explosion). */
-const FallStage: React.FC<{t: number; impactT: number}> = ({t, impactT}) => {
+/** Illustrative reconstruction of Weapon 2's free-fall, failed parachute, impact and break-up (no explosion). */
+const FallStage: React.FC<{a: number}> = ({a}) => {
   const groundY = 690;
-  const altY = (ft: number) => groundY - ft * 0.122;
-  const releaseT = 3.75;
+  const releaseA = 73.55;
+  const impact = MARKS.impact;
   const impactX = 454;
 
-  const p = prog(t, releaseT, impactT);
+  const p = prog(a, releaseA, impact);
   const bx = 446 + 12 * Math.sin(p * 7) * p;
   const by = 275 + (groundY - 275) * Math.pow(p, 1.32);
   const rot = 8 + 10 * Math.sin(p * 9) + 4 * p;
-  const dt = t - impactT;
+  const dt = a - impact;
   const hit = dt >= 0;
 
-  // timer readout (report: timer ran and stopped at ~12 s after impact deformation)
-  const timerVal = hit ? 12.0 : Math.min(12, Math.max(0, ((t - releaseT) / (impactT - releaseT)) * 12));
-
-  // failed parachute ghost
-  const chuteIn = eOut(t, 4.02, 4.2);
-  const chuteFail = eIO(t, 4.12, 4.52);
-  const chuteOp = chuteIn * (1 - 0.72 * prog(t, 4.65, 5.3));
+  // failed parachute: it tries to open, collapses at once, then disappears
+  const chuteIn = eOut(a, 72.62, 72.8);
+  const chuteFail = eIO(a, 72.84, 73.2);
+  const chuteOp = chuteIn * (1 - prog(a, 73.25, 73.6));
   const squeeze = 1 - 0.62 * chuteFail;
-  const crossOp = eOut(t, 4.32, 4.6);
+  const crossOp = eOut(a, 72.98, 73.18) * (1 - prog(a, 73.3, 73.6));
 
-  const ticks = [5000, 3000, 1000];
   const dust = Array.from({length: 22}).map((_, i) => {
     if (!hit) return null;
     const d2 = Math.max(0, dt);
@@ -69,8 +50,6 @@ const FallStage: React.FC<{t: number; impactT: number}> = ({t, impactT}) => {
     );
   });
 
-  const impactLabel = eOut(t, impactT + 0.18, impactT + 0.55);
-
   return (
     <svg viewBox="0 0 900 770" preserveAspectRatio="xMidYMid meet" style={{width: '100%', height: '100%', display: 'block'}}>
       <defs>
@@ -89,49 +68,16 @@ const FallStage: React.FC<{t: number; impactT: number}> = ({t, impactT}) => {
       </defs>
       <rect x="0" y="0" width="900" height="770" fill="url(#sky6)" />
 
-      {/* altitude scale */}
-      {ticks.map((ft) => {
-        const y = altY(ft);
-        return (
-          <g key={ft}>
-            <line x1="36" y1={y} x2="812" y2={y} stroke="#7f97a3" strokeWidth="0.8" strokeDasharray="2 8" opacity="0.15" />
-            <line x1="820" y1={y} x2="834" y2={y} stroke="#8ca2ad" strokeWidth="1" />
-            <text x="896" y={y + 4} textAnchor="end" fontFamily={FONT.mono} fontSize="13" fill="#8ca2ad" letterSpacing="0.8">
-              {ft.toLocaleString('en-US')} FT
-            </text>
-          </g>
-        );
-      })}
-      <line x1="820" y1="70" x2="820" y2={groundY} stroke="#8ca2ad" strokeWidth="1" opacity="0.5" />
-
       {/* ground */}
       <line x1="36" y1={groundY} x2="812" y2={groundY} stroke="#b6c5cc" strokeWidth="1.6" />
       <rect x="36" y={groundY} width="776" height="46" fill="url(#groundHatch6)" />
-      <text x="42" y={groundY + 62} fontFamily={FONT.mono} fontSize="13" fill="#8ca2ad" letterSpacing="1.6">
-        GROUND LEVEL
-      </text>
 
-      {/* timer readout */}
-      <g fontFamily={FONT.mono}>
-        <text x="46" y="46" fontSize="13" letterSpacing="1.5" fill="#8ca2ad">MC-543 TIMER · ILLUSTRATIVE</text>
-        <text x="46" y="84" fontSize="34" letterSpacing="1" fill={hit ? C.amberBright : '#dbe6ea'}>
-          {hit ? 'STOPPED AT ≈ 12 s' : `${timerVal.toFixed(1)} s`}
-        </text>
-        {hit ? (
-          <text x="46" y="108" fontSize="13" letterSpacing="1.2" fill="#c8b596">HIGH-VOLTAGE BATTERY NOT ACTIVATED</text>
-        ) : null}
-      </g>
-
-      {/* separation marker + dashed drop axis */}
+      {/* separation point + dashed drop axis */}
       <line x1="446" y1="275" x2={bx} y2={Math.min(by, groundY)} stroke="#d9a08a" strokeWidth="1.3" strokeDasharray="2 6" opacity="0.55" />
       <circle cx="446" cy="275" r="9" fill="none" stroke="#e3aa93" strokeWidth="1.4" />
-      <line x1="432" y1="275" x2="460" y2="275" stroke="#e3aa93" strokeWidth="1" opacity="0.6" />
-      <text x="396" y="272" textAnchor="end" fontFamily={FONT.mono} fontSize="13.5" letterSpacing="1.2" fill="#d9a08a">
-        SEPARATION
-      </text>
 
-      {/* failing parachute ghost */}
-      {t > 4.0 && t < 5.6 ? (
+      {/* failing parachute */}
+      {a > 72.58 && a < 73.7 ? (
         <g opacity={Math.max(0, chuteOp)}>
           <g transform={`translate(${bx},${by - 86}) scale(${squeeze},${1})`}>
             <path d="M-40,0 Q-36,-42 0,-44 Q36,-42 40,0" fill="rgba(217,160,138,0.08)" stroke="#e3aa93" strokeWidth="1.8" strokeDasharray="5 5" />
@@ -143,23 +89,15 @@ const FallStage: React.FC<{t: number; impactT: number}> = ({t, impactT}) => {
             <line x1="-10" y1="-10" x2="10" y2="10" stroke="#ff7b64" strokeWidth="2.6" strokeLinecap="round" />
             <line x1="10" y1="-10" x2="-10" y2="10" stroke="#ff7b64" strokeWidth="2.6" strokeLinecap="round" />
           </g>
-          <text x={bx + 56} y={by - 114} fontFamily={FONT.mono} fontSize="13" letterSpacing="1.2" fill="#e8b5a3" stroke="#081116" strokeWidth="3" paintOrder="stroke">
-            PARACHUTE DID NOT DEPLOY
-          </text>
         </g>
       ) : null}
 
       {/* falling bomb */}
-      {!hit && t >= releaseT ? (
+      {!hit && a >= 72.55 ? (
         <g transform={`translate(${bx},${by}) rotate(${rot})`}>
           <polygon points="-8,-25 8,-25 4,-15 -4,-15" fill="rgba(70,32,26,0.92)" stroke="#e3aa93" strokeWidth="1.2" />
           <rect x="-6.5" y="-16" width="13" height="34" rx="5.5" fill="rgba(70,32,26,0.92)" stroke="#e3aa93" strokeWidth="1.4" />
           <path d="M-6,18 L0,31 L6,18 Z" fill="#e3aa93" fillOpacity="0.85" stroke="#e3aa93" strokeWidth="1.1" />
-        </g>
-      ) : null}
-      {t < releaseT + 0.3 && t > 3.2 ? (
-        <g opacity={1 - prog(t, releaseT, releaseT + 0.3)} transform={`translate(${446},${230 + 45 * prog(t, 3.2, releaseT)}) rotate(${20 + 50 * prog(t, 3.2, releaseT)})`}>
-          <rect x="-17" y="-15" width="34" height="30" rx="6" fill="#1a2d37" stroke="#a3b8c1" strokeWidth="1.3" />
         </g>
       ) : null}
 
@@ -190,14 +128,8 @@ const FallStage: React.FC<{t: number; impactT: number}> = ({t, impactT}) => {
           </g>
           {dust}
           {frags}
-          <g opacity={impactLabel}>
-            <line x1={impactX} y1={groundY - 8} x2={impactX + 26} y2={groundY - 68} stroke="#e3aa93" strokeWidth="1.3" />
-            <circle cx={impactX} cy={groundY - 8} r="4.5" fill="#e3aa93" />
-            <text x={impactX + 34} y={groundY - 68} fontFamily={FONT.mono} fontSize="17" letterSpacing="2" fill="#f0c0ab">IMPACT</text>
-          </g>
         </>
       ) : null}
-
     </svg>
   );
 };
@@ -205,20 +137,16 @@ const FallStage: React.FC<{t: number; impactT: number}> = ({t, impactT}) => {
 /** SCENE 6 — THE SECOND BOMB (01:10–01:22) */
 export const Scene6: React.FC = () => {
   const t = useT(); // local 0..12
-  // 76.059 s in generated/timing.json, expressed in scene-local seconds.
-  const impactT = MARKS.impact - 70; // 6.059 s local
+  const a = 70 + t;
 
-  const aOut = 1 - eOut(t, 2.95, 3.2);
-  const bIn = eOut(t, 3.12, 3.42);
-  const verdictIn = eOut(t, 8.85, 9.2);
-  const jolt = t > impactT ? 7 * Math.exp(-(t - impactT) * 7) * Math.sin((t - impactT) * 42) : 0;
+  const aOut = 1 - eOut(t, 2.2, 2.45);
+  const bIn = eOut(t, 2.4, 2.62);
+  const jolt = t > MARKS.impact - 70 ? 7 * Math.exp(-(t - (MARKS.impact - 70)) * 7) * Math.sin((t - (MARKS.impact - 70)) * 42) : 0;
 
   return (
     <Background glow="red" style={{backgroundColor: '#06090c'}}>
-      <Chrome startSec={70} />
-
-      {/* ---------- PHASE A: recovery photograph (70.0–73.2) ---------- */}
-      {t < 3.3 ? (
+      {/* ---------- PHASE A: recovery photograph (70.0–72.45) ---------- */}
+      {t < 3.2 ? (
         <div style={{position: 'absolute', inset: 0, opacity: eOut(t, 0.1, 0.5) * aOut}}>
           <div
             style={{
@@ -246,64 +174,21 @@ export const Scene6: React.FC = () => {
               }}
             />
             <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(5,8,11,0.62) 0%, rgba(5,8,11,0) 26%, rgba(5,8,11,0) 72%, rgba(5,8,11,0.6) 100%)'}} />
-            <div style={{position: 'absolute', left: 18, top: 18}}>
-              <ArchivalChip
-                label="ARCHIVAL PHOTOGRAPH · U.S. AIR FORCE · 1961"
-                sub="Recovery at the Goldsboro site"
-              />
-            </div>
           </div>
 
           <div style={{position: 'absolute', left: 72, top: 840, width: 936}}>
-            <Kicker>THE SECOND BOMB</Kicker>
-            <div style={{display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between'}}>
-              <Reveal t={t} at={0.32} dur={0.7} y={22} style={{marginTop: 8}}>
-                <div style={{fontFamily: FONT.display, fontWeight: 800, fontSize: 104, lineHeight: 1.0, letterSpacing: '-0.02em', color: C.inkStrong}}>
-                  WEAPON 2
-                </div>
-              </Reveal>
-              <Reveal t={t} at={0.6} dur={0.55} y={10} style={{paddingBottom: 14}}>
-                <div style={{fontFamily: FONT.mono, fontSize: 19, letterSpacing: '0.15em', color: '#e3aa93', textAlign: 'right'}}>
-                  MK 39 · FORWARD BOMB BAY
-                </div>
-              </Reveal>
-            </div>
-            <Reveal t={t} at={0.95} dur={0.6} y={12} style={{marginTop: 18}}>
-              <div style={{fontFamily: FONT.mono, fontSize: 21, letterSpacing: '0.13em', color: '#e3aa93', textTransform: 'uppercase'}}>
-                Parachutes did not deploy
-              </div>
-            </Reveal>
+            <Display a={a} at={CH.s6a.start} out={72.42} size={62}>
+              THE SECOND BOMB FOLLOWED
+              <br />
+              A DIFFERENT PATH
+            </Display>
           </div>
         </div>
       ) : null}
 
-      {/* ---------- PHASE B: explanatory animation (73.2–82.0) ---------- */}
-      {t >= 3.02 ? (
+      {/* ---------- PHASE B: explanatory animation (72.4–82.0) ---------- */}
+      {t >= 2.4 ? (
         <div style={{position: 'absolute', inset: 0, opacity: bIn}}>
-          <div style={{position: 'absolute', left: 72, top: 146, width: 936, display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 10,
-                padding: '10px 15px',
-                border: `1px solid ${C.amber}`,
-                backgroundColor: 'rgba(215,162,90,0.14)',
-                fontFamily: FONT.mono,
-                fontSize: 18,
-                letterSpacing: '0.15em',
-                color: C.amberBright,
-                textTransform: 'uppercase',
-              }}
-            >
-              <div style={{width: 8, height: 8, backgroundColor: C.amberBright}} />
-              Illustrative reconstruction
-            </div>
-            <div style={{fontFamily: FONT.mono, fontSize: 15.5, letterSpacing: '0.12em', color: C.muted, textAlign: 'right', textTransform: 'uppercase'}}>
-              Code-generated · not to scale
-            </div>
-          </div>
-
           <div
             style={{
               position: 'absolute',
@@ -319,19 +204,25 @@ export const Scene6: React.FC = () => {
               transform: `translateY(${jolt}px)`,
             }}
           >
-            <FallStage t={t} impactT={impactT} />
+            <FallStage a={a} />
           </div>
 
-          {/* verdict block (from "Neither weapon detonated.") */}
-          <div style={{position: 'absolute', left: 72, top: 1050, width: 936, opacity: verdictIn, transform: `translateY(${(1 - verdictIn) * 16}px)`, textAlign: 'center'}}>
-            <div style={{fontFamily: FONT.display, fontWeight: 800, fontSize: 78, lineHeight: 1.04, letterSpacing: '-0.02em', color: C.inkStrong}}>
+          <div style={{position: 'absolute', left: 72, top: 1030, width: 936}}>
+            <Display a={a} at={CH.s6b.start} out={CH.s6c.start - 0.03} size={76}>
+              ITS PARACHUTE
+              <br />
+              NEVER OPENED
+            </Display>
+            <Display a={a} at={CH.s6c.start} out={CH.s6d.start - 0.03} size={74}>
+              IT STRUCK THE GROUND
+              <br />
+              AND BROKE APART
+            </Display>
+            <Display a={a} at={CH.s6d.start} out={81.92} size={84} align="center">
               NEITHER WEAPON
               <br />
               DETONATED.
-            </div>
-            <div style={{marginTop: 20, fontFamily: FONT.mono, fontSize: 16, letterSpacing: '0.16em', color: C.muted, textTransform: 'uppercase'}}>
-              Sandia SCDR 81-61 · 1961
-            </div>
+            </Display>
           </div>
         </div>
       ) : null}

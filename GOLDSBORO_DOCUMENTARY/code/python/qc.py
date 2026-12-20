@@ -2,7 +2,7 @@
 """Final quality-control check for the Goldsboro documentary delivery.
 
 Pure standard library + FFmpeg. Verifies the delivered MP4 (container, streams,
-duration, loudness, strategic silences, unexpected black frames, full decode),
+duration, loudness, SAFE continuity, Scene 6 silence, unexpected black frames, full decode),
 the SRT subtitle file, checksums, and the required folder structure.
 
 Usage:  python3 code/python/qc.py
@@ -155,9 +155,10 @@ def main() -> int:
     c17 = next((c for c in cues if c["index"] == 17), None)
     c18 = next((c for c in cues if c["index"] == 18), None)
     split_ok = bool(c17 and c18 and c17["lines"] == ["Its Arm/Safe switch was", "still in the"] and c18["lines"] == ["SAFE position."])
-    R.check("S5 split around the silence ('...still in the' / 'SAFE position.')", split_ok)
-    silence_clear = all(not (c["start"] < 68.08 and c["end"] > 67.70) for c in cues)
-    R.check("No caption shown during the pre-'SAFE' silence (67.70–68.08 s)", silence_clear)
+    R.check("S5 split flows straight into 'SAFE position.'", split_ok)
+    no_pause = bool(c17 and c18 and 0.0 < c18["start"] - c17["end"] <= 0.15)
+    R.check("No caption gap before 'SAFE position.' (<= 0.15 s, no pause)", no_pause,
+            f"{c18['start'] - c17['end']:.3f} s" if c17 and c18 else "cues missing")
 
     # ---------------------------------------------------------------- credits CSV
     R.head("2b. Licence credits (credits/asset_licences.csv)")
@@ -235,11 +236,11 @@ def main() -> int:
         m = re.search(r"max_volume:\s*(-?[\d.]+)\s*dB", r.stderr)
         return float(m.group(1)) if m else None
 
-    v_s5 = max_vol(67.70, 0.38)
+    v_s5 = max_vol(67.66, 0.30)
     v_s6 = max_vol(81.13, 0.24)
-    R.info(f"silence before SAFE (67.70–68.08 s): max_volume {v_s5} dB")
+    R.info(f"before SAFE (67.66–67.96 s): max_volume {v_s5} dB")
     R.info(f"silence after 'detonated' (81.13–81.37 s): max_volume {v_s6} dB")
-    R.check("Strategic silence before 'SAFE' (<= −40 dBFS)", v_s5 is not None and v_s5 <= -40.0, f"{v_s5} dB")
+    R.check("No dead pause before 'SAFE' (audio bed continues, > −45 dBFS)", v_s5 is not None and v_s5 > -45.0, f"{v_s5} dB")
     R.check("Brief silence in Scene 6 (<= −35 dBFS)", v_s6 is not None and v_s6 <= -35.0, f"{v_s6} dB")
 
     # ---------------------------------------------------------------- black frames
@@ -247,28 +248,31 @@ def main() -> int:
     bd = run([FFMPEG, "-hide_banner", "-nostats", "-i", str(FINAL), "-map", "0:v:0", "-vf", "blackdetect=d=0.12:pix_th=0.06", "-an", "-f", "null", "-"], timeout=400)
     bl = [(float(a), float(b)) for a, b in re.findall(r"black_start:([\d.]+)\s+black_end:([\d.]+)", bd.stderr)]
     # Expected darkness only: opening fade-in, brief dip-to-black scene transitions,
-    # the deliberate Scene 5 blackout before "SAFE", and the fade to black before the title.
+    # and the fade to black before the final title (no blackout around "SAFE").
     allowed = [
         (0.00, 0.80),    # opening fade-in from black
         (9.80, 10.35),   # S1 -> S2 dip
         (24.75, 25.35),  # S2 -> S3 dip
         (41.60, 42.35),  # S3 -> S4 dip
         (54.80, 55.35),  # S4 -> S5 dip
-        (67.50, 68.40),  # deliberate blackout before "SAFE"
         (69.80, 70.35),  # S5 -> S6 dip
         (81.80, 82.35),  # S6 -> S7 dip
         (97.80, 98.35),  # S7 -> S8 dip
-        (108.75, 111.30),# fade to black before the final title
+        (107.60, 108.60),# fade to black before the final title
     ]
     R.info("black intervals: " + (", ".join(f"{a:.2f}–{b:.2f}s" for a, b in bl) if bl else "none detected"))
     unexpected = []
     for a, b in bl:
         if not any(lo - 0.05 <= a and b <= hi + 0.05 for lo, hi in allowed):
             unexpected.append((a, b))
-    R.check("No black frames outside fades, dips, the S5 blackout and the final fade", not unexpected, "" if not unexpected else f"unexpected: {unexpected}")
+    R.check("No black frames outside fades, dips and the final fade", not unexpected, "" if not unexpected else f"unexpected: {unexpected}")
     R.check("Open on black then fade in (Scene 1)", any(a <= 0.10 and b >= 0.20 for a, b in bl))
-    R.check("Deliberate blackout before 'SAFE' detected", any(67.5 <= a <= 67.95 and 68.0 <= b <= 68.4 for a, b in bl))
-    R.check("Fade to black before the final title detected", any(a >= 108.7 and b >= 110.9 for a, b in bl))
+    R.check("No blackout around 'SAFE' (67.5–69.0 s stays lit)", not any(67.4 <= a <= 69.0 or 67.4 <= b <= 69.0 for a, b in bl))
+    yb = run([FFMPEG, "-hide_banner", "-nostats", "-ss", "108.27", "-i", str(FINAL), "-map", "0:v:0", "-vf", "signalstats,metadata=print:key=lavfi.signalstats.YAVG", "-frames:v", "1", "-f", "null", "-"])
+    ybm = re.findall(r"YAVG=([\d.]+)", yb.stderr)
+    y_mid = float(ybm[0]) if ybm else None
+    R.info(f"luma between the map fade and the final title (108.27 s): {y_mid:.2f} (black level 16)" if y_mid is not None else "luma at 108.27 s: not measured")
+    R.check("Fades to black between the map and the final title (luma <= 18.5 at 108.27 s)", y_mid is not None and y_mid <= 18.5, f"YAVG {y_mid}")
     # Last frame luminance (black level = 16 in limited-range BT.709)
     yq = run([FFMPEG, "-hide_banner", "-nostats", "-sseof", "-0.06", "-i", str(FINAL), "-map", "0:v:0", "-vf", "signalstats,metadata=print:key=lavfi.signalstats.YAVG", "-frames:v", "2", "-f", "null", "-"])
     ys = [float(x) for x in re.findall(r"YAVG=([\d.]+)", yq.stderr)]

@@ -9,9 +9,9 @@ Builds seven separate layers (all 48 kHz stereo WAV):
   5. radio static       audio/sound_effects/radio_static.wav (Freesound CC0)
   6. mechanical         audio/sound_effects/mechanical.wav  (Freesound CC0 + synth creaks)
   7. transitions/impact audio/sound_effects/transitions_impacts.wav (Freesound CC0 + synth)
-Then ducks music and beds under narration, imposes hard silences before the
-word "SAFE" (S5) and after "Neither weapon detonated." (S6), and masters the
-mix to -16 LUFS integrated with true peak <= -1.5 dBTP.
+Then ducks music and beds under narration, imposes a brief near-silence
+after "Neither weapon detonated." (S6), and masters the mix to -16 LUFS
+integrated with true peak <= -1.5 dBTP.
 
 All music is original, composed and synthesised in code (no samples).
 """
@@ -362,8 +362,7 @@ def build_music() -> np.ndarray:
     add_drone(dry, ["D1", "D2", "A2", "D3"], 10.0, 25.2, 0.095, attack=1.5, release=1.4)
     add_drone(dry, ["D1", "D2", "A2"], 25.0, 42.02, 0.14, attack=1.0, release=0.10)
     add_drone(dry, ["D1", "D2", "A2", "D3"], 42.0, 55.1, 0.155, attack=0.28, release=1.1)
-    add_drone(dry, ["D2", "A2", "D3"], 55.05, MARKS["safeSilenceStart"] + 0.064, 0.07, attack=1.2, release=1.0)
-    add_drone(dry, ["D2", "A2", "D3"], MARKS["safeWord"] - 0.026, 70.05, 0.085, attack=0.45, release=0.4)
+    add_drone(dry, ["D2", "A2", "D3"], 55.05, 70.05, 0.078, attack=1.2, release=0.4)
     add_drone(dry, ["D1", "D2", "A2"], 70.0, 81.9, 0.085, attack=1.2, release=0.8)
     add_drone(dry, ["D1", "D2", "A2"], 82.0, 98.1, 0.08, attack=1.0, release=1.0)
     add_drone(dry, ["D1", "D2", "A2", "D3"], 98.0, 114.8, 0.095, attack=1.6, release=2.6)
@@ -378,8 +377,8 @@ def build_music() -> np.ndarray:
         (36.0, 42.0, ["D2", "A2", "E3", "F3"], 0.11, 2.0, 0.12, 0.35, 0.2),
         (42.05, 50.6, ["D2", "A2", "D3", "F3", "A3"], 0.13, 0.25, 0.8, 0.45, 0.22),
         (50.6, 55.0, ["Bb2", "D3", "F3", "A3"], 0.09, 0.8, 1.0, 0.35, 0.22),
-        (55.1, 66.6, ["A2", "D3", "F3"], 0.055, 1.5, 1.5, 0.28, 0.25),
-        (MARKS["safeWord"] + 0.014, 70.0, ["D3", "A3", "D4", "F4"], 0.085, 0.25, 0.6, 0.4, 0.28),
+        (55.1, MARKS["safeWord"] - 0.02, ["A2", "D3", "F3"], 0.055, 1.5, 1.5, 0.28, 0.25),
+        (MARKS["safeWord"] - 0.02, 70.0, ["D3", "A3", "D4", "F4"], 0.085, 0.25, 0.6, 0.4, 0.28),
         (70.2, 76.4, ["D2", "A2", "D3"], 0.065, 1.5, 1.2, 0.28, 0.22),
         (82.05, 86.0, ["D3", "F3", "A3"], 0.075, 0.8, 1.0, 0.30, 0.22),
         (86.0, 90.0, ["Bb2", "D3", "F3", "A3"], 0.075, 0.8, 1.0, 0.30, 0.22),
@@ -661,7 +660,7 @@ def main() -> None:
     # S4 breakup crunch
     place(mech, synth_debris(dur=1.2, peak=0.11, seed=4), 45.03)
     # S5 relay / timer ticks at each safety-sequence stage
-    for i, t in enumerate([58.52, 59.22, 59.92, 60.62, 61.28]):
+    for i, t in enumerate([58.42, 58.94, 59.46, 59.98, 60.46]):
         place_peak(mech, s_type, t, dur=0.16, peak=0.055, fi=0.002, fo=0.06, offset=0.02)
     # S5 page move when the report page appears
     place_peak(mech, s_paper, 62.12, dur=0.55, peak=0.065, fi=0.05, fo=0.15, offset=1.55)
@@ -671,8 +670,8 @@ def main() -> None:
         place_peak(mech, s_paper, t, dur=dur, peak=pk, fi=0.04, fo=0.12, offset=off)
     for (t, off) in [(83.6, 0.05), (84.05, 0.05), (86.9, 0.05), (91.15, 0.05), (94.1, 0.05)]:
         place_peak(mech, s_type, t, dur=0.14, peak=0.04, fi=0.002, fo=0.05, offset=off)
-    # S8 gentle paper/title tick
-    place_peak(mech, s_type, 111.0, dur=0.14, peak=0.03, fi=0.002, fo=0.05, offset=0.05)
+    # S8 gentle paper/title tick (title card lands with the spoken place name at 108.35 s)
+    place_peak(mech, s_type, 108.35, dur=0.14, peak=0.03, fi=0.002, fo=0.05, offset=0.05)
     mech = lowpass_fft(mech, 6500, 1.2)
     mech *= 2.2  # lift paper/ticks/creaks into the audible but subtle range (peak about -15 dBFS)
 
@@ -693,7 +692,7 @@ def main() -> None:
     # S4 whoosh into map + low swell into S5
     place(trans, synth_whoosh(0.8, peak=0.09, cut=1100, seed=6), 50.45)
     place_peak(trans, synth_boom(dur=3.5, peak=1.0, f0=52, f1=34, decay=2.0, seed=9), 52.2, dur=3.5, peak=0.12, fi=1.5, fo=0.6)
-    # S5: tension riser into the hard silence before SAFE, then soft reveal accent
+    # S5: tension riser into SAFE, then soft reveal accent on the word
     place_peak(trans, synth_riser(2.1, peak=1.0, f0=55, f1=118, noise_cut=2400, seed=10), safe_ss - 2.186, dur=2.1, peak=0.20, fi=0.4, fo=0.04)
     place_peak(trans, synth_boom(dur=2.0, peak=1.0, f0=76, f1=36, decay=3.0, seed=11), safe_word + 0.004, dur=2.0, peak=0.18, fi=0.008, fo=1.2)
     # S6: falling wind-tone into the ground impact, then thud + debris (no explosion)
@@ -705,8 +704,8 @@ def main() -> None:
     place_peak(trans, synth_whoosh(1.2, peak=0.10, cut=800, seed=14), s6_end + 0.36, fi=0.5, fo=0.4)
     # S7 → S8 soft cinematic swell
     place_peak(trans, synth_boom(dur=4.0, peak=1.0, f0=58, f1=32, decay=1.8, seed=15), 96.6, dur=4.0, peak=0.20, fi=1.8, fo=1.2)
-    # S8: final title accent
-    place_peak(trans, synth_boom(dur=2.6, peak=1.0, f0=66, f1=34, decay=3.0, seed=16), 111.0, dur=2.6, peak=0.18, fi=0.01, fo=1.6)
+    # S8: final title accent (aligned with the title card reveal at 108.35 s)
+    place_peak(trans, synth_boom(dur=2.6, peak=1.0, f0=66, f1=34, decay=3.0, seed=16), 108.35, dur=2.6, peak=0.18, fi=0.01, fo=1.6)
     trans = lowpass_fft(trans, 4200, 1.2)
 
     # ---------------- save stems (pre-duck mix levels) --------------------
@@ -756,11 +755,9 @@ def main() -> None:
         return g
 
     gate = make_gate([
-        (safe_ss + 0.02, safe_word - 0.035, 0.0),   # brief complete silence before "SAFE"
         (s6_end + 0.08, s6_end + 0.43, 0.02),       # near-silence after "detonated"
     ])
-    print(f"silence gates: S5 {safe_ss + 0.02:.2f}-{safe_word - 0.035:.2f} s (before SAFE at {safe_word:.3f}); "
-          f"S6 {s6_end + 0.08:.2f}-{s6_end + 0.43:.2f} s")
+    print(f"silence gate: S6 {s6_end + 0.08:.2f}-{s6_end + 0.43:.2f} s (SAFE is spoken at {safe_word:.3f} s with no pause)")
 
     # ---------------- mix --------------------------------------------------
     premix = narration.copy()
@@ -822,9 +819,7 @@ def main() -> None:
         i0, i1 = int(a * SR / bs), int(b * SR / bs)
         return float(bdb[i0:i1].max())
 
-    silence_s5 = (safe_ss + 0.07, safe_word - 0.09)
     silence_s6 = (s6_end + 0.12, s6_end + 0.38)
-    print(f"S5 silence {silence_s5[0]:.2f}-{silence_s5[1]:.2f}s max RMS {region_max_db(*silence_s5):.1f} dBFS")
     print(f"S6 silence {silence_s6[0]:.2f}-{silence_s6[1]:.2f}s max RMS {region_max_db(*silence_s6):.1f} dBFS")
     print(f"final mix: peak {peak_db:.2f} dBFS | integrated {last['input_i']} LUFS | TP {last['input_tp']} dBTP | LRA {last['input_lra']} LU")
 
@@ -841,8 +836,6 @@ def main() -> None:
                       "temperature": T.get("voice", {}).get("temperature"),
                       "active_speech_s": round(sum(c["duration"] for c in CH.values()), 2)},
         "silences": {
-            "s5_before_safe": {"start": round(safe_ss + 0.02, 3), "end": round(safe_word - 0.035, 3),
-                               "max_rms_dbfs": round(region_max_db(*silence_s5), 1), "safe_word_at": safe_word},
             "s6_after_detonated": {"start": round(s6_end + 0.08, 3), "end": round(s6_end + 0.43, 3),
                                     "max_rms_dbfs": round(region_max_db(*silence_s6), 1)},
         },
@@ -879,9 +872,7 @@ def main() -> None:
         "",
         "Ducking: music gain 0.45 while narration is active (about -6.9 dB);",
         "aircraft/wind/radio reduced further; music always below narration.",
-        f"Silence before the word SAFE: {report['silences']['s5_before_safe']['start']:.2f}-"
-        f"{report['silences']['s5_before_safe']['end']:.2f} s, max RMS "
-        f"{report['silences']['s5_before_safe']['max_rms_dbfs']:.1f} dBFS; SAFE spoken at {safe_word:.3f} s.",
+        f"No pause before SAFE: the sentence runs straight into 'SAFE position.' (SAFE spoken at {safe_word:.3f} s).",
         f"Brief silence after 'Neither weapon detonated.': {report['silences']['s6_after_detonated']['start']:.2f}-"
         f"{report['silences']['s6_after_detonated']['end']:.2f} s, max RMS "
         f"{report['silences']['s6_after_detonated']['max_rms_dbfs']:.1f} dBFS.",

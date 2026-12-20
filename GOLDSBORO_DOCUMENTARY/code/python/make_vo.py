@@ -99,9 +99,9 @@ CHUNKS = [
     {"id": "s5c1", "scene": "s5", "tts": "But one crucial detail remained:",
      "display": "But one crucial detail remained:", "start": 62.25},
     {"id": "s5c2a", "scene": "s5", "tts": "Its Arm Safe switch was still in the",
-     "display": "Its Arm/Safe switch was\nstill in the", "start": 65.05, "end_at": 67.636},  # end pinned: pre-SAFE silence starts at 67.636 s
+     "display": "Its Arm/Safe switch was\nstill in the", "start": 65.05, "end_at": 67.636},  # end pinned: the sentence continues with s5c2b
     {"id": "s5c2b", "scene": "s5", "tts": "SAFE position.",
-     "display": "SAFE position.", "start": {"prev": "s5c2a", "gap": 0.55}},
+     "display": "SAFE position.", "start": {"prev": "s5c2a", "gap": 0.10}},
 
     {"id": "s6a", "scene": "s6", "tts": "The second bomb followed a different path.",
      "display": "The second bomb followed\na different path.", "start": 70.50},
@@ -309,9 +309,9 @@ def main() -> None:
     torch.random.set_rng_state(global_rng_state)
 
     # Build subtitle cues from the real VO timings (one cue per chunk).
-    # The split around the pre-SAFE silence is pinned relative to the generated marks:
-    # the first half leaves the screen when the hard silence starts (+0.004 s), and
-    # "SAFE position." appears 16 ms before the word (never during the silence).
+    # The split around "...still in the / SAFE position." is pinned to the generated marks:
+    # the first half leaves the screen at the end of its speech (+0.004 s), and
+    # "SAFE position." appears 16 ms before the word.
     cue_start_override = {"s5c2b": round(timeline["s5c2b"]["start"] - 0.016, 3)}
     cue_end_override = {"s5c2a": round(timeline["s5c2a"]["end"] + 0.004, 3)}
     cues = []
@@ -340,7 +340,7 @@ def main() -> None:
         "safeWord": round(timeline["s5c2b"]["start"], 3),
         "safeSilence": round(timeline["s5c2b"]["start"] - timeline["s5c2a"]["end"], 3),
         "impact": round(timeline["s6c"]["start"] + 0.10, 3),
-        "finalTitle": 111.00,
+        "finalTitle": 108.35,
         "fadeOutStart": 114.25,
         "fadeOutEnd": 115.0,
     }

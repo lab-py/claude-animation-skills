@@ -174,8 +174,8 @@
       "gain_db": 1.1
     },
     "s5c2b": {
-      "start": 68.186,
-      "end": 69.156,
+      "start": 67.736,
+      "end": 68.706,
       "duration": 0.97,
       "seed": 1,
       "gain_db": 2.0
@@ -417,8 +417,8 @@
     },
     {
       "id": "s5c2b",
-      "start": 68.17,
-      "end": 69.296,
+      "start": 67.72,
+      "end": 68.846,
       "lines": [
         "SAFE position."
       ],
@@ -524,10 +524,10 @@
   "marks": {
     "titleReveal": 1.2,
     "safeSilenceStart": 67.636,
-    "safeWord": 68.186,
-    "safeSilence": 0.55,
+    "safeWord": 67.736,
+    "safeSilence": 0.1,
     "impact": 76.059,
-    "finalTitle": 111.0,
+    "finalTitle": 108.35,
     "fadeOutStart": 114.25,
     "fadeOutEnd": 115.0
   },

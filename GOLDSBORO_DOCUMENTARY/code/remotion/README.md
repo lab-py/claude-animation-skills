@@ -39,25 +39,25 @@ src/
 ├── index.ts               registerRoot
 ├── Root.tsx               <Composition id="Goldsboro" 1080×1920 30 fps 3450 frames>
 ├── Goldsboro.tsx          master timeline: Fonts, <Audio>, 8 <Sequence>s, FilmFinish, Subtitles
-├── fonts.tsx              loads local OFL woff2 fonts with delayRender()
-├── lib.tsx                palette, type stacks, easing, timing helpers, Reveal/LineReveal,
-│                          Kicker, ArchivalChip, Chrome (label + progress line only),
+├── fonts.tsx              loads local OFL woff2 fonts with the FontFace API + delayRender()
+├── lib.tsx                palette, type stacks, easing, timing helpers, CH (narration chunk marks),
+│                          Display (on-screen text timed to the narration), Reveal/LineReveal,
 │                          SceneFade, Background, FilmFinish (vignette + animated grain), Subtitles (separate layer)
 ├── generated/
 │   ├── timing.json        scene grid, chunk timings, 28 caption cues, key marks
 │   └── maps.json          generated map geometry (from code/python/build_map.py)
 ├── components/
 │   ├── MapView.tsx        MapSvg + camera interpolation helpers
-│   ├── MapMarkers.tsx     map overlay labels shared by Scenes 4 and 8 (Wayne County, Faro, Goldsboro, SJAFB, chip)
+│   ├── MapMarkers.tsx     map marker shared by Scenes 4 and 8 (Faro crash-area ring + dot)
 │   └── B52Plan.tsx        plan-view B-52 with right-wing fuel leak
 └── scenes/
     ├── Scene1.tsx         THE HOOK            0–10 s   archival B-52 cloud clip + title
     ├── Scene2.tsx         THE MISSION        10–25 s   archival plates + route map
     ├── Scene3.tsx         THE FAILURE        25–42 s   B-52 footage + fuel-leak diagram + head-on clip
-    ├── Scene4.tsx         TWO BOMBS FALL     42–55 s   break-up animation + impact-geometry map
-    ├── Scene5.tsx         THE FIRST BOMB     55–70 s   archive photo, safety sequence, report p. 11, blackout, SAFE reveal + switch
-    ├── Scene6.tsx         THE SECOND BOMB    70–82 s   recovery photo, descent/impact animation, verdict statement
-    ├── Scene7.tsx         THE INVESTIGATION  82–98 s   NARA memo, report pp. 11 & 14, timeline + archival recovery photo strip
+    ├── Scene4.tsx         TWO BOMBS FALL     42–55 s   break-up diagram + impact-geometry map
+    ├── Scene5.tsx         THE FIRST BOMB     55–70 s   archive photo, safety sequence, report p. 11, SAFE reveal + switch
+    ├── Scene6.tsx         THE SECOND BOMB    70–82 s   recovery photo, descent/impact diagram, verdict statement
+    ├── Scene7.tsx         THE INVESTIGATION  82–98 s   NARA memo, report pp. 11 & 14, dated timeline cards
     └── Scene8.tsx         THE ENDING         98–115 s   LoC 1939 photo, slow map zoom, fade, final title
 ```
 
@@ -86,19 +86,20 @@ Only the files the scenes load are kept here (the full research set stays in `..
 | 7 The Investigation | 82–98 | 2460–2940 |
 | 8 The Ending | 98–115 | 2940–3450 |
 
-## Subtitles
+## Sync rules (on-screen text and subtitles)
 
-`Subtitles` in `lib.tsx` renders cues from `generated/timing.json` as a separate top layer: white bold Inter, auto-fitted 40–48 px, maximum two lines, centred in the lower third above a soft gradient scrim, with subtle drop shadow. The same cues are exported to `../../subtitles/goldsboro-1961.srt`. Cues 17/18 are split around the deliberate silence before "SAFE": cue 17 ends at 67.64 s and cue 18 starts at 68.17 s, so no caption appears during the silence.
+- Every large on-screen text uses the `Display` component in `lib.tsx`, driven by `CH.<id>.start` / `CH.<id>.end` (narration chunk bounds from `generated/timing.json`). `Display` fades in at the start of the chunk and out at the end, so the picture text and the bottom subtitle appear and disappear together with the voice.
+- At most two pieces of information on screen at once: one display text (maximum two or three short lines) plus the bottom subtitle. No kicker, no chip, no caption, no corner label.
+- `Subtitles` renders cues from `generated/timing.json` as a separate top layer: white bold Inter, auto-fitted 40–48 px, maximum two lines, centred in the lower third above a soft gradient scrim. The same cues are exported to `../../subtitles/goldsboro-1961.srt`. Cue 17 ends at 67.64 s and cue 18 ("SAFE position.") starts at 67.72 s: the caption changes with no gap, and the subtitle layer sits above the final title card so the last line ("Goldsboro, North Carolina. 1961.") is captioned too.
 
 ## Fonts and headless rendering
 
-Fonts are self-hosted and loaded with `delayRender()` in `fonts.tsx` (waiting for `document.fonts.load` for every family/weight). `font-display: swap` avoids invisible text if a font is slow. On a normal desktop with Chrome/Chromium and system fonts installed, `npx remotion render` works out of the box. On minimal Linux servers, Chrome needs its usual shared libraries (`libnss3`, `libnspr4`, fontconfig with at least one sans font, e.g. DejaVu) — the build VM used a local sysroot via `LD_LIBRARY_PATH` and `FONTCONFIG_FILE` for this reason.
+Fonts are self-hosted and loaded in `fonts.tsx` with the `FontFace` API + `delayRender()`: each woff2 file is decoded and added to `document.fonts` before the frame is captured, with a 15 s safety timeout. No system font is needed for the text to render. On a minimal Linux server, Chrome only needs its usual shared libraries (`libnss3`, `libnspr4`); the build VM used a local sysroot via `LD_LIBRARY_PATH`.
 
 ## Editing notes
 
-- Narration timings live in `src/generated/timing.json`; Scene 5 (`safeSilenceStart`, `safeWord`) and Scene 6 (`impact`) read these marks through `MARKS`, so the silence/SAFE reveal and the Weapon 2 impact follow the data. Narration uses deterministic per-line sampling seeds and a per-line gain profile (see `SEEDS` and `DELIVERY` in `code/python/make_vo.py`). If you change the voice-over, re-run `code/python/make_vo.py` and `build_audio.py`, then re-render both picture and mix. `make_vo.py` seeds the global RNG before loading the model, so a full run or a line-by-line debug run gives the same take for every line; `make_vo.py` also refreshes `../../exports/goldsboro-1961.srt` and the copy in `public/subtitles/`.
+- Narration timings live in `src/generated/timing.json`; `Scene6` reads the impact mark through `MARKS.impact` and the final title uses `CH.s8c.start`, so the Weapon 2 impact and the title card follow the data. Narration uses deterministic per-line sampling seeds and a per-line gain profile (see `SEEDS` and `DELIVERY` in `code/python/make_vo.py`). If you change the voice-over, re-run `code/python/make_vo.py` and `build_audio.py`, then re-render both picture and mix. `make_vo.py` seeds the global RNG before loading the model, so a full run or a line-by-line debug run gives the same take for every line; `make_vo.py` also refreshes `../../exports/goldsboro-1961.srt` and the copy in `public/subtitles/`.
 - Scene-local animation curves are plain functions of `useT()` (seconds inside each `<Sequence>`), so scrubbing in Studio matches the render exactly.
-- The illustrative diagrams are intentionally simplified and labelled as such on screen. Do not remove those labels when editing: they are part of the editorial/fact-check policy (see `../../research/fact_check.md`).
-- On-screen copy is deliberately sparse after the 2026 readability pass: `Chrome` shows only the film label and a thin progress line (no scene counter); most beats carry one kicker, one headline and at most one short supporting line, while the narration and subtitles carry the detail. The safety-sequence cards, the Weapon 2 diagram, the Scene 7 timeline and the Scene 8 map labels were trimmed accordingly.
+- On-screen copy is deliberately minimal: the narration and subtitles carry the detail, while the picture shows one short statement or diagram per beat. `Chrome`, `Kicker` and `ArchivalChip` remain exported in `lib.tsx` but are not used by the current scenes.
 - `src/generated/maps.json` is generated; edit `code/python/build_map.py` instead of hand-editing it.
-- The map overlays (Wayne County, Faro crash area, Goldsboro, Seymour Johnson AFB, chip) are one component, `src/components/MapMarkers.tsx`, used by Scene 4 and Scene 8; change it once for both.
+- The map marker (Faro crash-area ring + dot) is one component, `src/components/MapMarkers.tsx`, used by Scene 4 and Scene 8; change it once for both.

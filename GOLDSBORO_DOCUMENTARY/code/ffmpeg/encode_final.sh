@@ -55,8 +55,8 @@ echo "→ output  : $OUT"
   -t "$DURATION" \
   -movflags +faststart \
   -metadata title="THE NUCLEAR BOMB AMERICA ALMOST DROPPED ON ITSELF — Goldsboro, 1961" \
-  -metadata artist="Freebuff documentary production" \
-  -metadata comment="Code-built historical documentary. Sources: NARA, Library of Congress, Sandia SCDR 81-61 / SCDR 101-61 (declassified), National Security Archive." \
+  -metadata artist="Goldsboro 1961" \
+  -metadata comment="Sources: NARA, Library of Congress, Sandia SCDR 81-61 / SCDR 101-61 (declassified), National Security Archive." \
   "$OUT"
 
 echo

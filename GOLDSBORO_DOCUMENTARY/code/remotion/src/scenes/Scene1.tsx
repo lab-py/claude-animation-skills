@@ -1,25 +1,15 @@
 import React from 'react';
 import {AbsoluteFill, OffthreadVideo, staticFile} from 'remotion';
-import {
-  ArchivalChip,
-  C,
-  FONT,
-  LineReveal,
-  MARKS,
-  SceneFade,
-  eOut,
-  prog,
-  useT,
-} from '../lib';
+import {C, CH, FONT, LineReveal, SceneFade, eOut, prog, useT} from '../lib';
 
 /** SCENE 1 — THE HOOK (00:00–00:10) */
 export const Scene1: React.FC = () => {
   const t = useT();
   const videoIn = eOut(t, 0.22, 1.0);
+  const titleIn = CH.s1a.start;
   const titleOut = 1 - eOut(t, 9.0, 9.55);
   const scale = 1.07 + 0.11 * prog(t, 0, 10);
   const tx = -12 + 20 * prog(t, 0, 10);
-  const reveal = MARKS.titleReveal;
 
   return (
     <AbsoluteFill style={{backgroundColor: '#040506', overflow: 'hidden'}}>
@@ -48,9 +38,9 @@ export const Scene1: React.FC = () => {
         }}
       />
 
-      {/* title block */}
+      {/* title block, revealed as the narration starts */}
       <div style={{position: 'absolute', left: 72, top: 196, width: 940, opacity: titleOut}}>
-        <LineReveal t={t} at={reveal} dur={0.8}>
+        <LineReveal t={t} at={titleIn} dur={0.7}>
           <div
             style={{
               fontFamily: FONT.body,
@@ -65,12 +55,12 @@ export const Scene1: React.FC = () => {
             THE NUCLEAR BOMB
           </div>
         </LineReveal>
-        <LineReveal t={t} at={reveal + 0.18} dur={0.85} style={{marginTop: 18}}>
+        <LineReveal t={t} at={titleIn + 0.12} dur={0.8} style={{marginTop: 18}}>
           <div
             style={{
               fontFamily: FONT.display,
               fontWeight: 800,
-              fontSize: 98,
+              fontSize: 96,
               lineHeight: 0.96,
               letterSpacing: '-0.018em',
               color: C.inkStrong,
@@ -80,12 +70,12 @@ export const Scene1: React.FC = () => {
             AMERICA ALMOST
           </div>
         </LineReveal>
-        <LineReveal t={t} at={reveal + 0.34} dur={0.85}>
+        <LineReveal t={t} at={titleIn + 0.26} dur={0.8}>
           <div
             style={{
               fontFamily: FONT.display,
               fontWeight: 800,
-              fontSize: 98,
+              fontSize: 96,
               lineHeight: 1.0,
               letterSpacing: '-0.018em',
               color: C.inkStrong,
@@ -95,14 +85,6 @@ export const Scene1: React.FC = () => {
             DROPPED ON ITSELF
           </div>
         </LineReveal>
-      </div>
-
-      {/* archival source chip */}
-      <div style={{position: 'absolute', left: 72, top: 1432, opacity: eOut(t, 2.3, 3.1) * (1 - eOut(t, 9.0, 9.5))}}>
-        <ArchivalChip
-          label="ARCHIVAL FOOTAGE · B-52 · 1960 · USAF / NARA"
-          sub="Illustrative B-52 footage — not the accident aircraft"
-        />
       </div>
 
       <SceneFade t={t} dur={10} inDur={0.45} outDur={0.28} />
