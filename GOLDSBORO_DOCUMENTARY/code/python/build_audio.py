@@ -7,7 +7,7 @@ Builds seven separate layers (all 48 kHz stereo WAV):
   3. aircraft           audio/ambience/aircraft.wav         (Freesound CC0)
   4. wind + environment audio/ambience/wind_environment.wav (Freesound CC0 + synth room tone)
   5. radio static       audio/sound_effects/radio_static.wav (Freesound CC0)
-  6. mechanical         audio/sound_effects/mechanical.wav  (Freesound CC0 + synth creaks)
+  6. mechanical         audio/sound_effects/mechanical.wav  (Freesound CC0 typewriter clicks + synth creaks)
   7. transitions/impact audio/sound_effects/transitions_impacts.wav (Freesound CC0 + synth)
 Then ducks music and beds under narration, imposes a brief near-silence
 after "Neither weapon detonated." (S6), and masters the mix to -16 LUFS
@@ -589,7 +589,6 @@ def main() -> None:
     s_wind_strong = prep("wind_strong", fs["740999"], 0, 90, "lowpass=f=1500,highpass=f=35", loop=True)
     s_static = prep("radio_static", fs["476694"], 0, 112, "lowpass=f=2800,highpass=f=180")
     s_tune = prep("radio_tune", fs["552160"], 0, 19, "lowpass=f=3500,highpass=f=220")
-    s_paper = prep("paper", fs["449127"], 0, 6.4, "lowpass=f=6000,highpass=f=150")
     s_type = prep("typewriter", fs["652588"], 0, 1.0, "highpass=f=450")
     s_hit = prep("impact_hit", fs["728515"], 0, 1.3, "lowpass=f=1400,highpass=f=25")
     s_boom_riser = prep("boom_riser", fs["770200"], 0, 8.0, "lowpass=f=1500,highpass=f=25")

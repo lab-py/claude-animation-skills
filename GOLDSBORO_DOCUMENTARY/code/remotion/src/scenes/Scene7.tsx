@@ -26,6 +26,10 @@ export const Scene7: React.FC = () => {
   // timeline line progress
   const lineP = eIO(a, 57.4, 60.05);
 
+  // phase C: the readout counts the stages as the chain lights, gate closes last
+  const C_TIMES = [53.98, 54.24, 54.5, 54.76, 55.02];
+  const cStages = Math.round(C_TIMES.reduce((acc, at) => acc + eOut(a, at, at + 0.22), 0));
+
   return (
     <Background glow="steel" style={{backgroundColor: '#06090c'}}>
       {/* ---------- A: wreckage field to scale ---------- */}
@@ -63,13 +67,13 @@ export const Scene7: React.FC = () => {
               <SafetyChain
                 a={a}
                 gate
-                times={[51.02, 51.16, 51.3, 51.44, 51.58]}
-                gateAt={51.76}
+                times={[50.98, 51.08, 51.18, 51.28, 51.38]}
+                gateAt={51.56}
               />
             </div>
             {/* open arm contact */}
             <svg viewBox="0 0 900 210" preserveAspectRatio="xMidYMid meet" style={{position: 'absolute', left: 0, right: 0, bottom: 16, height: 210, width: '100%'}}>
-              <g opacity={eOut(a, 51.95, 52.3)}>
+              <g opacity={eOut(a, 51.18, 51.45)}>
                 <line x1="120" y1="82" x2="300" y2="82" stroke="#7f97a3" strokeWidth="2.4" />
                 <line x1="600" y1="82" x2="780" y2="82" stroke="#7f97a3" strokeWidth="2.4" />
                 <circle cx="300" cy="82" r="9" fill="#0a1218" stroke={C.amberBright} strokeWidth="2.4" />
@@ -88,7 +92,7 @@ export const Scene7: React.FC = () => {
           <div style={{position: 'absolute', left: 72, top: 788, width: 936}}>
             <DataReadout
               a={a}
-              at={CH.s7a2.start}
+              at={51.3}
               out={CH.s7b.start - 0.03}
               label="WEAPON 1 · WHY IT DID NOT FIRE"
               value="MC-772"
@@ -112,11 +116,11 @@ export const Scene7: React.FC = () => {
               <SafetyChain
                 a={a}
                 gate
-                times={[53.98, 54.24, 54.5, 54.76, 55.02]}
+                times={C_TIMES}
                 gateAt={55.26}
               />
             </div>
-            <div style={{position: 'absolute', left: 0, right: 0, bottom: 44, display: 'flex', justifyContent: 'center', gap: 18, alignItems: 'center'}}>
+            <div style={{position: 'absolute', left: 0, right: 0, bottom: 44, display: 'flex', justifyContent: 'center', gap: 18, alignItems: 'center', opacity: eOut(a, 55.26, 55.55)}}>
               <div style={{fontFamily: FONT.mono, fontSize: 20, letterSpacing: '0.14em', color: C.amberBright}}>5 / 5 STAGES PASSED</div>
               <div style={{width: 60, height: 2, backgroundColor: C.amber}} />
               <div style={{fontFamily: FONT.mono, fontSize: 20, letterSpacing: '0.14em', color: C.ink}}>1 GATE CLOSED · SAFE</div>
@@ -128,9 +132,9 @@ export const Scene7: React.FC = () => {
               at={CH.s7b.start}
               out={CH.s7b.end + 0.22}
               label="WEAPON 1 · ARMING PATH"
-              value="5 / 5"
+              value={`${cStages} / 5`}
               unit="STAGES ADVANCED"
-              formula="STOPPED AT 1 SWITCH: MC-772 · SAFE"
+              formula={cStages < 5 ? 'MC-772 SAFE GATE · ARM CONTACT OPEN' : 'STOPPED AT 1 SWITCH: MC-772 · SAFE'}
               color={C.amberBright}
               size={140}
             />

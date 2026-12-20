@@ -48,7 +48,7 @@ src/
 │   └── maps.json          generated map geometry (from code/python/build_map.py)
 ├── components/
 │   ├── MapView.tsx        MapSvg + camera interpolation helpers
-│   ├── MapMarkers.tsx     map marker shared by Scenes 2, 4 and 8 (Faro crash-area ring + dot)
+│   ├── MapMarkers.tsx     SVG map marker (Faro crash-area ring + dot) drawn inside MapSvg in Scenes 4 and 8
 │   ├── B52Plan.tsx        plan-view B-52G with right-wing fuel leak
 │   ├── SafetyChain.tsx    five-stage arming chain (LANYARD / CHUTES / MC-832 / POWER / MC-543) + optional MC-772 gate
 │   └── SiteDiagram.tsx    wreckage-field plan view to scale (W1 −5,280 ft, wreckage 0, W2 +1,500 ft)
@@ -104,7 +104,8 @@ Fonts are self-hosted and loaded in `fonts.tsx` with the `FontFace` API + `delay
 ## Editing notes
 
 - Narration timings live in `src/generated/timing.json`; `Scene6` reads the impact mark through `MARKS.impact` and the final title uses `MARKS.finalTitle`, so the Weapon 2 impact and the title card follow the data. The narration uses deterministic per-line sampling seeds and a per-line gain profile (see `SEEDS` and `DELIVERY` in `code/python/make_vo.py`). If you change the voice-over, re-run `code/python/make_vo.py` and `build_audio.py`, then re-render both picture and mix. `make_vo.py` reuses cached line WAVs in `audio/narration/lines/` when `pocket-tts` is not installed; re-timing is done by the cached lines and the scene grid; it also refreshes `../../exports/goldsboro-1961.srt` and the copy in `public/subtitles/`.
-- Scene-local animation curves are plain functions of `useT()` (seconds inside each `<Sequence>`), so scrubbing in Studio matches the render exactly.
+- Scene-local animation curves are plain functions of `useT()` (seconds inside each `<Sequence>`), so scrubbing in Studio matches the render exactly. In Scene 5 the Weapon 1 descent diagram labels the 28-ft drogue and the 100-ft main canopy on the right column, clear of the estimated-release altitude lines on the left; the top of the Scene 4 break-up panel carries a dark scrim behind its "B-52G · BREAK-UP · ILLUSTRATIVE" title.
 - On-screen graphics show calculated or source-verified values, each with its unit and short derivation: `12 mi` (~00:15 EST, near Faro), `3.8 Mt` (~6,650 lb, 12 ft, hydrogen; ~250 × 15 kt Hiroshima), `37,000 lb / 3 min = 12,333 lb/min`, W1 `7,000–9,000 ft` / W2 `2,000–5,000 ft`, `t = sqrt(2h/g) ~ 11–18 s` (vacuum), timer `42 s` (W1) / `~ 12 s` (W2), `1 mi = 5,280 ft` (W1 short of wreckage), W2 `1,500 ft` past wreckage, `53 years` (1961–2014) / `61 years` (2021–22), `0 / 2 weapons armed`, `0 detonations`. Sources and arithmetic are in `../../research/fact_check.md`.
 - `src/generated/maps.json` is generated; edit `code/python/build_map.py` instead of hand-editing it.
-- The map marker (Faro crash-area ring + dot) is one component, `src/components/MapMarkers.tsx`, used by Scenes 2, 4 and 8; change it once for all three.
+- The map marker (Faro crash-area ring + dot) is one component, `src/components/MapMarkers.tsx`, used by Scenes 4 and 8. It is rendered as a `<g>` inside `<MapSvg>` at the Faro map coordinates (`LM.faro`), so it follows zooms and the SVG aspect-fit automatically; do not position it with HTML offsets. `qc.py` probes the delivered MP4 at 30.15 s and 66.40 s to confirm the amber dot sits at the projected Faro position.
+- Scene 7's phase C readout counts the lit stages (`0 → 5 / 5`) from the same `C_TIMES` array that lights the chain boxes, and the "5 / 5 STAGES PASSED — 1 GATE CLOSED · SAFE" footer only fades in as the gate closes (55.26 s).

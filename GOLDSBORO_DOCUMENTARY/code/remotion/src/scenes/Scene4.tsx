@@ -1,6 +1,6 @@
 import React from 'react';
 import {Background, C, CH, DataReadout, FONT, Panel, SceneFade, eIO, eOut, prog, useT} from '../lib';
-import {LM, MapSvg, VB_REGION, VB_STATE, lerpVB, toScreen, zoomVB} from '../components/MapView';
+import {LM, MapSvg, VB_REGION, VB_STATE, lerpVB, zoomVB} from '../components/MapView';
 import {MapMarkers} from '../components/MapMarkers';
 
 /* ---------- illustrative reconstruction: aircraft break-up + two falling weapons ---------- */
@@ -168,7 +168,6 @@ export const Scene4: React.FC = () => {
   const zoomed = zoomVB(VB_REGION, 0.93, 533, 134.5);
   const vb = lerpVB(VB_STATE, lerpVB(VB_REGION, zoomed, eIO(a, 30.15, 31.2)), zoomP);
   const stage = {left: 72, top: 190, width: 936, height: 655.2};
-  const fS = toScreen(LM.faro, vb, stage);
   const rings = ((a - 29.0) * 0.85) % 1;
 
   return (
@@ -179,6 +178,7 @@ export const Scene4: React.FC = () => {
           <div style={{position: 'absolute', inset: 0}}>
             <BreakupStage lt={lt} />
           </div>
+          <div style={{position: 'absolute', left: 0, top: 0, width: '100%', height: 66, background: 'linear-gradient(180deg, rgba(9,16,22,0.97) 0%, rgba(9,16,22,0.88) 62%, rgba(9,16,22,0) 100%)', pointerEvents: 'none'}} />
           <div style={{position: 'absolute', left: 28, top: 24, fontFamily: FONT.mono, fontSize: 20, letterSpacing: '0.16em', color: C.muted}}>
             B-52G · BREAK-UP · ILLUSTRATIVE
           </div>
@@ -235,8 +235,9 @@ export const Scene4: React.FC = () => {
               boxShadow: '0 26px 60px rgba(0,0,0,0.45)',
             }}
           >
-            <MapSvg id="s4" vb={vb} counties={eOut(a, 29.3, 30.2) * 0.85} wayne={eOut(a, 29.55, 30.15)} />
-            <MapMarkers fS={fS} rings={rings} />
+            <MapSvg id="s4" vb={vb} counties={eOut(a, 29.3, 30.2) * 0.85} wayne={eOut(a, 29.55, 30.15)}>
+              <MapMarkers x={LM.faro.x} y={LM.faro.y} rings={rings} scale={vb[3] / 651} />
+            </MapSvg>
           </div>
 
           <div style={{position: 'absolute', left: 72, top: 884, width: 936}}>

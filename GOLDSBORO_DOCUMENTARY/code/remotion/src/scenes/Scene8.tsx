@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {Background, C, CH, DataReadout, FONT, LineReveal, MARKS, SceneFade, eIO, eOut, prog, useT} from '../lib';
-import {LM, MapSvg, VB_REGION, VB_STATE, VB_ZOOM, lerpVB, toScreen, zoomVB} from '../components/MapView';
+import {LM, MapSvg, VB_REGION, VB_STATE, VB_ZOOM, lerpVB, zoomVB} from '../components/MapView';
 import {MapMarkers} from '../components/MapMarkers';
 
 const STAGE = {left: 72, top: 196, width: 936, height: 600};
@@ -22,7 +22,6 @@ export const Scene8: React.FC = () => {
   const zoomed = zoomVB(VB_ZOOM, 1.0);
   const drift = zoomVB(zoomed, 0.95, 533, 138);
   const vb = lerpVB(lerpVB(VB_STATE, VB_REGION, p1), drift, p2);
-  const fS = toScreen(LM.faro, vb, STAGE);
   const rings = ((a - 64.6) * 0.85) % 1;
 
   // final title starts on the spoken place name
@@ -92,8 +91,9 @@ export const Scene8: React.FC = () => {
               boxShadow: '0 26px 60px rgba(0,0,0,0.45)',
             }}
           >
-            <MapSvg id="s8" vb={vb} counties={eOut(a, 64.75, 66.0) * 0.85} wayne={eOut(a, 65.6, 66.3)} />
-            <MapMarkers fS={fS} rings={rings} />
+            <MapSvg id="s8" vb={vb} counties={eOut(a, 64.75, 66.0) * 0.85} wayne={eOut(a, 65.6, 66.3)}>
+              <MapMarkers x={LM.faro.x} y={LM.faro.y} rings={rings} scale={vb[3] / 651} />
+            </MapSvg>
           </div>
 
           <div style={{position: 'absolute', left: 72, top: 862, width: 936}}>

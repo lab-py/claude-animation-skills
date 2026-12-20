@@ -10,8 +10,8 @@ GOLDSBORO — 1961 · FINAL QC REPORT
 [PASS] Final MP4 is at workspace root (outside GOLDSBORO_DOCUMENTARY/) — /workspace/chats/60487caa6078472bfcbb8208/goldsboro-1961.mp4
 [PASS] No duplicate final MP4 inside the bundle
 [PASS] Subtitle delivered inside subtitles/
-       size        : 101,271,922 bytes (101.27 MB)
-       sha256      : 35bb6e30906c74d0ab68430a94b93d6d00b6b96cdfbff8fbdc8f537317f6857f
+       size        : 101,447,215 bytes (101.45 MB)
+       sha256      : 0930241d4266e99d753d548da6987006327e77f02d55323a3402a8f1a04be8da
 
 2. Subtitles (SRT)
 ------------------
@@ -38,14 +38,15 @@ GOLDSBORO — 1961 · FINAL QC REPORT
 [PASS] Simplified B-52 plan-view schematic present (B52Plan.tsx)
 [PASS] Data readout + schematic components present (DataReadout, SafetyChain, SiteDiagram, Switch graphic)
 [PASS] No old display-copy component left (Display removed from lib.tsx)
+[PASS] Crash-area marker is drawn inside the MapSvg viewBox (Scenes 4 and 8)
 
 3. Container and streams
 ------------------------
-       duration    : 74.500 s | overall bitrate 10.87 Mb/s
+       duration    : 74.500 s | overall bitrate 10.89 Mb/s
 [PASS] Container duration = 74.5 s (±0.05) — 74.5
 [PASS] File signature contains 'ftyp' (MP4/ISO-BMFF)
 [PASS] Fast-start layout (moov atom before mdat)
-       video       : Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1080x1920 [SAR 1:1 DAR 9:16], 10673 kb/s, 30 fps, 30 tbr, 90k tbn (default)
+       video       : Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1080x1920 [SAR 1:1 DAR 9:16], 10692 kb/s, 30 fps, 30 tbr, 90k tbn (default)
        audio       : Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 191 kb/s (default)
 [PASS] Video codec H.264
 [PASS] H.264 High profile
@@ -84,6 +85,11 @@ GOLDSBORO — 1961 · FINAL QC REPORT
 [PASS] Fades to black between the map and the final title (luma <= 18.5 at 68.05 s) — YAVG 16.4089
        final frame average luma: 16.00 (black level 16)
 [PASS] Film fades to black on the final frame (average luma <= 18) — YAVG 16.0
+
+7. Map marker position (Scenes 4 & 8)
+-------------------------------------
+       crash-area marker probe: Scene 4 30.15 s rgb=(234,185,116) at (599,467); Scene 8 66.40 s rgb=(231,184,119) at (594,449)
+[PASS] Crash-area marker sits at Faro on the map (amber dot probe, Scenes 4 & 8)
 
 SUMMARY
 -------

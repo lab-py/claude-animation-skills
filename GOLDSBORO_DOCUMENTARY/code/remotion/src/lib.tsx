@@ -5,9 +5,8 @@ import timing from './generated/timing.json';
 export const FPS = timing.fps;
 export const WIDTH = timing.width;
 export const HEIGHT = timing.height;
-export const DURATION = timing.duration;
 export const MARKS = timing.marks;
-export type ChunkTime = {start: number; end: number; duration: number};
+type ChunkTime = {start: number; end: number; duration: number};
 /** Real speech timing of every narration chunk (absolute seconds). */
 export const CH = timing.chunks as Record<string, ChunkTime>;
 
@@ -39,13 +38,12 @@ export const prog = (t: number, a: number, b: number): number => {
   if (b <= a) return t >= b ? 1 : 0;
   return Math.min(1, Math.max(0, (t - a) / (b - a)));
 };
-export const easeOutCubic = (x: number): number => 1 - Math.pow(1 - x, 3);
+const easeOutCubic = (x: number): number => 1 - Math.pow(1 - x, 3);
 const easeInOutCubic = (x: number): number => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 const easeOutQuint = (x: number): number => 1 - Math.pow(1 - x, 5);
 export const eOut = (t: number, a: number, b: number): number => easeOutCubic(prog(t, a, b));
 export const eIO = (t: number, a: number, b: number): number => easeInOutCubic(prog(t, a, b));
 export const eOutQ = (t: number, a: number, b: number): number => easeOutQuint(prog(t, a, b));
-export const lerp = (a: number, b: number, p: number): number => a + (b - a) * p;
 export const useT = (): number => useCurrentFrame() / FPS;
 
 /** Masked line reveal for big typography. */
@@ -67,12 +65,6 @@ export const LineReveal: React.FC<{
 
 export const fmt = (n: number, digits = 0): string =>
   n.toLocaleString('en-US', {minimumFractionDigits: digits, maximumFractionDigits: digits});
-
-export const clock = (s: number): string => {
-  const m = Math.floor(s / 60);
-  const r = Math.floor(s % 60);
-  return `${m}:${String(r).padStart(2, '0')}`;
-};
 
 /** Generic fade-in at `at` / fade-out ending at `out` (absolute seconds). */
 export const Fade: React.FC<{

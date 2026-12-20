@@ -127,7 +127,7 @@ CHUNKS = [
 
 
 # Deterministic per-line sampling seeds. Seed 1 is the default for every line; "s1a" uses
-# seed 2 so its opening take fits before the fixed start of "s1b" (5.75 s).
+# seed 2 so its opening take fits before the start of "s1b" (4.75 s on the 74.5 s grid).
 SEEDS = {"s1a": 2}
 
 # Per-line level trims in dB (expressive dynamics: tense passages pushed, reflective lines

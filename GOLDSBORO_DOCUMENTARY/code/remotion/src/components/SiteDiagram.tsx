@@ -33,9 +33,9 @@ export const SiteDiagram: React.FC<{a: number; at: number}> = ({a, at}) => {
 
       {/* scale bar */}
       <g opacity={pc}>
-        <line x1="60" y1="62" x2="166" y2="62" stroke="#c7d6dc" strokeWidth="2" />
+        <line x1="60" y1="62" x2="164" y2="62" stroke="#c7d6dc" strokeWidth="2" />
         <line x1="60" y1="54" x2="60" y2="70" stroke="#c7d6dc" strokeWidth="2" />
-        <line x1="166" y1="54" x2="166" y2="70" stroke="#c7d6dc" strokeWidth="2" />
+        <line x1="164" y1="54" x2="164" y2="70" stroke="#c7d6dc" strokeWidth="2" />
         <text x="60" y="46" fontFamily={FONT.mono} fontSize="17" fill={C.muted} letterSpacing="1">
           1,000 ft
         </text>

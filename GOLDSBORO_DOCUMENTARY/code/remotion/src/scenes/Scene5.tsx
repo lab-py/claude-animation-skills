@@ -5,9 +5,9 @@ import {SafetyChain} from '../components/SafetyChain';
 
 const STAGE_TIMES = [33.65, 34.11, 34.57, 35.03, 35.49];
 
-/* ---------- Weapon 1 parachute descent schematic (28-ft pilot + 100-ft main chute) ---------- */
+/* ---------- Weapon 1 parachute descent schematic (28-ft drogue + 100-ft main chute) ---------- */
 const W1Descent: React.FC<{a: number}> = ({a}) => {
-  const yB = 150 + 200 * prog(a, 31.3, 33.4);
+  const yB = 200 + 150 * prog(a, 31.3, 33.4);
   return (
     <svg viewBox="0 0 460 600" preserveAspectRatio="xMidYMid meet" style={{width: '100%', height: '100%', display: 'block'}}>
       <defs>
@@ -48,8 +48,8 @@ const W1Descent: React.FC<{a: number}> = ({a}) => {
         {/* canopy labels */}
         <text x="118" y="-98" fontFamily={FONT.num} fontWeight={600} fontSize="27" fill={C.amberBright}>100 ft</text>
         <text x="118" y="-74" fontFamily={FONT.mono} fontSize="15" fill={C.muted} letterSpacing="1.4">MAIN CHUTE</text>
-        <text x="-118" y="-116" textAnchor="end" fontFamily={FONT.num} fontWeight={600} fontSize="23" fill={C.amber}>28 ft</text>
-        <text x="-118" y="-94" textAnchor="end" fontFamily={FONT.mono} fontSize="14" fill={C.muted} letterSpacing="1.2">PILOT</text>
+        <text x="118" y="-42" fontFamily={FONT.num} fontWeight={600} fontSize="23" fill={C.amber}>28 ft</text>
+        <text x="118" y="-20" fontFamily={FONT.mono} fontSize="14" fill={C.muted} letterSpacing="1.2">DROGUE</text>
       </g>
 
       {/* weapon tag */}
@@ -230,7 +230,7 @@ export const Scene5: React.FC = () => {
               label="WEAPON 1 · AFT BOMB BAY · PARACHUTES"
               value="100 ft"
               unit="MAIN CHUTE"
-              formula="28 ft + PILOT CHUTE · RELEASE 7,000–9,000 ft"
+              formula="28 ft DROGUE + PILOT CHUTE · RELEASE 7,000–9,000 ft"
               color={C.amberBright}
               size={124}
             />

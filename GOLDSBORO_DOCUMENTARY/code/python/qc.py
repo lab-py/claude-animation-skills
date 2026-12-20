@@ -189,6 +189,9 @@ def main() -> int:
     R.check("Data readout + schematic components present (DataReadout, SafetyChain, SiteDiagram, Switch graphic)",
             all(k in all_src for k in ["DataReadout", "SafetyChain", "SiteDiagram", "SwitchPanel"]))
     R.check("No old display-copy component left (Display removed from lib.tsx)", "export const Display" not in tsx.get("lib.tsx", ""))
+    R.check("Crash-area marker is drawn inside the MapSvg viewBox (Scenes 4 and 8)",
+            all("<MapSvg" in s and "<MapMarkers" in s for s in [
+                tsx.get("scenes/Scene4.tsx", ""), tsx.get("scenes/Scene8.tsx", "")]))
 
     # ---------------------------------------------------------------- container
     R.head("3. Container and streams")
@@ -301,6 +304,47 @@ def main() -> int:
     last_y = ys[-1] if ys else None
     R.info(f"final frame average luma: {last_y:.2f} (black level 16)" if last_y is not None else "final frame average luma: not measured")
     R.check("Film fades to black on the final frame (average luma <= 18)", last_y is not None and last_y <= 18.0, f"YAVG {last_y}")
+
+    # ---------------------------------------------------------------- map marker probe
+    R.head("7. Map marker position (Scenes 4 & 8)")
+    maps = json.loads((DOC / "code" / "remotion" / "src" / "generated" / "maps.json").read_text(encoding="utf-8"))
+    faro = maps["landmarks"]["faro"]
+    vb = maps["viewBoxes"]["region"]
+
+    def marker_xy(stage):
+        # same aspect-fit as MapSvg (preserveAspectRatio="xMidYMid meet")
+        l, tp, w, h = stage
+        sc = min(w / vb[2], h / vb[3])
+        return (l + (w - vb[2] * sc) / 2 + (faro["x"] - vb[0]) * sc,
+                tp + (h - vb[3] * sc) / 2 + (faro["y"] - vb[1]) * sc)
+
+    probes = [(30.15, marker_xy((72, 190, 936, 655.2)), "Scene 4"),
+              (66.40, marker_xy((72, 196, 936, 600)), "Scene 8")]
+    probe_ok = True
+    probe_txt = []
+    for tt, (px, py), name in probes:
+        raw = subprocess.run([FFMPEG, "-hide_banner", "-v", "error", "-ss", f"{tt:.2f}", "-i", str(FINAL), "-frames:v", "1",
+                              "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, timeout=120).stdout
+        if len(raw) != 1080 * 1920 * 3:
+            probe_ok = False
+            probe_txt.append(f"{name} {tt:.2f} s: frame not decoded")
+            continue
+        cx, cy = int(round(px)), int(round(py))
+        r = g = b = 0.0
+        n = 0
+        for dy in range(-2, 3):
+            for dx in range(-2, 3):
+                i = ((cy + dy) * 1080 + (cx + dx)) * 3
+                r += raw[i]
+                g += raw[i + 1]
+                b += raw[i + 2]
+                n += 1
+        r, g, b = r / n, g / n, b / n
+        ok = r > 180 and g > 130 and b < 175 and (r - b) > 50
+        probe_ok = probe_ok and ok
+        probe_txt.append(f"{name} {tt:.2f} s rgb=({r:.0f},{g:.0f},{b:.0f}) at ({cx},{cy})")
+    R.info("crash-area marker probe: " + "; ".join(probe_txt))
+    R.check("Crash-area marker sits at Faro on the map (amber dot probe, Scenes 4 & 8)", probe_ok)
 
     # ---------------------------------------------------------------- summary
     R.head("SUMMARY")

@@ -5,12 +5,12 @@
 | Property | Value |
 |---|---|
 | File | [`../../goldsboro-1961.mp4`](../../goldsboro-1961.mp4) (workspace root, outside `GOLDSBORO_DOCUMENTARY/`) |
-| Size | 101,271,922 bytes (≈ 96.6 MiB / 101.3 MB) |
-| SHA-256 | `35bb6e30906c74d0ab68430a94b93d6d00b6b96cdfbff8fbdc8f537317f6857f` |
+| Size | 101,447,215 bytes (≈ 96.8 MiB / 101.4 MB) |
+| SHA-256 | `0930241d4266e99d753d548da6987006327e77f02d55323a3402a8f1a04be8da` |
 | Container | MP4 (ISO-BMFF, `isom`), fast-start (`moov` before `mdat`) |
-| Video | H.264 High, yuv420p, 1080×1920 (9:16, SAR 1:1), 30 fps, 2,235 frames, 74.500 s, ≈ 10.68 Mb/s, progressive, BT.709 (primaries/transfer/matrix explicitly signalled via `h264_metadata`) |
+| Video | H.264 High, yuv420p, 1080×1920 (9:16, SAR 1:1), 30 fps, 2,235 frames, 74.500 s, ≈ 10.70 Mb/s, progressive, BT.709 (primaries/transfer/matrix explicitly signalled via `h264_metadata`) |
 | Audio | AAC-LC, 48 kHz stereo, 191,887 b/s (≈ 191 kb/s; 192 kb/s target), 74.5 s |
-| Overall bitrate | ≈ 10.87 Mb/s |
+| Overall bitrate | ≈ 10.89 Mb/s |
 | Loudness (measured on final MP4) | **−16.03 LUFS integrated**, **−1.89 dBTP true peak**, LRA 7.8 LU (EBU R128 / FFmpeg `loudnorm`) |
 | Colour / finishing | Dark archival grade, amber/red accents, subtle animated procedural film grain, vignette, cross-fade dips at scene changes |
 | Subtitles | Delivered separately as [`../subtitles/goldsboro-1961.srt`](../subtitles/goldsboro-1961.srt) (also copied to [`goldsboro-1961.srt`](goldsboro-1961.srt)); separate burned-in caption layer in the picture; 28 cues, max 2 lines, white bold Inter, lower third |
@@ -21,9 +21,9 @@
 2. **Music, sound design, mix & master** — `code/python/build_audio.py` re-rendered every stem for 74.5 s: original synthesised score, 14 Freesound CC0 recordings, synthetic effects; seven stems; ducking; one brief silence after "Neither weapon detonated."; −16 LUFS master with limiter. Mechanical ticks follow the five safety-sequence stages (33.65, 34.11, 34.57, 35.03, 35.49 s), soft switch clicks at 37.60 s and 39.44 s (SAFE), data-reveal ticks on each readout; main hits at 25.02 s (break-up), 27.06 s (weapon separation), 39.44 s (SAFE reveal), 45.05 s (Weapon 2 ground impact — dull thud and debris, no explosion), 60.15 s (S7→S8 swell), 68.10 s (title card). Result: `audio/final_mix.wav` (48 kHz stereo 24-bit, 74.5 s).
 3. **Picture** — Remotion 4.0.550 project `code/remotion/`, rendered picture-only:
    `npx remotion render src/index.ts Goldsboro picture.mp4 --muted --codec=h264 --crf=15 --x264-preset=medium --pixel-format=yuv420p --concurrency=4 --overwrite` → 2,235 frames, 99.4 MB, 74.50 s.
-   Scenes were rebuilt around **verified values and code-drawn schematics** instead of repeated narration text: `DataReadout` (mono label + big Poppins value + unit + formula), `SafetyChain` (5 stages + MC-772 SAFE gate), `SiteDiagram` (wreckage field to scale), B-52G plan view, break-up stage, parachute diagram, MC-772 switch panel, W2 free-fall diagram and a dated declassification timeline. All `Display` narration-copy components were removed; document-page images (`public/docs/`) and unused photos/clips were removed from `code/remotion/public/` and the layout was fixed so no label is clipped. Fonts remain self-hosted and loaded with the `FontFace` API.
+   Scenes were rebuilt around **verified values and code-drawn schematics** instead of repeated narration text: `DataReadout` (mono label + big Poppins value + unit + formula), `SafetyChain` (5 stages + MC-772 SAFE gate), `SiteDiagram` (wreckage field to scale), B-52G plan view, break-up stage, parachute diagram, MC-772 switch panel, W2 free-fall diagram and a dated declassification timeline. All `Display` narration-copy components were removed; document-page images (`public/docs/`) and unused photos/clips were removed from `code/remotion/public/` and the layout was fixed so no label is clipped. A post-audit pass fixed four visual issues before the final render: the crash-area marker is now drawn inside the map SVG at the Faro coordinates (it had been double-offset outside Wayne County in Scenes 4 and 8); the Scene 5 parachute labels (`100 ft MAIN CHUTE`, `28 ft DROGUE`) sit on the right column clear of the release-altitude lines; the Scene 4 break-up title sits on a dark top scrim; and the Scene 7 readout counts the lit stages (`0 → 5 / 5`) in step with the chain, with its footer appearing as the gate closes. Fonts remain self-hosted and loaded with the `FontFace` API.
 4. **Final assembly** — `code/ffmpeg/encode_final.sh`: stream-copies the H.264 picture, rewrites colour metadata to BT.709, encodes the master WAV once to AAC-LC 192 kb/s with `-aac_coder fast`, pins duration to 74.5 s, `+faststart`, neutral metadata tags (title and sources only).
-5. **QC** — `code/python/qc.py` → [`qc_report.txt`](qc_report.txt): **all 48 checks pass** (tree, SRT rules, licence CSV integrity + archive-photo coverage, design constraints — no document scan loaded / schematics present, streams, full decode, frame count, loudness, silencedetect no-pause check, Scene 6 silence, black-frame scan, fade-to-black, final fade).
+5. **QC** — `code/python/qc.py` → [`qc_report.txt`](qc_report.txt): **all 50 checks pass** (tree, SRT rules, licence CSV integrity + archive-photo coverage, design constraints — no document scan loaded, schematics present, marker drawn inside the map SVG, streams, full decode, frame count, loudness, silencedetect no-pause check, Scene 6 silence, black-frame scan, fade-to-black, final fade, and an amber-dot pixel probe at 30.15 s and 66.40 s confirming the crash-area marker sits at Faro).
 
 ## Measured checks on the final MP4
 
@@ -34,11 +34,12 @@
 - **Loudness on final MP4:** −16.03 LUFS integrated, −1.89 dBTP true peak, LRA 7.8 LU. Master WAV: −16.02 LUFS, −1.89 dBTP, LRA 7.8 LU (`audio/loudness_report.txt`).
 - **Black-frame scan:** 0.00–0.27, 7.73–7.93, 17.63–17.87, 24.93–25.13, 31.17–31.37, 40.97–41.13, 48.63–48.90, 60.93–61.10, 67.97–68.27 and 74.00–74.47 s (opening/closing fades, brief scene dips, fade between the map and the title card, final fade-out). No black frames during 38.8–40.5 s. Luma at 68.05 s is 16.41 (black level 16) and the final frame is 16.00.
 - **Licence CSV:** `credits/asset_licences.csv` parses to 51 data rows × 11 columns, no empty cells, unique asset IDs, licence and source URL on every row, and all 15 photographs in `archives/photographs/` have a row (checked by `qc.py`).
-- **QC:** `code/python/qc.py` re-run on this file: **all 48 checks pass**.
+- **Map marker probe:** on the delivered MP4, the 5×5 px patch at the projected Faro position is rgb(234,185,116) at 30.15 s (Scene 4, pixel 599,467) and rgb(231,184,119) at 66.40 s (Scene 8, pixel 594,449) — the amber dot, inside the highlighted Wayne County polygon.
+- **QC:** `code/python/qc.py` re-run on this file: **all 50 checks pass**.
 
 ## Frame/sync inspection of the final file
 
-The whole film was reviewed on contact sheets extracted from a half-scale draft render (0.5–74.4 s across all eight scenes), then the delivered MP4 was checked on frames extracted at 6.9, 9.0, 14.2, 20.5, 28.2, 39.8, 42.6, 45.4, 47.4, 50.2, 55.6, 58.4, 62.8, 66.6, 69.6 and 73.8 s (full-resolution extracts for 6.9, 42.6, 50.2 and 69.6 s, plus a Remotion still of the corrected 50.2 s layout). The first final render showed left-clipped labels on the wreckage-field diagram; the labels were re-anchored, re-rendered and checked at 50.2 s. They confirm: one data readout or schematic plus the bottom subtitle on every beat; five-stage chain + MC-772 SAFE gate in Scene 1 (6.9 s); B-52G 58-0187 plate, 3.8 Mt formula, route map and 24 h dial (9.0–16.8 s); fuel-leak plan view, 12,333 lb/min formula and live counter (19.0–22.9 s); break-up, casualties and separation altitudes (26.2–28.2 s); W1 photo, parachute diagram, chain, MC-772 panel and the lit SAFE indicator with "0 / 2 weapons armed" (32.4–39.8 s); W2 free-fall diagram, `t = sqrt(2h/g)` readout, impact debris without fireball, "0 detonations" (42.6–47.4 s); wreckage-field plan view to scale and arming-path chain (50.2–55.6 s); declassification timeline (58.4–60.0 s); "~ 500× Hiroshima" yield comparison, 53/61-year map readout, black beat at 68.05 s, final title "GOLDSBORO — 1961" with the final subtitle, and fade to black (73.8–74.4 s). No document scans, no narration copy on the picture layer, no production mentions or watermarks appear on screen.
+The whole film was reviewed on contact sheets extracted from a half-scale draft render (0.5–74.4 s across all eight scenes), then the delivered MP4 was checked on frames extracted across three passes (6.9, 9.0, 14.2, 20.5, 28.2, 39.8, 42.6, 45.4, 47.4, 50.2, 55.6, 58.4, 62.8, 66.6, 69.6, 73.8 s, plus 28.2, 31.6, 54.8 and 66.4 s after the audit fixes, and Remotion stills at 31.4, 51.3, 55.4, 66.4 s). The first final render showed left-clipped labels on the wreckage-field diagram; the labels were re-anchored and checked at 50.2 s. The audit then found the crash-area marker outside Wayne County (double HTML offset) and an overlap in the Scene 5 descent labels; both were fixed, the Scene 4 title scrim and Scene 7 stage count were aligned, and the film was re-rendered a final time. They confirm: one data readout or schematic plus the bottom subtitle on every beat; five-stage chain + MC-772 SAFE gate in Scene 1 (6.9 s); B-52G 58-0187 plate, 3.8 Mt formula, route map and 24 h dial (9.0–16.8 s); fuel-leak plan view, 12,333 lb/min formula and live counter (19.0–22.9 s); break-up, casualties and separation altitudes (26.2–28.2 s); W1 photo, parachute diagram, chain, MC-772 panel and the lit SAFE indicator with "0 / 2 weapons armed" (32.4–39.8 s); W2 free-fall diagram, `t = sqrt(2h/g)` readout, impact debris without fireball, "0 detonations" (42.6–47.4 s); wreckage-field plan view to scale and arming-path chain (50.2–55.6 s); declassification timeline (58.4–60.0 s); "~ 500× Hiroshima" yield comparison, 53/61-year map readout, black beat at 68.05 s, final title "GOLDSBORO — 1961" with the final subtitle, and fade to black (73.8–74.4 s). No document scans, no narration copy on the picture layer, no production mentions or watermarks appear on screen.
 
 ## Honest limitations
 
@@ -52,7 +53,7 @@ The whole film was reviewed on contact sheets extracted from a half-scale draft 
 
 - `code/remotion/public/` holds only the files the scenes load: 4 photos (`b52g_in_flight_01.jpg`, `b52g_in_flight_02.jpg`, `weapon1_color.jpg`, `loc_wake_hay_1939.jpg`), 1 clip (`clip_clouds.mp4`), fonts + OFL texts, `textures/grain.png`, `audio/final_mix.wav`, `subtitles/goldsboro-1961.srt`. No `docs/` folder: the three report page renders and the NARA memo scan stay in `archives/documents/` only. The other 3 photos and 3 clips stay in `archives/` only. `prepare_archives.py` was updated to match.
 - `code/remotion/node_modules` is not committed in the bundle; `npm ci` restores it from `package-lock.json`.
-- The delivered file was re-rendered, re-muxed and re-uploaded after the compact-cut rework; it is now SHA-256 `35bb6e30…` (101,271,922 bytes), 74.5 s.
+- The delivered file was re-rendered, re-muxed and re-uploaded after the compact-cut rework and the audit fixes; it is now SHA-256 `0930241d…` (101,447,215 bytes), 74.5 s.
 
 ## Outputs in this folder
 
@@ -60,5 +61,5 @@ The whole film was reviewed on contact sheets extracted from a half-scale draft 
 |---|---|
 | `EXPORT_NOTES.md` | This document |
 | `goldsboro-1961.srt` | Copy of the final English SRT as exported |
-| `qc_report.txt` | Full machine-generated QC log (48 checks) |
+| `qc_report.txt` | Full machine-generated QC log (50 checks) |
 | `checksums.sha256` | SHA-256 of the final MP4 and key deliverables |
