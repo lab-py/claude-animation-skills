@@ -1,11 +1,10 @@
 import React from 'react';
-import {Img, staticFile} from 'remotion';
-import {Background, C, CH, Display, MARKS, SceneFade, eIO, eOut, eOutQ, prog, useT} from '../lib';
+import {Background, C, CH, DataReadout, FONT, MARKS, Panel, SceneFade, eIO, eOut, eOutQ, prog, useT} from '../lib';
 
 /** Illustrative reconstruction of Weapon 2's free-fall, failed parachute, impact and break-up (no explosion). */
 const FallStage: React.FC<{a: number}> = ({a}) => {
   const groundY = 690;
-  const releaseA = 73.55;
+  const releaseA = 41.55;
   const impact = MARKS.impact;
   const impactX = 454;
 
@@ -17,16 +16,16 @@ const FallStage: React.FC<{a: number}> = ({a}) => {
   const hit = dt >= 0;
 
   // failed parachute: it tries to open, collapses at once, then disappears
-  const chuteIn = eOut(a, 72.62, 72.8);
-  const chuteFail = eIO(a, 72.84, 73.2);
-  const chuteOp = chuteIn * (1 - prog(a, 73.25, 73.6));
+  const chuteIn = eOut(a, 43.42, 43.6);
+  const chuteFail = eIO(a, 43.62, 43.98);
+  const chuteOp = chuteIn * (1 - prog(a, 44.02, 44.35));
   const squeeze = 1 - 0.62 * chuteFail;
-  const crossOp = eOut(a, 72.98, 73.18) * (1 - prog(a, 73.3, 73.6));
+  const crossOp = eOut(a, 43.78, 43.95) * (1 - prog(a, 44.05, 44.35));
 
   const dust = Array.from({length: 22}).map((_, i) => {
     if (!hit) return null;
     const d2 = Math.max(0, dt);
-    const ang = -Math.PI * (0.1 + 0.8 * ((i * 47) % 100) / 100);
+    const ang = -Math.PI * (0.1 + (0.8 * ((i * 47) % 100)) / 100);
     const sp = 50 + (i % 5) * 28;
     const q = Math.min(1, d2 / 1.9);
     const dx = Math.cos(ang) * sp * q;
@@ -68,6 +67,17 @@ const FallStage: React.FC<{a: number}> = ({a}) => {
       </defs>
       <rect x="0" y="0" width="900" height="770" fill="url(#sky6)" />
 
+      {/* estimated release-altitude bracket */}
+      <g opacity={eOut(a, 41.45, 41.9)}>
+        <line x1="64" y1="300" x2="64" y2="520" stroke="#7f97a3" strokeWidth="1.4" />
+        <line x1="54" y1="300" x2="74" y2="300" stroke="#7f97a3" strokeWidth="1.4" />
+        <line x1="54" y1="520" x2="74" y2="520" stroke="#7f97a3" strokeWidth="1.4" />
+        <line x1="54" y1="410" x2="74" y2="410" stroke="#7f97a3" strokeWidth="1" opacity="0.6" />
+        <text x="86" y="294" fontFamily={FONT.mono} fontSize="21" fill={C.ink} letterSpacing="0.6">5,000 ft</text>
+        <text x="86" y="542" fontFamily={FONT.mono} fontSize="21" fill={C.ink} letterSpacing="0.6">2,000 ft</text>
+        <text x="86" y="574" fontFamily={FONT.mono} fontSize="15" fill={C.muted} letterSpacing="1.8">EST. RELEASE ALTITUDE · NOT TO SCALE</text>
+      </g>
+
       {/* ground */}
       <line x1="36" y1={groundY} x2="812" y2={groundY} stroke="#b6c5cc" strokeWidth="1.6" />
       <rect x="36" y={groundY} width="776" height="46" fill="url(#groundHatch6)" />
@@ -75,9 +85,10 @@ const FallStage: React.FC<{a: number}> = ({a}) => {
       {/* separation point + dashed drop axis */}
       <line x1="446" y1="275" x2={bx} y2={Math.min(by, groundY)} stroke="#d9a08a" strokeWidth="1.3" strokeDasharray="2 6" opacity="0.55" />
       <circle cx="446" cy="275" r="9" fill="none" stroke="#e3aa93" strokeWidth="1.4" />
+      <text x="466" y="270" fontFamily={FONT.mono} fontSize="18" fill={C.muted} letterSpacing="1.4">SEPARATION</text>
 
       {/* failing parachute */}
-      {a > 72.58 && a < 73.7 ? (
+      {a > 43.38 && a < 44.45 ? (
         <g opacity={Math.max(0, chuteOp)}>
           <g transform={`translate(${bx},${by - 86}) scale(${squeeze},${1})`}>
             <path d="M-40,0 Q-36,-42 0,-44 Q36,-42 40,0" fill="rgba(217,160,138,0.08)" stroke="#e3aa93" strokeWidth="1.8" strokeDasharray="5 5" />
@@ -93,7 +104,7 @@ const FallStage: React.FC<{a: number}> = ({a}) => {
       ) : null}
 
       {/* falling bomb */}
-      {!hit && a >= 72.55 ? (
+      {!hit && a >= 41.55 ? (
         <g transform={`translate(${bx},${by}) rotate(${rot})`}>
           <polygon points="-8,-25 8,-25 4,-15 -4,-15" fill="rgba(70,32,26,0.92)" stroke="#e3aa93" strokeWidth="1.2" />
           <rect x="-6.5" y="-16" width="13" height="34" rx="5.5" fill="rgba(70,32,26,0.92)" stroke="#e3aa93" strokeWidth="1.4" />
@@ -106,7 +117,7 @@ const FallStage: React.FC<{a: number}> = ({a}) => {
         <>
           <ellipse cx={impactX} cy={groundY} rx={210} ry={84} fill="url(#dustGlow6)" opacity={Math.max(0, 1 - dt / 1.4)} />
           {[0, 1, 2].map((i) => {
-            const ph = ((dt * 1.05 + i * 0.33) % 1 + 1) % 1;
+            const ph = (((dt * 1.05 + i * 0.33) % 1) + 1) % 1;
             return (
               <ellipse
                 key={i}
@@ -134,100 +145,70 @@ const FallStage: React.FC<{a: number}> = ({a}) => {
   );
 };
 
-/** SCENE 6 — THE SECOND BOMB (01:10–01:22) */
+/** SCENE 6 — THE SECOND BOMB (00:41.0–00:48.75) */
 export const Scene6: React.FC = () => {
-  const t = useT(); // local 0..12
-  const a = 70 + t;
-
-  const aOut = 1 - eOut(t, 2.2, 2.45);
-  const bIn = eOut(t, 2.4, 2.62);
-  const jolt = t > MARKS.impact - 70 ? 7 * Math.exp(-(t - (MARKS.impact - 70)) * 7) * Math.sin((t - (MARKS.impact - 70)) * 42) : 0;
+  const t = useT(); // local 0..7.75
+  const a = 41.0 + t;
+  const jolt = t > MARKS.impact - 41 ? 7 * Math.exp(-(t - (MARKS.impact - 41)) * 7) * Math.sin((t - (MARKS.impact - 41)) * 42) : 0;
 
   return (
     <Background glow="red" style={{backgroundColor: '#06090c'}}>
-      {/* ---------- PHASE A: recovery photograph (70.0–72.45) ---------- */}
-      {t < 3.2 ? (
-        <div style={{position: 'absolute', inset: 0, opacity: eOut(t, 0.1, 0.5) * aOut}}>
-          <div
-            style={{
-              position: 'absolute',
-              left: 72,
-              top: 214,
-              width: 936,
-              height: 560,
-              overflow: 'hidden',
-              borderRadius: 2,
-              border: `1px solid ${C.line}`,
-              boxShadow: '0 26px 60px rgba(0,0,0,0.5)',
-              backgroundColor: '#0a1014',
-            }}
-          >
-            <Img
-              src={staticFile('photos/buried_recovery.jpg')}
-              style={{
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                objectPosition: '50% 45%',
-                transform: `scale(${1.05 + 0.08 * prog(t, 0, 3.2)}) translateX(${-10 + 16 * prog(t, 0, 3.2)}px)`,
-                filter: 'grayscale(0.3) contrast(1.08) brightness(0.86) sepia(0.12)',
-              }}
-            />
-            <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(5,8,11,0.62) 0%, rgba(5,8,11,0) 26%, rgba(5,8,11,0) 72%, rgba(5,8,11,0.6) 100%)'}} />
-          </div>
-
-          <div style={{position: 'absolute', left: 72, top: 840, width: 936}}>
-            <Display a={a} at={CH.s6a.start} out={CH.s6a.end + 0.15} size={62}>
-              THE SECOND BOMB FOLLOWED
-              <br />
-              A DIFFERENT PATH
-            </Display>
-          </div>
+      <Panel style={{left: 72, top: 186, width: 936, height: 760, transform: `translateY(${jolt}px)`}}>
+        <div style={{position: 'absolute', inset: 0}}>
+          <FallStage a={a} />
         </div>
-      ) : null}
-
-      {/* ---------- PHASE B: explanatory animation (72.4–82.0) ---------- */}
-      {t >= 2.4 ? (
-        <div style={{position: 'absolute', inset: 0, opacity: bIn}}>
-          <div
-            style={{
-              position: 'absolute',
-              left: 72,
-              top: 208,
-              width: 936,
-              height: 790,
-              borderRadius: 3,
-              border: `1px solid ${C.line}`,
-              overflow: 'hidden',
-              backgroundColor: '#0a131a',
-              boxShadow: '0 26px 60px rgba(0,0,0,0.45)',
-              transform: `translateY(${jolt}px)`,
-            }}
-          >
-            <FallStage a={a} />
-          </div>
-
-          <div style={{position: 'absolute', left: 72, top: 1030, width: 936}}>
-            <Display a={a} at={CH.s6b.start} out={CH.s6c.start - 0.03} size={76}>
-              ITS PARACHUTE
-              <br />
-              NEVER OPENED
-            </Display>
-            <Display a={a} at={CH.s6c.start} out={CH.s6d.start - 0.03} size={74}>
-              IT STRUCK THE GROUND
-              <br />
-              AND BROKE APART
-            </Display>
-            <Display a={a} at={CH.s6d.start} out={CH.s6d.end + 0.22} size={84} align="center">
-              NEITHER WEAPON
-              <br />
-              DETONATED.
-            </Display>
-          </div>
+        <div style={{position: 'absolute', left: 28, top: 24, fontFamily: FONT.mono, fontSize: 20, letterSpacing: '0.16em', color: C.muted}}>
+          WEAPON 2 · FREE-FALL DIAGRAM · ILLUSTRATIVE
         </div>
-      ) : null}
+      </Panel>
 
-      <SceneFade t={t} dur={12} inDur={0.28} outDur={0.32} />
+      <div style={{position: 'absolute', left: 72, top: 978, width: 936}}>
+        <DataReadout
+          a={a}
+          at={CH.s6a.start}
+          out={CH.s6b.start - 0.03}
+          label="WEAPON 2 · FORWARD BOMB BAY"
+          value="2,000–5,000"
+          unit="ft"
+          formula="t = sqrt(2h/g) ~ 11–18 s · VACUUM"
+          color="#e3aa93"
+          size={88}
+        />
+        <DataReadout
+          a={a}
+          at={CH.s6b.start}
+          out={CH.s6c.start - 0.03}
+          label="WEAPON 2 · PARACHUTE SYSTEM"
+          value="0"
+          unit="DEPLOYED"
+          formula="DEPLOYMENT BAG FOUND AT RELEASE POINT"
+          color="#e3aa93"
+          size={148}
+        />
+        <DataReadout
+          a={a}
+          at={CH.s6c.start}
+          out={CH.s6d.start - 0.03}
+          label="GROUND IMPACT"
+          value="1,500"
+          unit="ft PAST WRECKAGE"
+          formula="TIMER STOPPED AT ~ 12 s"
+          color="#e3aa93"
+          size={136}
+        />
+        <DataReadout
+          a={a}
+          at={CH.s6d.start}
+          out={CH.s6d.end + 0.22}
+          label="RESULT · 2 × MK 39"
+          value="0"
+          unit="DETONATIONS"
+          formula="W1 SAFE · W2 SAFE"
+          size={150}
+        />
+      </div>
+
+      <SceneFade t={t} dur={7.75} inDur={0.28} outDur={0.3} />
     </Background>
   );
 };

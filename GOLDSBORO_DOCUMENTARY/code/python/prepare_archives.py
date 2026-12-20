@@ -28,7 +28,7 @@ def cp(src: Path, dst: Path) -> None:
 def main() -> None:
     for sub in ["archives/photographs", "archives/footage/clips", "archives/documents/rendered_pages",
                 "archives/documents/figures", "archives/maps", "audio/sound_effects/sources",
-                "code/remotion/public/photos", "code/remotion/public/docs", "code/remotion/public/footage",
+                "code/remotion/public/photos", "code/remotion/public/footage",
                 "code/remotion/public/fonts", "code/remotion/public/textures", "code/remotion/public/audio"]:
         (DOC / sub).mkdir(parents=True, exist_ok=True)
 
@@ -69,29 +69,19 @@ def main() -> None:
     cp(RAW / "film" / "commons_b52_480p.webm", DOC / "archives" / "footage" / "B52_Annual_Report_1960_USAF_640x480.webm")
     for clip in ["clip_clouds.mp4", "clip_profile.mp4", "clip_headon.mp4", "clip_bank.mp4"]:
         cp(RAW / "film" / "clips" / clip, DOC / "archives" / "footage" / "clips" / clip)
-        cp(RAW / "film" / "clips" / clip, PUB / "footage" / clip)
+    # Only the clip the film loads goes to the Remotion public folder.
+    cp(RAW / "film" / "clips" / "clip_clouds.mp4", PUB / "footage" / "clip_clouds.mp4")
 
-    # Public copies: photos
+    # Public copies: only the photographs the film loads (no document pages: the
+    # declassified scans are unreadable on a phone and are replaced by schematics).
     pub_photos = {
         "b52g_in_flight_usaf_01.jpg": "b52g_in_flight_01.jpg",
         "b52g_in_flight_usaf_02.jpg": "b52g_in_flight_02.jpg",
         "goldsboro_weapon1_color_usaf_1961.jpg": "weapon1_color.jpg",
-        "goldsboro_weapon1_bw_usaf_1961.jpg": "weapon1_bw.jpg",
-        "goldsboro_weapon1_closeup_usaf_1961.jpg": "weapon1_closeup.jpg",
-        "goldsboro_buried_recovery_usaf_1961.jpg": "buried_recovery.jpg",
         "loc_wake_county_hay_1939.jpg": "loc_wake_hay_1939.jpg",
     }
     for src, dst in pub_photos.items():
         cp(DOC / "archives" / "photographs" / src, PUB / "photos" / dst)
-
-    # Public copies: documents
-    pub_docs = {
-        "rendered_pages/sandia_scdr_81-61_p10_analysis.png": "sandia_p10_analysis.png",
-        "rendered_pages/sandia_scdr_81-61_p13_mc772.png": "sandia_p13_mc772.png",
-    }
-    for src, dst in pub_docs.items():
-        cp(DOC / "archives" / "documents" / src, PUB / "docs" / dst)
-    cp(DOC / "archives" / "documents" / "nara_parker_jones_memo_page2_1969.jpg", PUB / "docs" / "nara_memo_2.jpg")
 
     # Freesound CC0 sources
     fs_map = {

@@ -27,8 +27,6 @@ from pathlib import Path
 
 import numpy as np
 import soundfile as sf
-import torch
-from pocket_tts import TTSModel
 
 ROOT = Path(__file__).resolve().parents[3]
 DOC = Path(__file__).resolve().parents[2]
@@ -41,20 +39,20 @@ SRC_GEN = DOC / "code" / "remotion" / "src" / "generated"
 SUB_DIR = DOC / "subtitles"
 
 SR = 24000
-DURATION = 115.0
+DURATION = 74.5
 FPS = 30
 VOICE = "marius"          # pocket-tts built-in voice: brighter, more expressive male; wider pitch range and energy dynamics than javert
 TEMPERATURE = 0.50        # hotter sampling: livelier prosody, wider pitch range (marius)
 
 SCENES = [
-    {"id": "s1", "start": 0.0, "end": 10.0, "title": "THE HOOK"},
-    {"id": "s2", "start": 10.0, "end": 25.0, "title": "THE MISSION"},
-    {"id": "s3", "start": 25.0, "end": 42.0, "title": "THE FAILURE"},
-    {"id": "s4", "start": 42.0, "end": 55.0, "title": "TWO BOMBS FALL"},
-    {"id": "s5", "start": 55.0, "end": 70.0, "title": "THE FIRST BOMB"},
-    {"id": "s6", "start": 70.0, "end": 82.0, "title": "THE SECOND BOMB"},
-    {"id": "s7", "start": 82.0, "end": 98.0, "title": "THE INVESTIGATION"},
-    {"id": "s8", "start": 98.0, "end": 115.0, "title": "THE ENDING"},
+    {"id": "s1", "start": 0.0, "end": 7.75, "title": "THE HOOK"},
+    {"id": "s2", "start": 7.75, "end": 17.75, "title": "THE MISSION"},
+    {"id": "s3", "start": 17.75, "end": 25.0, "title": "THE FAILURE"},
+    {"id": "s4", "start": 25.0, "end": 31.25, "title": "TWO BOMBS FALL"},
+    {"id": "s5", "start": 31.25, "end": 41.0, "title": "THE FIRST BOMB"},
+    {"id": "s6", "start": 41.0, "end": 48.75, "title": "THE SECOND BOMB"},
+    {"id": "s7", "start": 48.75, "end": 61.0, "title": "THE INVESTIGATION"},
+    {"id": "s8", "start": 61.0, "end": 74.5, "title": "THE ENDING"},
 ]
 
 # Chunk definition. `start` = fixed second, or dict(prev=<id>, gap=<seconds>)
@@ -63,68 +61,68 @@ SCENES = [
 # One chunk = one subtitle cue.
 CHUNKS = [
     {"id": "s1a", "scene": "s1", "tts": "What if two nuclear bombs fell out of the sky... over American soil?",
-     "display": "What if two nuclear bombs fell\nout of the sky... over American soil?", "start": 1.05},
+     "display": "What if two nuclear bombs fell\nout of the sky... over American soil?", "start": 0.95},
     {"id": "s1b", "scene": "s1", "tts": "And what if one of them came terrifyingly close to detonating?",
-     "display": "And what if one of them came\nterrifyingly close to detonating?", "start": 5.75},
+     "display": "And what if one of them came\nterrifyingly close to detonating?", "start": 4.75},
 
     {"id": "s2a", "scene": "s2", "tts": "January twenty-fourth, nineteen sixty-one.",
-     "display": "January 24, 1961.", "start": 10.55},
+     "display": "January 24, 1961.", "start": 8.15},
     {"id": "s2b1", "scene": "s2", "tts": "A B-52 bomber was flying over North Carolina,",
-     "display": "A B-52 bomber was flying over\nNorth Carolina,", "start": 14.05},
+     "display": "A B-52 bomber was flying over\nNorth Carolina,", "start": 10.70},
     {"id": "s2b2", "scene": "s2", "tts": "carrying two Mark 39 hydrogen bombs.",
-     "display": "carrying two Mark 39\nhydrogen bombs.", "start": {"prev": "s2b1", "gap": 0.10}},
+     "display": "carrying two Mark 39\nhydrogen bombs.", "start": {"prev": "s2b1", "gap": 0.12}},
     {"id": "s2c", "scene": "s2", "tts": "It was supposed to be another routine mission.",
-     "display": "It was supposed to be another\nroutine mission.", "start": {"prev": "s2b2", "gap": 0.50}, "min_start": 19.95},
+     "display": "It was supposed to be another\nroutine mission.", "start": 15.55},
 
     {"id": "s3a", "scene": "s3", "tts": "Then disaster began.",
-     "display": "Then disaster began.", "start": 25.55},
+     "display": "Then disaster began.", "start": 18.15},
     {"id": "s3b", "scene": "s3", "tts": "A severe fuel leak developed on the right wing.",
-     "display": "A severe fuel leak developed\non the right wing.", "start": 28.05},
+     "display": "A severe fuel leak developed\non the right wing.", "start": 19.55},
     {"id": "s3c1", "scene": "s3", "tts": "The aircraft started losing fuel,",
-     "display": "The aircraft started losing fuel,", "start": 31.20},
+     "display": "The aircraft started losing fuel,", "start": 21.70},
     {"id": "s3c2", "scene": "s3", "tts": "and the crew struggled to keep control.",
-     "display": "and the crew struggled\nto keep control.", "start": {"prev": "s3c1", "gap": 0.10}},
+     "display": "and the crew struggled\nto keep control.", "start": {"prev": "s3c1", "gap": 0.12}},
 
     {"id": "s4a", "scene": "s4", "tts": "The bomber began breaking apart.",
-     "display": "The bomber began breaking apart.", "start": 42.45},
+     "display": "The bomber began breaking apart.", "start": 25.40},
     {"id": "s4b1", "scene": "s4", "tts": "Both nuclear weapons separated from the aircraft,",
-     "display": "Both nuclear weapons separated\nfrom the aircraft,", "start": 45.35},
+     "display": "Both nuclear weapons separated\nfrom the aircraft,", "start": 27.05},
     {"id": "s4b2", "scene": "s4", "tts": "and fell toward the ground.",
-     "display": "and fell toward the ground.", "start": {"prev": "s4b1", "gap": 0.08}},
+     "display": "and fell toward the ground.", "start": {"prev": "s4b1", "gap": 0.10}},
 
     {"id": "s5a", "scene": "s5", "tts": "One bomb deployed its parachute.",
-     "display": "One bomb deployed its parachute.", "start": 55.40},
+     "display": "One bomb deployed its parachute.", "start": 31.60},
     {"id": "s5b", "scene": "s5", "tts": "Its safety sequence advanced through several stages.",
-     "display": "Its safety sequence advanced\nthrough several stages.", "start": 58.32},
+     "display": "Its safety sequence advanced\nthrough several stages.", "start": 33.55},
     {"id": "s5c1", "scene": "s5", "tts": "But one crucial detail remained:",
-     "display": "But one crucial detail remained:", "start": 62.25},
+     "display": "But one crucial detail remained:", "start": 35.98},
     {"id": "s5c2a", "scene": "s5", "tts": "Its Arm Safe switch was still in the",
-     "display": "Its Arm/Safe switch was\nstill in the", "start": 65.05, "end_at": 67.636},  # end pinned: the sentence continues with s5c2b
+     "display": "Its Arm/Safe switch was\nstill in the", "start": 37.60},
     {"id": "s5c2b", "scene": "s5", "tts": "SAFE position.",
      "display": "SAFE position.", "start": {"prev": "s5c2a", "gap": 0.10}},
 
     {"id": "s6a", "scene": "s6", "tts": "The second bomb followed a different path.",
-     "display": "The second bomb followed\na different path.", "start": 70.50},
+     "display": "The second bomb followed\na different path.", "start": 41.40},
     {"id": "s6b", "scene": "s6", "tts": "Its parachute never opened.",
-     "display": "Its parachute never opened.", "start": {"prev": "s6a", "gap": 0.30}},
+     "display": "Its parachute never opened.", "start": 43.40},
     {"id": "s6c", "scene": "s6", "tts": "It struck the ground and broke apart.",
-     "display": "It struck the ground and\nbroke apart.", "start": 75.959},  # start pinned: illustrated impact stays at 76.059 s
+     "display": "It struck the ground and\nbroke apart.", "start": 44.95},
     {"id": "s6d", "scene": "s6", "tts": "Neither weapon detonated.",
-     "display": "Neither weapon detonated.", "start": {"prev": "s6c", "gap": 0.30}, "end_at": 80.991},  # end pinned: Scene 6 silence stays at 81.07-81.42 s
+     "display": "Neither weapon detonated.", "start": 46.75},
 
     {"id": "s7a1", "scene": "s7", "tts": "Investigators examined the wreckage",
-     "display": "Investigators examined the wreckage", "start": 82.50},
+     "display": "Investigators examined the wreckage", "start": 49.10},
     {"id": "s7a2", "scene": "s7", "tts": "and uncovered serious questions about nuclear weapon safety.",
-     "display": "and uncovered serious questions\nabout nuclear weapon safety.", "start": {"prev": "s7a1", "gap": 0.10}},
+     "display": "and uncovered serious questions\nabout nuclear weapon safety.", "start": 51.00},
     {"id": "s7b", "scene": "s7", "tts": "The accident exposed how close a routine flight had come to catastrophe.",
-     "display": "The accident exposed how close a routine\nflight had come to catastrophe.", "start": {"prev": "s7a2", "gap": 0.45}},
+     "display": "The accident exposed how close a routine\nflight had come to catastrophe.", "start": 53.80},
 
     {"id": "s8a", "scene": "s8", "tts": "It was one of the most alarming nuclear accidents in American history.",
-     "display": "It was one of the most alarming\nnuclear accidents in American history.", "start": 98.60},
+     "display": "It was one of the most alarming\nnuclear accidents in American history.", "start": 61.40},
     {"id": "s8b", "scene": "s8", "tts": "Yet for years, much of the story remained out of public view.",
-     "display": "Yet for years, much of the story\nremained out of public view.", "start": 103.55},
+     "display": "Yet for years, much of the story\nremained out of public view.", "start": 64.75},
     {"id": "s8c", "scene": "s8", "tts": "Goldsboro, North Carolina. Nineteen sixty-one.",
-     "display": "Goldsboro, North Carolina. 1961.", "start": 108.35},
+     "display": "Goldsboro, North Carolina. 1961.", "start": 68.10},
 ]
 
 
@@ -186,13 +184,24 @@ def main() -> None:
     # per-line sampling seed. With the default global RNG, that draw depends on how many
     # lines were synthesised before it, so a partial re-run would give a different take.
     # Seed the global RNG once here so every line gets the same sampling seed on every run.
-    global_rng_state = torch.random.get_rng_state()
-    torch.manual_seed(0)
+    # Lines already cached on disk (identical text, fixed seed) are reused as-is, so
+    # the film can be re-timed without re-running TTS. Missing lines are synthesised
+    # with Pocket TTS (lazy import: torch/pocket_tts are only needed then).
+    missing_lines = [ch["id"] for ch in CHUNKS if not (LINES_DIR / f"{ch['id']}.wav").exists()]
+    torch = None
+    model = state = None
+    global_rng_state = None
+    if missing_lines:
+        import torch as _torch
+        from pocket_tts import TTSModel
 
-    model = TTSModel.load_model(language="english", temp=TEMPERATURE)
-    state = model.get_state_for_audio_prompt(VOICE)
-    sr = int(model.config.mimi.sample_rate)
-    assert sr == SR, f"unexpected sample rate {sr}"
+        torch = _torch
+        global_rng_state = torch.random.get_rng_state()
+        torch.manual_seed(0)
+        model = TTSModel.load_model(language="english", temp=TEMPERATURE)
+        state = model.get_state_for_audio_prompt(VOICE)
+        sr = int(model.config.mimi.sample_rate)
+        assert sr == SR, f"unexpected sample rate {sr}"
 
     timeline: dict[str, dict] = {}
     chunks_out: dict[str, dict] = {}
@@ -201,12 +210,18 @@ def main() -> None:
         cid = ch["id"]
         gain_db = DELIVERY[cid]
         seed = int(SEEDS.get(cid, 1))
-        # Deterministic local CPU synthesis: the fixed seed + the seeded global RNG
-        # reproduce this exact take.
-        torch.manual_seed(seed)
-        audio = model.generate_audio(state, ch["tts"]).detach().cpu().numpy().astype(np.float32).reshape(-1)
-        audio = trim_line(audio, SR)
-        sf.write(LINES_DIR / f"{cid}.wav", audio, SR, subtype="PCM_16")
+        line_path = LINES_DIR / f"{cid}.wav"
+        if cid not in missing_lines:
+            audio, sr_line = sf.read(line_path, dtype="float32")
+            assert sr_line == SR, f"unexpected sample rate {sr_line} in {line_path}"
+            audio = np.asarray(audio, dtype=np.float32).reshape(-1)
+        else:
+            # Deterministic local CPU synthesis: the fixed seed + the seeded global RNG
+            # reproduce this exact take.
+            torch.manual_seed(seed)
+            audio = model.generate_audio(state, ch["tts"]).detach().cpu().numpy().astype(np.float32).reshape(-1)
+            audio = trim_line(audio, SR)
+            sf.write(line_path, audio, SR, subtype="PCM_16")
         dur = len(audio) / SR
 
         st = ch["start"]
@@ -306,7 +321,8 @@ def main() -> None:
     stem_db = round(20 * np.log10(stem_gain), 2)
     print(f"narration stem: pre-normalise peak {20 * np.log10(stem_peak):.2f} dBFS -> normalised to {stem_db:.2f} dBFS; "
           f"per-line gain trims {min(v['gain_db'] for v in timeline.values()):+.1f} to {max(v['gain_db'] for v in timeline.values()):+.1f} dB")
-    torch.random.set_rng_state(global_rng_state)
+    if torch is not None:
+        torch.random.set_rng_state(global_rng_state)
 
     # Build subtitle cues from the real VO timings (one cue per chunk).
     # The split around "...still in the / SAFE position." is pinned to the generated marks:
@@ -335,14 +351,14 @@ def main() -> None:
                 raise SystemExit(f"cue {cue['id']} line too long ({len(line)}): {line}")
 
     marks = {
-        "titleReveal": 1.20,
+        "titleReveal": 0.45,
         "safeSilenceStart": round(timeline["s5c2a"]["end"], 3),
         "safeWord": round(timeline["s5c2b"]["start"], 3),
         "safeSilence": round(timeline["s5c2b"]["start"] - timeline["s5c2a"]["end"], 3),
         "impact": round(timeline["s6c"]["start"] + 0.10, 3),
-        "finalTitle": 108.35,
-        "fadeOutStart": 114.25,
-        "fadeOutEnd": 115.0,
+        "finalTitle": round(timeline["s8c"]["start"], 3),
+        "fadeOutStart": 73.75,
+        "fadeOutEnd": 74.5,
     }
     timing = {
         "fps": FPS, "duration": DURATION, "width": 1080, "height": 1920,

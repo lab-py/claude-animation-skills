@@ -38,7 +38,7 @@ SRC = AUDIO / "sound_effects" / "sources"
 PUBLIC_AUDIO = DOC / "code" / "remotion" / "public" / "audio"
 
 SR = 48000
-DUR = 115.0
+DUR = 74.5
 N = int(round(DUR * SR))
 T = json.loads((AUDIO / "narration" / "narration_timing.json").read_text())
 CH = T["chunks"]
@@ -358,95 +358,95 @@ def build_music() -> np.ndarray:
     wet = np.zeros((N, 2), dtype=np.float64)
 
     # ---- drones (D minor / D pedal) --------------------------------------
-    add_drone(dry, ["D1", "D2", "A2"], 0.0, 10.15, 0.155, attack=1.2, release=0.9)
-    add_drone(dry, ["D1", "D2", "A2", "D3"], 10.0, 25.2, 0.095, attack=1.5, release=1.4)
-    add_drone(dry, ["D1", "D2", "A2"], 25.0, 42.02, 0.14, attack=1.0, release=0.10)
-    add_drone(dry, ["D1", "D2", "A2", "D3"], 42.0, 55.1, 0.155, attack=0.28, release=1.1)
-    add_drone(dry, ["D2", "A2", "D3"], 55.05, 70.05, 0.078, attack=1.2, release=0.4)
-    add_drone(dry, ["D1", "D2", "A2"], 70.0, 81.9, 0.085, attack=1.2, release=0.8)
-    add_drone(dry, ["D1", "D2", "A2"], 82.0, 98.1, 0.08, attack=1.0, release=1.0)
-    add_drone(dry, ["D1", "D2", "A2", "D3"], 98.0, 114.8, 0.095, attack=1.6, release=2.6)
+    add_drone(dry, ["D1", "D2", "A2"], 0.0, 7.95, 0.155, attack=1.0, release=0.7)
+    add_drone(dry, ["D1", "D2", "A2", "D3"], 7.75, 17.95, 0.095, attack=1.2, release=1.2)
+    add_drone(dry, ["D1", "D2", "A2"], 17.75, 25.02, 0.14, attack=0.8, release=0.10)
+    add_drone(dry, ["D1", "D2", "A2", "D3"], 25.0, 31.4, 0.155, attack=0.28, release=1.1)
+    add_drone(dry, ["D2", "A2", "D3"], 31.3, 41.05, 0.075, attack=1.0, release=0.4)
+    add_drone(dry, ["D1", "D2", "A2"], 41.0, 48.6, 0.085, attack=1.0, release=0.8)
+    add_drone(dry, ["D1", "D2", "A2"], 48.75, 61.1, 0.08, attack=1.0, release=1.0)
+    add_drone(dry, ["D1", "D2", "A2", "D3"], 61.0, 74.2, 0.095, attack=1.6, release=2.4)
 
     # ---- pads -------------------------------------------------------------
     pads = [
-        (2.0, 9.7, ["D3", "F3", "A3", "E4"], 0.105, 1.6, 2.0, 0.35, 0.22),
-        (10.3, 15.9, ["D3", "F3", "A3"], 0.10, 1.2, 1.2, 0.34, 0.22),
-        (15.9, 20.9, ["Bb2", "D3", "F3", "A3"], 0.10, 1.2, 1.2, 0.34, 0.22),
-        (20.9, 25.1, ["F2", "C3", "F3", "A3"], 0.10, 1.2, 1.2, 0.34, 0.22),
-        (25.2, 34.6, ["D2", "A2", "D3", "F3"], 0.115, 1.5, 1.5, 0.30, 0.2),
-        (36.0, 42.0, ["D2", "A2", "E3", "F3"], 0.11, 2.0, 0.12, 0.35, 0.2),
-        (42.05, 50.6, ["D2", "A2", "D3", "F3", "A3"], 0.13, 0.25, 0.8, 0.45, 0.22),
-        (50.6, 55.0, ["Bb2", "D3", "F3", "A3"], 0.09, 0.8, 1.0, 0.35, 0.22),
-        (55.1, MARKS["safeWord"] - 0.02, ["A2", "D3", "F3"], 0.055, 1.5, 1.5, 0.28, 0.25),
-        (MARKS["safeWord"] - 0.02, 70.0, ["D3", "A3", "D4", "F4"], 0.085, 0.25, 0.6, 0.4, 0.28),
-        (70.2, 76.4, ["D2", "A2", "D3"], 0.065, 1.5, 1.2, 0.28, 0.22),
-        (82.05, 86.0, ["D3", "F3", "A3"], 0.075, 0.8, 1.0, 0.30, 0.22),
-        (86.0, 90.0, ["Bb2", "D3", "F3", "A3"], 0.075, 0.8, 1.0, 0.30, 0.22),
-        (90.0, 94.0, ["F2", "C3", "F3", "A3"], 0.075, 0.8, 1.0, 0.30, 0.22),
-        (94.0, 98.1, ["C3", "G3", "C4", "E4"], 0.08, 0.8, 1.2, 0.35, 0.24),
-        (98.05, 113.2, ["D2", "A2", "D3", "F3", "A3", "E4"], 0.085, 2.0, 3.2, 0.30, 0.24),
+        (1.2, 7.4, ["D3", "F3", "A3", "E4"], 0.105, 1.4, 1.6, 0.35, 0.22),
+        (7.9, 11.6, ["D3", "F3", "A3"], 0.10, 1.0, 1.0, 0.34, 0.22),
+        (11.6, 14.6, ["Bb2", "D3", "F3", "A3"], 0.10, 1.0, 1.0, 0.34, 0.22),
+        (14.6, 17.7, ["F2", "C3", "F3", "A3"], 0.10, 1.0, 1.0, 0.34, 0.22),
+        (17.85, 21.6, ["D2", "A2", "D3", "F3"], 0.115, 1.2, 1.2, 0.30, 0.2),
+        (21.6, 25.0, ["D2", "A2", "E3", "F3"], 0.11, 1.6, 0.12, 0.35, 0.2),
+        (25.05, 28.6, ["D2", "A2", "D3", "F3", "A3"], 0.13, 0.25, 0.8, 0.45, 0.22),
+        (28.6, 31.2, ["Bb2", "D3", "F3", "A3"], 0.09, 0.8, 1.0, 0.35, 0.22),
+        (31.3, MARKS["safeWord"] - 0.02, ["A2", "D3", "F3"], 0.055, 1.2, 1.2, 0.28, 0.25),
+        (MARKS["safeWord"] - 0.02, 41.0, ["D3", "A3", "D4", "F4"], 0.085, 0.25, 0.6, 0.4, 0.28),
+        (41.2, 45.0, ["D2", "A2", "D3"], 0.065, 1.2, 0.8, 0.28, 0.22),
+        (45.0, 48.6, ["D2", "A2", "D3"], 0.075, 0.3, 1.0, 0.28, 0.22),
+        (48.85, 51.5, ["D3", "F3", "A3"], 0.075, 0.8, 1.0, 0.30, 0.22),
+        (51.5, 54.2, ["Bb2", "D3", "F3", "A3"], 0.075, 0.8, 1.0, 0.30, 0.22),
+        (54.2, 57.4, ["F2", "C3", "F3", "A3"], 0.075, 0.8, 1.0, 0.30, 0.22),
+        (57.4, 61.1, ["C3", "G3", "C4", "E4"], 0.08, 0.8, 1.2, 0.35, 0.24),
+        (61.05, 73.2, ["D2", "A2", "D3", "F3", "A3", "E4"], 0.085, 1.6, 2.8, 0.30, 0.24),
     ]
     for p in pads:
         add_pad(dry, wet, p[2], p[0], p[1], p[3], p[4], p[5], p[6], p[7])
 
     # ---- tension clusters ------------------------------------------------
-    add_cluster(dry, ["A4", "Bb4"], 34.0, 42.0, 0.030, attack=2.0, release=0.10, shape="rise")
-    add_cluster(dry, ["D5", "Eb5"], 37.5, 42.0, 0.018, attack=1.5, release=0.10, shape="rise")
-    add_cluster(dry, ["A4", "Bb4"], 70.5, MARKS["impact"] - 0.06, 0.015, attack=2.0, release=0.8, shape="none")
-    add_cluster(wet, ["F4", "E4"], 106.0, 112.5, 0.03, attack=2.5, release=3.0, vibrato=3.8, shape="none")
+    add_cluster(dry, ["A4", "Bb4"], 21.0, 25.0, 0.030, attack=1.6, release=0.10, shape="rise")
+    add_cluster(dry, ["D5", "Eb5"], 23.2, 25.0, 0.018, attack=1.2, release=0.10, shape="rise")
+    add_cluster(dry, ["A4", "Bb4"], 41.5, MARKS["impact"] - 0.06, 0.015, attack=1.4, release=0.6, shape="none")
+    add_cluster(wet, ["F4", "E4"], 66.8, 70.5, 0.03, attack=2.0, release=2.4, vibrato=3.8, shape="none")
 
     # ---- low brass-like swells ------------------------------------------
-    add_braam(dry, wet, 42.02, amp=0.30, dur=3.6, root="D1", attack=0.05, cutoff=520)
-    add_braam(dry, wet, 45.04, amp=0.24, dur=3.2, root="D1", attack=0.05, cutoff=480)
-    add_braam(dry, wet, 98.06, amp=0.16, dur=4.2, root="D1", attack=0.35, cutoff=420)
+    add_braam(dry, wet, 25.02, amp=0.30, dur=3.4, root="D1", attack=0.05, cutoff=520)
+    add_braam(dry, wet, 27.06, amp=0.24, dur=3.0, root="D1", attack=0.05, cutoff=480)
+    add_braam(dry, wet, 61.06, amp=0.16, dur=4.0, root="D1", attack=0.35, cutoff=420)
 
     # ---- low pulse / heartbeat ------------------------------------------
-    for t in np.arange(11.0, 24.9, 1.0):
+    for t in np.arange(8.2, 17.6, 1.0):
         place(dry, pulse(amp=0.10), float(t))
-    for i, t in enumerate(np.arange(25.5, 40.0, 1.0)):
+    for i, t in enumerate(np.arange(18.0, 24.9, 1.0)):
         place(dry, pulse(amp=0.11 + 0.004 * i), float(t))
-    for t in np.arange(40.0, 41.9, 0.5):
+    for t in np.arange(23.4, 24.9, 0.5):
+        place(dry, pulse(amp=0.14), float(t))
+    for t in np.arange(25.3, 28.9, 0.5):
         place(dry, pulse(amp=0.15), float(t))
-    for t in np.arange(42.5, 50.4, 0.5):
-        place(dry, pulse(amp=0.15), float(t))
-    for t in np.arange(51.0, 54.8, 1.0):
+    for t in np.arange(29.2, 31.0, 1.0):
         place(dry, pulse(amp=0.10), float(t))
-    for t in np.arange(55.5, 66.5, 1.0):
+    for t in np.arange(31.6, 39.1, 1.0):
         place(dry, pulse(amp=0.07), float(t))
-    for t in np.arange(70.5, 75.4, 1.0):
+    for t in np.arange(41.5, 44.6, 1.0):
         place(dry, pulse(amp=0.08), float(t))
-    for t in np.arange(82.5, 97.8, 1.0):
+    for t in np.arange(48.9, 60.6, 1.0):
         place(dry, pulse(amp=0.06), float(t))
 
     # ---- piano ------------------------------------------------------------
-    s4 = 0
     soft_notes = [
-        (11.2, "D4", .10), (12.6, "A3", .085), (14.1, "F4", .10), (16.4, "E4", .09), (18.2, "D4", .10),
-        (20.6, "A3", .085), (22.3, "F4", .085),
-        (46.2, "D2", .17), (48.3, "F2", .15), (50.6, "A2", .17), (52.6, "D3", .11),
-        (55.4, "D3", .09), (59.9, "A3", .06),
-        (70.35, "D2", .22), (72.9, "A2", .09),
-        (82.55, "D4", .10), (83.8, "F4", .085), (85.05, "A4", .085), (86.25, "D4", .095), (87.45, "Bb3", .085),
-        (88.65, "D4", .085), (89.9, "F4", .08), (91.1, "A4", .085), (92.3, "C4", .08), (93.5, "E4", .08),
-        (94.7, "D4", .095), (95.9, "F4", .085), (97.1, "A3", .085),
+        (8.3, "D4", .10), (9.6, "A3", .085), (10.9, "F4", .10), (12.6, "E4", .09), (14.0, "D4", .10),
+        (15.7, "A3", .085), (16.6, "F4", .085),
+        (26.5, "D2", .17), (28.3, "F2", .15), (30.0, "A2", .17),
+        (31.6, "D3", .09), (35.0, "A3", .06),
+        (41.35, "D2", .22), (43.0, "A2", .09),
+        (48.95, "D4", .10), (50.1, "F4", .085), (51.25, "A4", .085), (52.4, "D4", .095), (53.55, "Bb3", .085),
+        (54.7, "D4", .085), (55.85, "F4", .08), (56.95, "A4", .085), (58.0, "C4", .08), (59.0, "E4", .08),
+        (59.9, "D4", .09),
     ]
     for i, (t, note, amp) in enumerate(soft_notes):
-        add_piano(dry, wet, note, t, amp=amp, dur=5.0, pan=(-0.25 if i % 2 else 0.2), wet_gain=0.40, seed=i)
+        add_piano(dry, wet, note, t, amp=amp, dur=4.2, pan=(-0.25 if i % 2 else 0.2), wet_gain=0.40, seed=i)
     # S4 opening octave
-    add_piano(dry, wet, "D2", 42.08, amp=0.28, dur=6.0, wet_gain=0.38, seed=90)
-    add_piano(dry, wet, "D3", 42.12, amp=0.20, dur=6.0, pan=0.2, wet_gain=0.38, seed=91)
+    add_piano(dry, wet, "D2", 25.08, amp=0.28, dur=4.8, wet_gain=0.38, seed=90)
+    add_piano(dry, wet, "D3", 25.12, amp=0.20, dur=4.8, pan=0.2, wet_gain=0.38, seed=91)
     # S5 SAFE reveal chord (rolled)
     for k, (dt, note, amp) in enumerate([(0.00, "D2", .22), (0.015, "D3", .24), (0.045, "A3", .16), (0.075, "D4", .18), (0.105, "F4", .14)]):
-        add_piano(dry, wet, note, MARKS["safeWord"] + 0.019 + dt, amp=amp, dur=4.6, pan=(-0.2 + 0.1 * k), wet_gain=0.5, seed=120 + k)
+        add_piano(dry, wet, note, MARKS["safeWord"] + 0.019 + dt, amp=amp, dur=4.0, pan=(-0.2 + 0.1 * k), wet_gain=0.5, seed=120 + k)
     # S8 reflective theme
     theme = [
-        (98.80, "D4", .20), (99.60, "A3", .18), (100.40, "F4", .21), (101.20, "E4", .19), (102.10, "D4", .21),
-        (103.10, "A3", .18), (103.90, "C4", .19), (104.70, "F4", .21), (105.50, "E4", .19), (106.30, "D4", .21),
-        (107.20, "A3", .18), (108.60, "D4", .20), (109.40, "F4", .22), (110.20, "A4", .23), (111.04, "E4", .20),
-        (111.84, "D4", .23), (112.62, "D3", .25), (112.66, "D2", .21), (113.35, "A3", .13),
+        (61.25, "D4", .20), (62.05, "A3", .18), (62.85, "F4", .21), (63.65, "E4", .19), (64.50, "D4", .21),
+        (65.25, "A3", .18), (66.00, "C4", .19), (66.75, "F4", .21), (67.50, "E4", .19),
+        (68.55, "D4", .20), (69.35, "F4", .22), (70.15, "A4", .23), (70.99, "E4", .20),
+        (71.79, "D4", .23), (72.57, "D3", .25), (72.61, "D2", .21), (73.30, "A3", .13),
     ]
     for k, (t, note, amp) in enumerate(theme):
-        add_piano(dry, wet, note, t, amp=amp, dur=5.6, pan=(-0.22 if k % 2 else 0.18), wet_gain=0.52, seed=200 + k)
+        add_piano(dry, wet, note, t, amp=amp, dur=4.8, pan=(-0.22 if k % 2 else 0.18), wet_gain=0.52, seed=200 + k)
 
     ir = make_ir()
     wet_conv = convolve_reverb(wet, ir)
@@ -454,7 +454,7 @@ def build_music() -> np.ndarray:
     # gentle top-end roll-off for a warm, restrained bed
     music = lowpass_fft(music, 9500, 1.2)
     # fade the very end
-    fo = int(2.2 * SR)
+    fo = int(2.0 * SR)
     music[-fo:] *= (np.cos(np.linspace(0, np.pi / 2, fo)) ** 2)[:, None]
     before = active_rms_db(music)
     music, g = scale_to_rms(music, -29.0)
@@ -601,97 +601,97 @@ def main() -> None:
 
     # ---------------- aircraft layer --------------------------------------
     aircraft = np.zeros((N, 2), dtype=np.float64)
-    # S1
-    place_rms(aircraft, s_sub_rumble, 1.6, 7.8, -34.0, fi=2.5, fo=1.5, offset=6.0)
-    place_rms(aircraft, s_jet_high, 2.2, 7.2, -33.0, fi=2.0, fo=1.6, offset=1.0)
-    # S2
-    place_rms(aircraft, s_jet_engine, 10.15, 14.8, -31.0, fi=1.3, fo=1.2)
-    place_rms(aircraft, s_sub_rumble, 10.2, 14.6, -34.5, fi=1.5, fo=1.2, offset=0.5)
-    place_rms(aircraft, s_jet_high, 16.2, 4.0, -36.0, fi=1.0, fo=1.2, offset=14.0)
-    # S3
-    place_rms(aircraft, s_jet_engine, 25.0, 17.0, -29.0, fi=0.5, fo=0.08, shape="rise")
-    place_rms(aircraft, s_flyby_land, 36.6, 5.35, -29.0, fi=1.4, fo=0.15, offset=7.0)
-    place_rms(aircraft, s_sub_rumble, 36.0, 6.0, -32.0, fi=2.0, fo=0.06, offset=5.0, shape="rise")
-    # S4
-    place_rms(aircraft, s_jet_engine, 42.0, 3.0, -32.0, fi=0.1, fo=1.2, shape="fall")
-    place_rms(aircraft, s_flyby2, 42.0, 3.4, -29.5, fi=0.08, fo=0.9, offset=8.5)
-    place_rms(aircraft, s_sub_rumble, 42.0, 4.2, -28.5, fi=0.08, fo=1.6, offset=8.0)
+    # S1 hook
+    place_rms(aircraft, s_sub_rumble, 1.4, 5.6, -34.0, fi=2.0, fo=1.2, offset=6.0)
+    place_rms(aircraft, s_jet_high, 1.8, 5.1, -33.0, fi=1.6, fo=1.2, offset=1.0)
+    # S2 mission
+    place_rms(aircraft, s_jet_engine, 7.9, 4.2, -31.0, fi=1.1, fo=1.0)
+    place_rms(aircraft, s_sub_rumble, 7.95, 4.05, -34.5, fi=1.3, fo=1.0, offset=0.5)
+    place_rms(aircraft, s_jet_high, 13.3, 2.1, -36.0, fi=0.8, fo=0.9, offset=14.0)
+    # S3 failure
+    place_rms(aircraft, s_jet_engine, 17.8, 7.1, -29.0, fi=0.5, fo=0.08, shape="rise")
+    place_rms(aircraft, s_flyby_land, 21.4, 3.35, -29.0, fi=1.2, fo=0.15, offset=7.0)
+    place_rms(aircraft, s_sub_rumble, 21.0, 3.9, -32.0, fi=1.6, fo=0.06, offset=5.0, shape="rise")
+    # S4 breakup
+    place_rms(aircraft, s_jet_engine, 25.0, 2.4, -32.0, fi=0.1, fo=1.0, shape="fall")
+    place_rms(aircraft, s_flyby2, 25.0, 3.0, -29.5, fi=0.08, fo=0.9, offset=8.5)
+    place_rms(aircraft, s_sub_rumble, 25.0, 4.0, -28.5, fi=0.08, fo=1.4, offset=8.0)
     aircraft = lowpass_fft(aircraft, 5000, 1.2)
 
     # ---------------- wind + environment layer ----------------------------
     wind = np.zeros((N, 2), dtype=np.float64)
-    place_rms(wind, s_wind_roll, 0.4, 9.5, -38.5, fi=1.6, fo=1.2)
-    place_rms(wind, s_wind_roll, 10.2, 14.7, -39.5, fi=1.5, fo=1.5, offset=5.0)
+    place_rms(wind, s_wind_roll, 0.4, 6.9, -38.5, fi=1.4, fo=1.0)
+    place_rms(wind, s_wind_roll, 7.9, 4.3, -39.5, fi=1.2, fo=1.2, offset=5.0)
     # S3
-    place_rms(wind, s_gusts, 25.1, 16.85, -34.5, fi=1.5, fo=0.10, offset=14.0)
-    place_rms(wind, s_wind_roll, 25.2, 16.75, -37.0, fi=1.5, fo=0.10, offset=12.0)
+    place_rms(wind, s_gusts, 17.85, 7.05, -34.5, fi=1.2, fo=0.10, offset=14.0)
+    place_rms(wind, s_wind_roll, 17.9, 6.95, -37.0, fi=1.2, fo=0.10, offset=12.0)
     # S4
-    place_rms(wind, s_gusts, 42.0, 12.9, -29.0, fi=0.25, fo=1.4, offset=37.5)
-    place_rms(wind, s_wind_strong, 43.0, 11.5, -31.0, fi=1.5, fo=1.5, offset=5.0)
+    place_rms(wind, s_gusts, 25.0, 6.1, -29.0, fi=0.25, fo=1.2, offset=37.5)
+    place_rms(wind, s_wind_strong, 25.4, 5.6, -31.0, fi=1.2, fo=1.2, offset=5.0)
     # S5 soft bed
-    place_rms(wind, s_wind_roll, 55.1, 14.7, -39.5, fi=1.0, fo=1.0, offset=20.0)
+    place_rms(wind, s_wind_roll, 31.3, 9.3, -39.5, fi=1.0, fo=1.0, offset=20.0)
     # S6 wind
-    place_rms(wind, s_wind_strong, 70.0, 11.8, -28.0, fi=1.0, fo=0.8, offset=20.0)
-    place_rms(wind, s_gusts, 70.0, 11.8, -29.0, fi=1.2, fo=0.8, offset=38.0)
-    place_rms(wind, s_wind_roll, 70.2, 11.4, -34.5, fi=1.5, fo=1.0, offset=8.0)
+    place_rms(wind, s_wind_strong, 41.0, 7.2, -28.0, fi=1.0, fo=0.7, offset=20.0)
+    place_rms(wind, s_gusts, 41.0, 7.2, -29.0, fi=1.1, fo=0.7, offset=38.0)
+    place_rms(wind, s_wind_roll, 41.2, 6.9, -34.5, fi=1.3, fo=0.9, offset=8.0)
     # S7 + S8 beds and room tone
-    place_rms(wind, s_wind_roll, 82.0, 15.8, -41.0, fi=1.2, fo=1.2, offset=3.0)
-    place_rms(wind, room_tone_bed(16.0, -47.0, seed=2), 82.0, 16.0, -47.0, fi=0.8, fo=1.0)
-    place(wind, room_tone_bed(14.8, -47.0, seed=3), 55.1)
-    place_rms(wind, s_wind_roll, 98.0, 16.6, -38.0, fi=2.0, fo=3.2, offset=10.0)
+    place_rms(wind, s_wind_roll, 48.8, 11.8, -41.0, fi=1.0, fo=1.0, offset=3.0)
+    place_rms(wind, room_tone_bed(11.8, -47.0, seed=2), 48.8, 11.8, -47.0, fi=0.8, fo=1.0)
+    place(wind, room_tone_bed(9.4, -47.0, seed=3), 31.3)
+    place_rms(wind, s_wind_roll, 61.0, 12.0, -38.0, fi=1.8, fo=3.0, offset=10.0)
     wind = lowpass_fft(wind, 4800, 1.2)
 
     # ---------------- radio static layer ----------------------------------
     radio = np.zeros((N, 2), dtype=np.float64)
-    place_rms(radio, s_static, 10.3, 14.5, -40.0, fi=1.4, fo=1.3, offset=2.0)
-    place_rms(radio, s_tune, 20.9, 1.5, -38.0, fi=0.15, fo=0.5, offset=2.0)
-    place_rms(radio, s_static, 25.15, 16.8, -37.0, fi=0.6, fo=0.06, offset=25.0)
-    place_rms(radio, s_tune, 27.9, 2.1, -36.0, fi=0.15, fo=0.5, offset=1.8)
-    place_rms(radio, s_tune, 32.4, 2.7, -38.0, fi=0.2, fo=0.6, offset=4.2)
-    place_rms(radio, s_tune, 39.0, 2.95, -33.5, fi=0.5, fo=0.08, offset=7.5)
+    place_rms(radio, s_static, 7.9, 4.1, -40.0, fi=1.1, fo=1.0, offset=2.0)
+    place_rms(radio, s_tune, 15.35, 1.1, -38.0, fi=0.15, fo=0.4, offset=2.0)
+    place_rms(radio, s_static, 17.9, 6.7, -37.0, fi=0.5, fo=0.06, offset=25.0)
+    place_rms(radio, s_tune, 18.9, 1.4, -36.0, fi=0.15, fo=0.4, offset=1.8)
+    place_rms(radio, s_tune, 23.0, 1.6, -38.0, fi=0.2, fo=0.5, offset=4.2)
+    place_rms(radio, s_tune, 36.3, 2.2, -33.5, fi=0.4, fo=0.08, offset=7.5)
+    place_rms(radio, s_tune, 43.25, 0.9, -41.0, fi=0.2, fo=0.3, offset=4.0)
     radio = highpass_fft(lowpass_fft(radio, 4200, 1.2), 160, 1.0)
 
     # ---------------- mechanical layer ------------------------------------
     mech = np.zeros((N, 2), dtype=np.float64)
     # S3 structural stress / creaks
-    for i, (t, dur, f0, f1) in enumerate([(28.75, 0.9, 88, 128), (32.3, 1.0, 102, 72), (35.55, 0.8, 76, 120),
-                                          (38.35, 1.15, 92, 140), (40.65, 0.9, 118, 84)]):
+    for i, (t, dur, f0, f1) in enumerate([(19.3, 0.8, 88, 128), (20.6, 0.9, 102, 72), (22.3, 0.8, 76, 120),
+                                          (23.5, 1.0, 92, 140), (24.35, 0.8, 118, 84)]):
         place(mech, synth_creak(dur, peak=0.032, f0=f0, f1=f1, seed=i), t)
     # S4 breakup crunch
-    place(mech, synth_debris(dur=1.2, peak=0.11, seed=4), 45.03)
+    place(mech, synth_debris(dur=1.2, peak=0.11, seed=4), 27.08)
     # S5 relay / timer ticks at each safety-sequence stage
-    for i, t in enumerate([58.42, 58.94, 59.46, 59.98, 60.46]):
+    for i, t in enumerate([33.65, 34.11, 34.57, 35.03, 35.49]):
         place_peak(mech, s_type, t, dur=0.16, peak=0.055, fi=0.002, fo=0.06, offset=0.02)
-    # S5 page move when the report page appears
-    place_peak(mech, s_paper, 62.12, dur=0.55, peak=0.065, fi=0.05, fo=0.15, offset=1.55)
-    # S7 paper + typewriter + subtle evidence handling
-    for (t, dur, pk, off) in [(82.28, 0.75, 0.085, 1.45), (85.42, 0.55, 0.055, 3.25),
-                              (89.36, 0.7, 0.07, 1.5), (93.28, 0.65, 0.06, 5.7), (95.2, 0.5, 0.045, 3.3)]:
-        place_peak(mech, s_paper, t, dur=dur, peak=pk, fi=0.04, fo=0.12, offset=off)
-    for (t, off) in [(83.6, 0.05), (84.05, 0.05), (86.9, 0.05), (91.15, 0.05), (94.1, 0.05)]:
-        place_peak(mech, s_type, t, dur=0.14, peak=0.04, fi=0.002, fo=0.05, offset=off)
-    # S8 gentle paper/title tick (title card lands with the spoken place name)
+    # light data-reveal ticks on the schematic readouts
+    for t in [8.15, 10.70, 13.30, 19.55, 21.70, 25.40, 31.60, 35.98, 37.60, 41.40,
+              44.95, 46.75, 49.10, 51.00, 53.80, 61.40, 64.75]:
+        place_peak(mech, s_type, t, dur=0.12, peak=0.03, fi=0.002, fo=0.05, offset=0.05)
+    # soft switch-panel clicks on the MC-772 reveal and on the SAFE indicator
+    place_peak(mech, s_type, 37.60, dur=0.14, peak=0.045, fi=0.002, fo=0.05, offset=0.02)
+    place_peak(mech, s_type, MARKS["safeWord"], dur=0.14, peak=0.05, fi=0.002, fo=0.05, offset=0.02)
+    # S8 gentle title tick (title card lands with the spoken place name)
     place_peak(mech, s_type, MARKS["finalTitle"], dur=0.14, peak=0.03, fi=0.002, fo=0.05, offset=0.05)
     mech = lowpass_fft(mech, 6500, 1.2)
-    mech *= 2.2  # lift paper/ticks/creaks into the audible but subtle range (peak about -15 dBFS)
+    mech *= 2.2  # lift ticks/creaks into the audible but subtle range
 
     # ---------------- transitions + impacts layer -------------------------
     trans = np.zeros((N, 2), dtype=np.float64)
     # S1: subtle opening accent + drone swell into S2
     place_peak(trans, synth_boom(dur=2.2, peak=1.0, f0=72, f1=34, decay=3.4, seed=1), 0.28, dur=2.2, peak=0.20, fi=0.01, fo=1.2)
-    place_peak(trans, synth_whoosh(0.8, peak=1.0, cut=900, seed=2), 9.55, dur=0.8, peak=0.08, fi=0.25, fo=0.3)
-    # S2 → S3 soft whoosh / low hit at 25.0
-    place_peak(trans, synth_boom(dur=1.8, peak=1.0, f0=64, f1=36, decay=4.2, seed=3), 25.0, dur=1.8, peak=0.16, fi=0.02, fo=1.0)
-    # S3 → S4: Freesound riser-slam, boom lands on 42.0, then added sub drop
-    place_peak(trans, s_boom_riser, 39.74, dur=5.2, peak=0.32, fi=0.15, fo=1.8, offset=0.0)
-    place_peak(trans, synth_boom(dur=3.0, peak=1.0, f0=88, f1=29, decay=2.2, seed=5), 42.02, dur=3.0, peak=0.30, fi=0.006, fo=1.6)
-    # S4: breakup hit at 45.0 + debris
-    place_peak(trans, s_boom_deep, 45.02, dur=4.0, peak=0.26, fi=0.01, fo=1.6, offset=2.15)
-    place_peak(trans, s_hit, 45.02, dur=1.25, peak=0.14, fi=0.004, fo=0.5)
-    place(trans, synth_debris(dur=1.9, peak=0.10, seed=8), 45.08)
+    place_peak(trans, synth_whoosh(0.8, peak=1.0, cut=900, seed=2), 7.35, dur=0.8, peak=0.08, fi=0.25, fo=0.3)
+    # S2 → S3 low hit at 17.75
+    place_peak(trans, synth_boom(dur=1.5, peak=1.0, f0=64, f1=36, decay=4.2, seed=3), 17.75, dur=1.5, peak=0.14, fi=0.02, fo=1.0)
+    # S3 → S4: Freesound riser-slam, boom lands on 25.0, then added sub drop
+    place_peak(trans, s_boom_riser, 19.95, dur=5.2, peak=0.32, fi=0.15, fo=1.8, offset=0.0)
+    place_peak(trans, synth_boom(dur=3.0, peak=1.0, f0=88, f1=29, decay=2.2, seed=5), 25.02, dur=3.0, peak=0.30, fi=0.006, fo=1.6)
+    # S4: weapon separation hit at 27.06 + debris
+    place_peak(trans, s_boom_deep, 27.06, dur=3.2, peak=0.24, fi=0.01, fo=1.4, offset=2.15)
+    place_peak(trans, s_hit, 27.06, dur=1.25, peak=0.13, fi=0.004, fo=0.5)
+    place(trans, synth_debris(dur=1.6, peak=0.09, seed=8), 27.12)
     # S4 whoosh into map + low swell into S5
-    place(trans, synth_whoosh(0.8, peak=0.09, cut=1100, seed=6), 50.45)
-    place_peak(trans, synth_boom(dur=3.5, peak=1.0, f0=52, f1=34, decay=2.0, seed=9), 52.2, dur=3.5, peak=0.12, fi=1.5, fo=0.6)
+    place(trans, synth_whoosh(0.6, peak=0.08, cut=1100, seed=6), 29.20)
+    place_peak(trans, synth_boom(dur=2.6, peak=1.0, f0=52, f1=34, decay=2.0, seed=9), 30.8, dur=2.6, peak=0.11, fi=1.2, fo=0.5)
     # S5: tension riser into SAFE, then soft reveal accent on the word
     place_peak(trans, synth_riser(2.1, peak=1.0, f0=55, f1=118, noise_cut=2400, seed=10), safe_ss - 2.186, dur=2.1, peak=0.20, fi=0.4, fo=0.04)
     place_peak(trans, synth_boom(dur=2.0, peak=1.0, f0=76, f1=36, decay=3.0, seed=11), safe_word + 0.004, dur=2.0, peak=0.18, fi=0.008, fo=1.2)
@@ -702,8 +702,9 @@ def main() -> None:
     place(trans, synth_debris(dur=2.2, peak=0.10, seed=13), impact + 0.041)
     # soft swell back into S7 after the brief silence
     place_peak(trans, synth_whoosh(1.2, peak=0.10, cut=800, seed=14), s6_end + 0.36, fi=0.5, fo=0.4)
-    # S7 → S8 soft cinematic swell
-    place_peak(trans, synth_boom(dur=4.0, peak=1.0, f0=58, f1=32, decay=1.8, seed=15), 96.6, dur=4.0, peak=0.20, fi=1.8, fo=1.2)
+    # S7 timeline whoosh + S7 → S8 soft cinematic swell
+    place_peak(trans, synth_whoosh(0.7, peak=0.07, cut=1200, seed=17), CH["s7b"]["end"] + 0.12)
+    place_peak(trans, synth_boom(dur=3.4, peak=1.0, f0=58, f1=32, decay=1.8, seed=15), 60.15, dur=3.4, peak=0.18, fi=1.6, fo=1.2)
     # S8: final title accent (aligned with the title card reveal mark)
     place_peak(trans, synth_boom(dur=2.6, peak=1.0, f0=66, f1=34, decay=3.0, seed=16), MARKS["finalTitle"], dur=2.6, peak=0.18, fi=0.01, fo=1.6)
     trans = lowpass_fft(trans, 4200, 1.2)

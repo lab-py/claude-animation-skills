@@ -1,134 +1,118 @@
 import React from 'react';
-import {OffthreadVideo, staticFile} from 'remotion';
-import {Background, C, CH, Display, SceneFade, eOut, prog, useT} from '../lib';
+import {Background, C, CH, DataReadout, FONT, Fade, Panel, SceneFade, eIO, eOut, fmt, useT} from '../lib';
 import {B52Plan} from '../components/B52Plan';
 
-/** SCENE 3 — THE FAILURE (00:25–00:42) */
+const PLATE = {left: 72, top: 186, width: 936, height: 690};
+
+/** SCENE 3 — THE FAILURE (00:17.75–00:25.0) */
 export const Scene3: React.FC = () => {
-  const t = useT(); // local 0..17
-  const a = 25 + t;
+  const t = useT(); // local 0..7.25
+  const a = 17.75 + t;
 
-  // Phase envelopes: A = profile footage, B = fuel-leak diagram, C = head-on footage
-  const aOut = 1 - eOut(t, 2.78, 3.02);
-  const bIn = eOut(t, 2.95, 3.2);
-  const bOut = 1 - eOut(t, 7.5, 7.72);
-  const cIn = eOut(t, 7.42, 7.68);
+  const hl = eOut(a, 17.92, 18.55);
+  const leakOn = eOut(a, 18.02, 18.85);
+  const leak = leakOn * (0.78 + 0.22 * Math.sin(a * 8.5));
+  const callout = eOut(a, 18.35, 18.75);
 
-  // Diagram animation
-  const hl = eOut(t, 3.05, 4.0);
-  const leakOn = eOut(t, 3.0, 3.9);
-  const leakIntensity = leakOn * (0.78 + 0.22 * Math.sin(t * 8.5));
-
-  const cZoom = 1.03 + 0.10 * prog(t, 7.4, 17.0);
+  // live numbers
+  const total = 37000 * eOut(a, CH.s3a.start, CH.s3a.start + 1.0);
+  const gP = eIO(a, CH.s3c1.start, CH.s3c1.start + 1.3);
+  const live = 37000 * gP;
 
   return (
     <Background glow="red" style={{backgroundColor: '#06090c'}}>
-      {/* ---------- PHASE A: archival profile (25.0–28.0) ---------- */}
-      {t < 3.1 ? (
-        <div style={{position: 'absolute', inset: 0, opacity: aOut}}>
-          <div style={{position: 'absolute', left: 0, top: 206, width: 1080, height: 810, overflow: 'hidden'}}>
-            <OffthreadVideo
-              src={staticFile('footage/clip_profile.mp4')}
-              startFrom={12}
-              muted
-              style={{
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                transform: `scale(${1.04 + 0.05 * prog(t, 0, 3.2)}) translateX(${-8 + 16 * prog(t, 0, 3.2)}px)`,
-                filter: 'grayscale(0.22) contrast(1.1) brightness(0.78) saturate(0.72) sepia(0.06)',
-              }}
-            />
-            <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(5,8,11,0.82) 0%, rgba(5,8,11,0.05) 26%, rgba(5,8,11,0.0) 68%, rgba(5,8,11,0.9) 100%)'}} />
-          </div>
-
-          <div style={{position: 'absolute', left: 72, top: 1060, width: 936}}>
-            <Display a={a} at={CH.s3a.start} out={CH.s3a.end + 0.22} size={88}>
-              THEN DISASTER BEGAN.
-            </Display>
-          </div>
+      {/* ---------- B-52G plan-view schematic ---------- */}
+      <Panel style={PLATE}>
+        <div style={{position: 'absolute', inset: 0, padding: '8px 6px 0'}}>
+          <B52Plan id="s3" t={a} highlight={hl} leak={leak} />
         </div>
-      ) : null}
 
-      {/* ---------- PHASE B: fuel-leak diagram (28.0–32.6) ---------- */}
-      {t >= 2.9 && t < 7.8 ? (
-        <div style={{position: 'absolute', inset: 0, opacity: bIn * bOut}}>
-          {/* diagram stage */}
-          <div
-            style={{
-              position: 'absolute',
-              left: 72,
-              top: 292,
-              width: 936,
-              height: 700,
-              borderRadius: 3,
-              border: `1px solid ${C.line}`,
-              overflow: 'hidden',
-              background: 'radial-gradient(700px 520px at 50% 44%, #11202a 0%, #0b151c 58%, #081015 100%)',
-              boxShadow: '0 26px 60px rgba(0,0,0,0.42)',
-            }}
-          >
-            <div
-              style={{
-                position: 'absolute',
-                inset: 0,
-                backgroundImage:
-                  'linear-gradient(rgba(127,151,163,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(127,151,163,0.07) 1px, transparent 1px)',
-                backgroundSize: '52px 52px',
-                maskImage: 'radial-gradient(ellipse at 50% 45%, black 30%, transparent 82%)',
-              }}
-            />
-            <div style={{position: 'absolute', inset: 0, padding: '8px 6px 0'}}>
-              <B52Plan id="s3" t={t} highlight={hl} leak={leakIntensity} />
-            </div>
-          </div>
-
-          {/* lower display block */}
-          <div style={{position: 'absolute', left: 72, top: 1036, width: 936}}>
-            <Display a={a} at={CH.s3b.start} out={CH.s3c1.start - 0.03} size={78}>
-              A SEVERE FUEL LEAK
-              <br />
-              ON THE RIGHT WING
-            </Display>
-            <Display a={a} at={CH.s3c1.start} out={CH.s3c2.start - 0.03} size={78}>
-              THE AIRCRAFT STARTED
-              <br />
-              LOSING FUEL
-            </Display>
-          </div>
+        {/* callout to the right wing */}
+        <div style={{position: 'absolute', left: 28, top: 24, fontFamily: FONT.mono, fontSize: 20, letterSpacing: '0.16em', color: C.muted}}>
+          B-52G · PLAN VIEW
         </div>
-      ) : null}
-
-      {/* ---------- PHASE C: head-on archival footage (32.5–42.0) ---------- */}
-      {t >= 7.3 ? (
-        <div style={{position: 'absolute', inset: 0, opacity: cIn}}>
-          <div style={{position: 'absolute', left: 0, top: 196, width: 1080, height: 810, overflow: 'hidden'}}>
-            <OffthreadVideo
-              src={staticFile('footage/clip_headon.mp4')}
-              startFrom={4}
-              muted
-              style={{
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                transform: `scale(${cZoom}) translateY(${6 - 10 * prog(t, 7.4, 17.0)}px)`,
-                filter: 'grayscale(0.3) contrast(1.12) brightness(0.72) saturate(0.7) sepia(0.05)',
-              }}
-            />
-            <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(5,8,11,0.85) 0%, rgba(5,8,11,0.05) 26%, rgba(5,8,11,0.0) 66%, rgba(5,8,11,0.92) 100%)'}} />
-          </div>
-
-          <div style={{position: 'absolute', left: 72, top: 1052, width: 936}}>
-            <Display a={a} at={CH.s3c2.start} out={CH.s3c2.end + 0.22} size={78}>
-              THE CREW STRUGGLED
-              <br />
-              TO KEEP CONTROL.
-            </Display>
-          </div>
+        <svg viewBox="0 0 900 760" preserveAspectRatio="xMidYMid meet" style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}}>
+          <g opacity={callout} stroke={C.amberBright} fill="none">
+            <polyline points="792,214 792,332 742,446" strokeWidth="1.5" strokeDasharray="5 5" />
+            <circle cx="742" cy="446" r="9" strokeWidth="1.6" />
+            <circle cx="742" cy="446" r={9 + 5 * ((a * 1.4) % 1)} strokeWidth="1.2" opacity={1 - ((a * 1.4) % 1)} />
+          </g>
+        </svg>
+        <div
+          style={{
+            position: 'absolute',
+            right: 34,
+            top: 30,
+            opacity: callout,
+            textAlign: 'right',
+            fontFamily: FONT.mono,
+            fontWeight: 500,
+          }}
+        >
+          <div style={{fontSize: 21, letterSpacing: '0.16em', color: C.amberBright}}>RIGHT WING</div>
+          <div style={{fontSize: 18, letterSpacing: '0.1em', color: C.ink, opacity: 0.85, marginTop: 4}}>LEAK · JET FUEL</div>
         </div>
-      ) : null}
+      </Panel>
 
-      <SceneFade t={t} dur={17} inDur={0.28} outDur={0.36} />
+      {/* ---------- data readouts ---------- */}
+      <div style={{position: 'absolute', left: 72, top: 922, width: 936}}>
+        <DataReadout
+          a={a}
+          at={CH.s3a.start}
+          out={CH.s3b.start - 0.03}
+          label="RIGHT-WING FUEL LEAK"
+          value={fmt(total)}
+          unit="lb"
+          formula="37,000 lb LOST IN UNDER 3 MIN"
+          color={C.amberBright}
+          size={136}
+        />
+        <DataReadout
+          a={a}
+          at={CH.s3b.start}
+          out={CH.s3c1.start - 0.03}
+          label="AVERAGE LEAK RATE"
+          value="12,333"
+          unit="lb/min"
+          formula="37,000 lb / 3 min = 12,333 lb/min"
+          color={C.amberBright}
+          size={128}
+        />
+        <Fade a={a} at={CH.s3c1.start} out={CH.s3c2.start - 0.03} style={{position: 'absolute', left: 0, top: 0, width: 936}}>
+          <div style={{display: 'flex', alignItems: 'center', gap: 14, fontFamily: FONT.mono, fontWeight: 500, fontSize: 27, letterSpacing: '0.15em', color: C.amber, marginBottom: 16}}>
+            <span style={{display: 'inline-block', width: 34, height: 2, backgroundColor: C.amber, opacity: 0.85}} />
+            <span>FUEL LOST · LIVE</span>
+          </div>
+          <div style={{display: 'flex', alignItems: 'baseline', gap: 18, whiteSpace: 'nowrap'}}>
+            <span style={{fontFamily: FONT.num, fontWeight: 600, fontSize: 136, lineHeight: 0.94, letterSpacing: '-0.035em', color: C.amberBright, fontVariantNumeric: 'tabular-nums'}}>
+              {fmt(live)}
+            </span>
+            <span style={{fontFamily: FONT.num, fontWeight: 500, fontSize: 46, color: C.muted}}>lb</span>
+          </div>
+          {/* draining fuel bar */}
+          <div style={{position: 'relative', width: 860, height: 16, marginTop: 24, backgroundColor: 'rgba(127,151,163,0.16)', borderRadius: 8, overflow: 'hidden'}}>
+            <div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: `${gP * 100}%`, backgroundColor: C.amber, borderRadius: 8}} />
+            <div style={{position: 'absolute', inset: 0, backgroundImage: 'repeating-linear-gradient(90deg, rgba(0,0,0,0.55) 0 2px, transparent 2px 44px)'}} />
+          </div>
+          <div style={{marginTop: 16, display: 'flex', justifyContent: 'space-between', width: 860, fontFamily: FONT.mono, fontWeight: 500, fontSize: 29, color: C.ink, opacity: 0.9}}>
+            <span>0:00</span>
+            <span>37,000 lb / 3 min</span>
+            <span>3:00</span>
+          </div>
+        </Fade>
+        <DataReadout
+          a={a}
+          at={CH.s3c2.start}
+          out={CH.s3c2.end + 0.22}
+          label="B-52G KEEP 19 · CREW"
+          value="8"
+          unit="ABOARD"
+          formula="RTB: SEYMOUR JOHNSON AFB"
+          size={140}
+        />
+      </div>
+
+      <SceneFade t={t} dur={7.25} inDur={0.28} outDur={0.3} />
     </Background>
   );
 };

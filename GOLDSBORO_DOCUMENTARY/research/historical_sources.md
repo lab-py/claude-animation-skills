@@ -1,6 +1,6 @@
 # GOLDSBORO — 1961 · Historical Sources and Research Record
 
-**Film:** *THE NUCLEAR BOMB AMERICA ALMOST DROPPED ON ITSELF* — 115 s vertical (1080×1920, 30 fps) documentary about the 24 January 1961 Goldsboro B-52 crash and the two Mk 39 nuclear weapons it carried.
+**Film:** *THE NUCLEAR BOMB AMERICA ALMOST DROPPED ON ITSELF* — 74.5 s vertical (1080×1920, 30 fps) documentary about the 24 January 1961 Goldsboro B-52 crash and the two Mk 39 nuclear weapons it carried. This is the compact 2026 cut: same narration, tighter timing (74.5 s instead of 115 s), on-screen data readouts and code-drawn schematics in place of repeated narration text and document-page images.
 
 This file records every historical record used, where it came from, what it actually says, and how it is used on screen. Claim-by-claim verification is in [fact_check.md](fact_check.md). Asset rights are in [../credits/asset_licences.csv](../credits/asset_licences.csv).
 
@@ -19,7 +19,7 @@ Neither weapon produced a nuclear detonation. No nuclear blast occurred at any p
 
 ---
 
-## 2. Primary records (used on screen)
+## 2. Primary records (research and data verification)
 
 ### 2.1 Sandia safety analysis — SCDR 81-61 (February 1961)
 
@@ -30,7 +30,7 @@ J. M. de Montmollin and W. R. Hoagland, **"Analysis of the Safety Aspects of the
 - Briefing book context: https://nsarchive.gwu.edu/briefing-book/nuclear-vault/2022-11-18/new-declassifications-nuclear-weapons-safety-and-security (Nov. 18, 2022)
 - Earlier, more heavily excised release: https://nsarchive.gwu.edu/nukevault/ebb475 (2014)
 - Local copy: `archives/documents/sandia_scdr_81-61_1961.pdf`
-- Rendered pages used in the film: `archives/documents/rendered_pages/`
+- Rendered pages kept for verification: `archives/documents/rendered_pages/` (no page image is shown in the compact cut; the verified values are drawn as schematics and data readouts)
 
 **Report number.** The report cover, headers and figure captions read **SCDR 81-61**. The National Security Archive's catalog title for the document misreads this as "SCDR 8-81" (and an earlier 2014 release OCR'd it as "SCDR 81-81"). The film uses the number printed on the document: **SCDR 81-61**. The cover also contains the original typographical error **"near Greensboro"**; the crash was near **Goldsboro / Faro**, North Carolina, and the documentary uses the correct location.
 
@@ -38,14 +38,14 @@ J. M. de Montmollin and W. R. Hoagland, **"Analysis of the Safety Aspects of the
 
 | Printed page / figure | Content | Used for |
 |---|---|---|
-| Cover | Title, authors, SCDR 81-61, February 1961, DOE declassification stamp | Citation cards |
-| p. 4, Fig. 2 | "Normal trajectory sequence" of a Mk 39 Mod 2 arming/detonation sequence | Context for the simplified safety-sequence diagram (Scene 5) |
-| p. 5 | Site/impact geometry: Weapon 1 about one mile short of main wreckage and found in a tree; Weapon 2 about 1,500 ft past main wreckage; separation altitudes estimated 7,000–9,000 ft (W1) and 2,000–5,000 ft (W2) | Scenes 4, 6, 8 |
-| p. 11, Fig. 4 | Analysis of Weapon 1 and Weapon 2. Includes: "The MC-772 Arm/Safe Switch and the MC-788 Safing Switch were in the SAFE positions." Fig. 4 caption: "WEAPON DID NOT FIRE BECAUSE WEAPON WAS NOT ARMED." T-380 readiness switch SAFE; T-249 control power switch OFF; T-249 in SAFE; timer closed at 42 s on nose crush; Weapon 2 timer ran about 12 s and stopped; high-voltage thermal battery not activated | Scenes 5, 6, 7 |
-| p. 13–14 | Weapon 2 analysis: "It must be concluded that the MC-772 was in the SAFE position until time of impact." "It is quite probable that the contacts of this switch never operated to the ARM position." | Scenes 6, 7 |
-| Fig. 6 | Sequence for Weapon 2; caption: "WEAPON DID NOT FIRE BECAUSE WEAPON WAS NOT ARMED." | Scenes 6, 7 |
+| Cover | Title, authors, SCDR 81-61, February 1961, DOE declassification stamp | Report number and date (Scene 7 timeline: "SANDIA SAFETY REPORT SCDR 81-61") |
+| p. 4, Fig. 2 | "Normal trajectory sequence" of a Mk 39 Mod 2 arming/detonation sequence | Context for the simplified five-stage safety chain (Scenes 1 and 5) |
+| p. 5 | Site/impact geometry: Weapon 1 about one mile short of main wreckage and found in a tree; Weapon 2 about 1,500 ft past main wreckage; separation altitudes estimated 7,000–9,000 ft (W1) and 2,000–5,000 ft (W2) | Scenes 4, 6, 7, 8 — source of the site diagram (`1 mi = 5,280 ft` short; `1,500 ft` past) and the separation-altitude readouts |
+| p. 11, Fig. 4 | Analysis of Weapon 1 and Weapon 2. Includes: "The MC-772 Arm/Safe Switch and the MC-788 Safing Switch were in the SAFE positions." Fig. 4 caption: "WEAPON DID NOT FIRE BECAUSE WEAPON WAS NOT ARMED." T-380 readiness switch SAFE; T-249 control power switch OFF; T-249 in SAFE; timer closed at 42 s on nose crush; Weapon 2 timer ran about 12 s and stopped; high-voltage thermal battery not activated | Scenes 5, 6, 7 — source of the safety chain labels (LANYARD, CHUTES 28 + 100 ft / PILOT CHUTE, MC-832 BAROSWITCH CLOSED, POWER BATTERY + GEN ACTIVATED, MC-543 TIMER CLOSED AT 42 s), the MC-772 panel (T-380 SAFE, T-249 OFF, MC-788 SAFE), the `42 s` and `0 / 2 weapons armed` readouts |
+| p. 13–14 | Weapon 2 analysis: "It must be concluded that the MC-772 was in the SAFE position until time of impact." "It is quite probable that the contacts of this switch never operated to the ARM position." | Scenes 6, 7 (W2 timer `~ 12 s`, arm contact never closed, 0 detonations) |
+| Fig. 6 | Sequence for Weapon 2; caption: "WEAPON DID NOT FIRE BECAUSE WEAPON WAS NOT ARMED." | Scene 6 free-fall diagram and verdict |
 
-> Note on page numbers: the film cites the **printed page numbers** on the report (p. 11, p. 14). The PDF pages differ because of the cover and front matter; the rendered images in `archives/documents/rendered_pages/` are named by PDF page (`p10`, `p13`) and by report page in this file; the on-screen chips and callouts were removed in the 2026 readability pass.
+> Note on page numbers: the research file cites the **printed page numbers** on the report (p. 5, p. 11, p. 14). The PDF pages differ because of the cover and front matter; the rendered images in `archives/documents/rendered_pages/` are named by PDF page (`p10`, `p13`). In the compact 2026 cut the document pages are no longer shown on screen; the film uses the verified values in code-drawn schematics and readouts.
 
 **Historiographical caution.** The 2014 National Security Archive posting (EBB 475) was based on a heavily excised copy and generated headlines that Weapon 2 was "virtually armed" or ended in an "armed setting." The fuller text released in 2021 and posted in 2022 supports the more careful conclusion used in this film: **both weapons remained in the SAFE position, the high-voltage thermal battery of Weapon 2 was never activated, and neither weapon fired.** The documentary does not repeat the older "one switch saved the United States" framing.
 
@@ -64,9 +64,9 @@ Two-page internal Sandia memorandum held in **NARA, Records of the U.S. Joint Ch
 
 - Blog: https://prologue.blogs.archives.gov/2021/01/22/brush-with-catastrophe-the-day-the-u-s-almost-nuked-itself/
 - Local copies: `archives/documents/nara_parker_jones_memo_page1_1969.jpg`, `..._page2_1969.jpg`
-- Rendered in film as `docs/nara_memo_2.jpg` (page 2, Scene 7 opening).
+- Kept in `archives/documents/` as research verification; no page image is shown in the compact cut.
 - Content: a Sandia reviewer re-examines the Goldsboro accident, criticises how the 2013 *New Yorker*/Lapp article ("The Legend of the Buried Bomb") and other public accounts portrayed it, and stresses how the safety system and the crash sequence actually worked.
-- **Dating:** the scan is associated with 1969 in the research trail (and in the local file name). The film does **not** display a year for this memo; it labels it only as a later Sandia Laboratories internal review and attributes the page to NARA. This avoids asserting a date the viewer cannot verify from the excerpt shown.
+- **Dating:** the scan is associated with 1969 in the research trail (and in the local file name). Because the film no longer shows the memo, the on-screen timeline asserts no year for it; the research file records the attribution (NARA, digitised 22 January 2021) without presenting an unverified date to the viewer.
 
 ### 2.4 National Archives *Prologue* article (context)
 
@@ -99,7 +99,7 @@ All copies live in `archives/photographs/` and `archives/footage/`. Archival pho
 | `b52g_griffiss_parked_usaf.jpg` | B-52G based at Griffiss AFB, New York (USAF photo 061026-F-1234S-022); [Commons file page](https://commons.wikimedia.org/wiki/File:Boeing_B-52G_061026-F-1234S-022.jpg) | Wikimedia Commons, U.S. Air Force | Public domain | Archived, not used in final cut |
 | `goldsboro_weapon1_color_usaf_1961.jpg` | Mk 39 Weapon 1 as found hanging in a tree, 1961 | U.S. Air Force photograph, via Wikimedia Commons / National Security Archive | Public domain (USAF) | Scene 5 opening plate |
 | `goldsboro_weapon1_bw_usaf_1961.jpg`, `goldsboro_weapon1_closeup_usaf_1961.jpg` | Weapon 1 in a tree at the Goldsboro site; the wider frame carries recovery annotations | U.S. Air Force, 1961 | Public domain | Archived, not used in the final cut |
-| `goldsboro_buried_recovery_usaf_1961.jpg` | USAF personnel recovering parts of a Mk 39 bomb from an excavation pit at the Goldsboro site, 1961 (Commons file "Goldsboro-B-52 buried bomb") | U.S. Air Force, 1961 (via Wikimedia Commons) | Public domain | Scene 6 opening plate |
+| `goldsboro_buried_recovery_usaf_1961.jpg` | USAF personnel recovering parts of a Mk 39 bomb from an excavation pit at the Goldsboro site, 1961 (Commons file "Goldsboro-B-52 buried bomb") | U.S. Air Force, 1961 (via Wikimedia Commons) | Public domain | Archived, not used in the compact cut |
 | `mc772_switch_weapon2_aec_1961.jpg` | MC-772 Arm/Safe switch from Weapon 2 (Official Observer's Report, 28 Feb. 1961) | Ross B. Speer, U.S. Atomic Energy Commission, 1961 (via Wikimedia Commons) | Public domain (U.S. Government work) | Archived reference; the film uses a code-drawn simplified switch instead |
 | `mc772_switch_sandia_2010.jpg` | MC-772 Arm/Safe switch of the same kind used in the Mk 39 Mod 2 (frame from the Sandia film *Always/Never*, Part 2, 2010) | Sandia National Laboratories, 2010 (via Wikimedia Commons) | Public domain (U.S. Government work) | Archived reference for the switch graphic; not used in the final cut |
 | `sandia_fig2_normal_trajectory_1961.jpg`, `sandia_fig4_weapon1_trajectory_1961.jpg`, `sandia_fig6_weapon2_trajectory_1961.jpg` | Figures from SCDR 81-61: normal sequence, Weapon 1 sequence, Weapon 2 sequence | Sandia Corporation (de Montmollin & Hoagland, 1961); declassified 2014/2021 | U.S. Government report, declassified — public domain | Archived as verification reference for the animated sequences (not shown directly as photographs) |
@@ -108,20 +108,20 @@ All copies live in `archives/photographs/` and `archives/footage/`. Archival pho
 | `crash_site_faro_2022_cc_by_sa_darwinpatrick.jpg` | Crash site near Faro, 2022 | Darwinpatrick, Wikimedia Commons | CC BY-SA 4.0 | Archived, not used in final cut |
 | — (not retained) | Eureka memorial marker | RJHaas, Wikimedia Commons | CC BY-SA 3.0 | Download returned an HTML error page; file was not retained and is not used |
 
-**Footage.** `archives/footage/B52_Annual_Report_1960_USAF_640x480.webm` — excerpt of the U.S. Air Force film **"B-52 Annual Report 1960"** (NARA 342-USAF-29407), public domain, sourced via Wikimedia Commons (`File:B52 Annual Report 1960 USAF.webm`) / The Archive Project. The film is **period illustrative footage of B-52 operations, not the accident aircraft**. Four clips are cut from it in `archives/footage/clips/` and used in Scenes 1–4 (no on-screen label; the footage is period B-52 operation material, not the accident aircraft):
+**Footage.** `archives/footage/B52_Annual_Report_1960_USAF_640x480.webm` — excerpt of the U.S. Air Force film **"B-52 Annual Report 1960"** (NARA 342-USAF-29407), public domain, sourced via Wikimedia Commons (`File:B52 Annual Report 1960 USAF.webm`) / The Archive Project. The film is **period illustrative footage of B-52 operations, not the accident aircraft**. Four clips were cut from it into `archives/footage/clips/`; only `clip_clouds.mp4` is used in the compact cut, in Scene 1 (no on-screen label; the footage is period B-52 operation material, not the accident aircraft):
 
 | Clip | Source timing in film | Scene |
 |---|---|---|
 | `clip_clouds.mp4` | ~17–27 s (B-52 over clouds) | Scene 1 hook (full-bleed, slow push) |
-| `clip_profile.mp4` | ~387–394 s (side profile) | Scene 3 opening |
-| `clip_headon.mp4` | ~511–517 s (head-on approach) | Scene 3 closing |
-| `clip_bank.mp4` | ~521–526 s (banking turn) | Scene 4 opening |
+| `clip_profile.mp4` | ~387–394 s (side profile) | Archived, not used in the compact cut |
+| `clip_headon.mp4` | ~511–517 s (head-on approach) | Archived, not used in the compact cut |
+| `clip_bank.mp4` | ~521–526 s (banking turn) | Archived, not used in the compact cut |
 
 **DVIDS and other repositories.** DVIDS (dvidshub.net) was searched for Goldsboro, B-52 and 1961 nuclear-accident material. Results were modern B-52 news items and unrelated nuclear-accident stories (BOMARC site fire, 2007 Bent Spear incident, 1950 B-29 crash); no 1961 Goldsboro accident material was found, and no DVIDS asset is used. Rights-verified military imagery came from NARA/USAF holdings via Wikimedia Commons, and the only period motion footage used is the NARA/USAF "B-52 Annual Report 1960" film. Library of Congress supplied the 1939 FSA/OWI rural photograph.
 
 **Newspapers.** A search of North Carolina newspaper archives for January 1961 coverage (Goldsboro *News-Argus*, Raleigh *News & Observer*, Associated Press wire copy) found **no digitised 1961 issue with a clear public-domain status**: DigitalNC's run of the Goldsboro *News-Argus* ends in 1957, and later digitised state titles sit behind publisher licensing. No newspaper page is shown or quoted in the film. Primary documentation is carried by the declassified Sandia reports and the NARA memo instead.
 
-**Documents.** The NARA blog and the National Security Archive are the sources for the declassified pages. NARA's `catalog.archives.gov` record for the Jones memo was consulted for provenance; its API was not reachable from the production environment, so the digitised images from the NARA *Prologue* article are used.
+**Documents.** The NARA blog and the National Security Archive are the sources for the declassified pages. NARA's `catalog.archives.gov` record for the Jones memo was consulted for provenance; its API was not reachable from the production environment, so the digitised images from the NARA *Prologue* article are kept in `archives/documents/`. In the compact cut no document page is shown on screen: the scans are unreadable on a phone, so the film uses code-drawn schematics and numeric readouts derived from them (each value traced in `fact_check.md`).
 
 ---
 
@@ -130,13 +130,13 @@ All copies live in `archives/photographs/` and `archives/footage/`. Archival pho
 - **Data:** U.S. Census Bureau cartographic boundary files via **us-atlas** (Mike Bostock; ISC license) — `us-atlas_counties-10m.json`, `us-atlas_states-10m.json`.
 - **Build script:** `code/python/build_map.py` projects the state outline, neighbours, North Carolina counties, Wayne County and landmark points into an SVG-friendly equirectangular space and writes `archives/maps/goldsboro_map_paths.json`, `north_carolina_schematic.svg`, and copies for Remotion (`code/remotion/src/generated/maps.json`, `public/data/`).
 - **Landmarks:** Goldsboro (35.3849, −77.9928), Seymour Johnson AFB (35.3394, −77.9590), Faro (35.4936, −77.8583), Raleigh, Charlotte, Wilmington, Nags Head. The Faro marker identifies an **approximate crash area**, not a surveyed crash coordinate.
-- Maps on screen carry no labels or captions (removed in the 2026 readability pass); they show the state/region outline, the route line and the crash-area ring only.
+- Map plates on screen carry no place names or road labels; they show the state/region outline, the illustrative route line and the approximate crash-area ring. Values tied to the map (e.g. `12 mi N OF GOLDSBORO`, `~ 00:15 EST · NEAR FARO`, `35.49°N 77.86°W`) appear in the adjacent data readouts, not as map labels.
 
 ---
 
 ## 5. Audio
 
-- **Narration:** English voice performance generated locally on CPU with **Kyutai Pocket TTS 4.0.1** (English model; built-in voice `marius` from `kyutai/pocket-tts` `embeddings_v3`; model weights CC BY 4.0, code MIT), then processed, timed and mixed like a recorded voice-over. Each of the 28 chunks is generated with a fixed sampling seed (`SEEDS`, default 1, `s1a` = 2) at temperature 0.50, so the take is reproducible; Pocket TTS has no speed parameter, so delivery emphasis comes from the voice's own prosody (in proxy measurements `marius` has a ~21-semitone pitch range and much larger energy dynamics than the earlier flatter `javert` take) and per-line gain trims (−0.4 to +2.0 dB; +2.0 dB on "SAFE position.", +1.0 to +1.7 dB in the failure, break-up and impact lines, −0.4 dB on the closing reflection), with chest/presence EQ, two-stage compression and peak normalisation. The script is verbatim from the production brief; only TTS pronunciation spellings differ from the displayed subtitles ("January twenty-fourth, nineteen sixty-one", "Arm Safe switch", "SAFE position", "Goldsboro, North Carolina. Nineteen sixty-one."). No cloud TTS or voice-cloning service was used. An automated ASR check (`faster-whisper` base.en) of the 28 delivered lines measured below 4 % WER (mostly number-format and hyphenation differences).
+- **Narration:** English voice performance generated locally on CPU with **Kyutai Pocket TTS 4.0.1** (English model; built-in voice `marius` from `kyutai/pocket-tts` `embeddings_v3`; model weights CC BY 4.0, code MIT), then processed, timed and mixed like a recorded voice-over. Each of the 28 chunks is generated with a fixed sampling seed (`SEEDS`, default 1, `s1a` = 2) at temperature 0.50, so the take is reproducible; Pocket TTS has no speed parameter, so delivery emphasis comes from the voice's own prosody (in proxy measurements `marius` has a ~21-semitone pitch range and much larger energy dynamics than the earlier flatter `javert` take) and per-line gain trims (−0.4 to +2.0 dB; +2.0 dB on "SAFE position.", +1.0 to +1.7 dB in the failure, break-up and impact lines, −0.4 dB on the closing reflection), with chest/presence EQ, two-stage compression and peak normalisation. The script is verbatim from the production brief; only TTS pronunciation spellings differ from the displayed subtitles ("January twenty-fourth, nineteen sixty-one", "Arm Safe switch", "SAFE position", "Goldsboro, North Carolina. Nineteen sixty-one."). No cloud TTS or voice-cloning service was used. An automated ASR check (`faster-whisper` base.en) of the 28 lines measured below 4 % WER (mostly number-format and hyphenation differences). For the 74.5 s compact cut the same cached line WAVs were re-timed on the tighter scene grid; no new synthesis run was made.
 - **Music:** **original score composed and synthesised in code** (`code/python/build_audio.py`, numpy synthesis: D-minor drones, evolving pads, low brass-like swells, pulse, piano theme and final title chord, convolution reverb with a synthetic impulse response). No samples, no commercial or film music.
 - **Sound effects and ambience:** 14 **Freesound CC0** recordings (see `audio/sound_effects/sources/`, list in `credits/asset_licences.csv`), resampled to 48 kHz and treated with EQ, loops and envelopes, plus original synthesised elements (booms, risers, whooshes, debris, creaks, room tone, relay ticks).
 - **Sonniss GameAudioGDC / Pixabay:** not used. Freesound CC0 sources plus original synthesis covered every required layer, avoiding large third-party bundles with unverified per-file terms. No CC BY-NC material is used.
@@ -147,7 +147,7 @@ All copies live in `archives/photographs/` and `archives/footage/`. Archival pho
 ## 6. On-screen factual labels and illustrative disclosures
 
 - The film carries no on-screen disclaimer or illustrative labels (removed in the 2026 readability pass); sources and rights are documented here and in `credits/CREDITS.md`.
-- Scenes 3 (aircraft plan), 4 (break-up animation and impact map), 5 (five-stage safety sequence and switch graphic), 6 (Weapon 2 descent/impact) and the maps are **code-generated motion graphics**; archival photographs appear in Scene 2 (B-52G plates), Scene 5 (Weapon 1 in a tree), Scene 6 (recovery) and Scene 8 (1939 rural North Carolina). B-52 footage in Scenes 1–4 is period USAF footage of B-52 operations, not the accident aircraft.
+- The schematics — Scene 1 and Scene 5 five-stage safety chain, Scene 3 B-52 plan view with the right-wing fuel leak, Scene 4 break-up, Scene 5 parachute diagram and MC-772 switch panel, Scene 6 Weapon 2 free-fall diagram, Scene 7 wreckage-field plan view and timeline — are **code-generated motion graphics**; archival photographs appear in Scene 2 (two B-52G plates, illustrative), Scene 5 (Weapon 1 in a tree) and Scene 8 (1939 rural North Carolina). The only period footage is the B-52 cloud clip in Scene 1 (illustrative, not the accident aircraft). No declassified document page or NARA memo scan is shown.
 - No AI image or video generation was used anywhere. Every pixel comes from archival material, code-drawn vector/CSS graphics, or code-generated texture/typography (film grain is a procedurally generated PNG).
 - No explosion or nuclear blast is depicted. The only impact effects are dust, ground cracks, and debris fragments in the Weapon 2 diagram.
 
@@ -155,7 +155,7 @@ All copies live in `archives/photographs/` and `archives/footage/`. Archival pho
 
 ## 7. Production method
 
-- Remotion 4 + React 19 + TypeScript, 1080×1920, 30 fps; eight scenes at fixed timecodes (0, 10, 25, 42, 55, 70, 82, 98, 115 s).
+- Remotion 4 + React 19 + TypeScript, 1080×1920, 30 fps; eight scenes at fixed timecodes (0, 7.75, 17.75, 25, 31.25, 41, 48.75, 61, 74.5 s).
 - Python pipeline: `make_vo.py` (TTS, timing, SRT/captions), `build_map.py` (maps), `build_audio.py` (score, stems, mix, master, loudness report), `prepare_archives.py` (asset copies), `qc.py` (final checks).
 - FFmpeg: picture-only H.264 render (CRF 15, High profile, yuv420p) muxed with the mastered 48 kHz stereo AAC audio; details in `code/ffmpeg/encode_final.sh` and `exports/EXPORT_NOTES.md`.
-- Version of record: `goldsboro-1961.mp4` at the workspace root, outside this folder.
+- Version of record: `goldsboro-1961.mp4` at the workspace root, outside this folder (74.5 s compact cut).

@@ -65,46 +65,170 @@ export const LineReveal: React.FC<{
   );
 };
 
-/**
- * On-screen display line. It fades in at `at` and is fully gone at `out`
- * (absolute seconds; the fade-out runs over the 0.2 s before `out`).
- * Scenes pass `CH.<id>.end + 0.22` (or the next chunk's start - 0.03) so the
- * headline leaves with the bottom subtitle, or start from a neighbouring mark
- * inside a silent beat.
- */
-export const Display: React.FC<{
+export const fmt = (n: number, digits = 0): string =>
+  n.toLocaleString('en-US', {minimumFractionDigits: digits, maximumFractionDigits: digits});
+
+export const clock = (s: number): string => {
+  const m = Math.floor(s / 60);
+  const r = Math.floor(s % 60);
+  return `${m}:${String(r).padStart(2, '0')}`;
+};
+
+/** Generic fade-in at `at` / fade-out ending at `out` (absolute seconds). */
+export const Fade: React.FC<{
   a: number;
   at: number;
   out: number;
-  size?: number;
-  align?: 'left' | 'center';
-  color?: string;
+  rise?: number;
   style?: CSSProperties;
   children: React.ReactNode;
-}> = ({a, at, out, size = 84, align = 'left', color = C.inkStrong, style, children}) => {
+}> = ({a, at, out, rise = 14, style, children}) => {
+  const p = eOut(a, at, at + 0.24);
+  const q = 1 - eOut(a, out - 0.18, out);
+  const op = Math.min(p, q);
+  if (op <= 0.001) return null;
+  return <div style={{opacity: op, transform: `translateY(${(1 - p) * rise}px)`, ...style}}>{children}</div>;
+};
+
+/**
+ * Data readout (numbers and units, not narration copy). Appears at `at` and is
+ * fully gone at `out` (absolute seconds). The bottom subtitle is the only
+ * sentence on screen; every readout is a measured value, a unit, and a short
+ * formula or qualifier.
+ */
+export const DataReadout: React.FC<{
+  a: number;
+  at: number;
+  out: number;
+  label?: React.ReactNode;
+  value: React.ReactNode;
+  unit?: React.ReactNode;
+  formula?: React.ReactNode;
+  align?: 'left' | 'center';
+  color?: string;
+  size?: number;
+  style?: CSSProperties;
+}> = ({a, at, out, label, value, unit, formula, align = 'left', color = C.inkStrong, size = 112, style}) => {
   const p = eOut(a, at, at + 0.26);
-  const q = 1 - eOut(a, out - 0.2, out);
+  const q = 1 - eOut(a, out - 0.18, out);
   const op = Math.min(p, q);
   if (op <= 0.001) return null;
   return (
     <div
       style={{
         opacity: op,
-        transform: `translateY(${(1 - p) * 16}px)`,
-        fontFamily: FONT.display,
-        fontWeight: 800,
-        fontSize: size,
-        lineHeight: 1.0,
-        letterSpacing: '-0.02em',
-        color,
+        transform: `translateY(${(1 - p) * 18}px)`,
         textAlign: align,
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: align === 'center' ? 'center' : 'flex-start',
         ...style,
       }}
     >
-      {children}
+      {label ? (
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 14,
+            fontFamily: FONT.mono,
+            fontWeight: 500,
+            fontSize: 27,
+            lineHeight: 1.1,
+            letterSpacing: '0.15em',
+            textTransform: 'uppercase',
+            color: C.amber,
+            marginBottom: 16,
+          }}
+        >
+          <span style={{display: 'inline-block', width: 34, height: 2, backgroundColor: C.amber, opacity: 0.85}} />
+          <span>{label}</span>
+        </div>
+      ) : null}
+      <div style={{display: 'flex', alignItems: 'baseline', gap: 18, whiteSpace: 'nowrap'}}>
+        <span
+          style={{
+            fontFamily: FONT.num,
+            fontWeight: 600,
+            fontSize: size,
+            lineHeight: 0.94,
+            letterSpacing: '-0.035em',
+            color,
+            fontVariantNumeric: 'tabular-nums',
+            whiteSpace: 'nowrap',
+          }}
+        >
+          {value}
+        </span>
+        {unit ? (
+          <span
+            style={{
+              fontFamily: FONT.num,
+              fontWeight: 500,
+              fontSize: Math.max(30, Math.round(size * 0.34)),
+              lineHeight: 1.05,
+              letterSpacing: '-0.01em',
+              color: C.muted,
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {unit}
+          </span>
+        ) : null}
+      </div>
+      {formula ? (
+        <div
+          style={{
+            marginTop: 18,
+            fontFamily: FONT.mono,
+            fontWeight: 500,
+            fontSize: 31,
+            lineHeight: 1.34,
+            letterSpacing: '-0.01em',
+            color: C.ink,
+            opacity: 0.9,
+          }}
+        >
+          {formula}
+        </div>
+      ) : null}
     </div>
   );
 };
+
+/** Dark schematic plate with a faint reference grid. */
+export const Panel: React.FC<{style?: CSSProperties; grid?: boolean; children?: React.ReactNode}> = ({
+  style,
+  grid = true,
+  children,
+}) => (
+  <div
+    style={{
+      position: 'absolute',
+      borderRadius: 4,
+      border: `1px solid ${C.line}`,
+      overflow: 'hidden',
+      background: 'radial-gradient(700px 520px at 50% 44%, #11202a 0%, #0b151c 58%, #081015 100%)',
+      boxShadow: '0 26px 60px rgba(0,0,0,0.42)',
+      ...style,
+    }}
+  >
+    {grid ? (
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          backgroundImage:
+            'linear-gradient(rgba(127,151,163,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(127,151,163,0.07) 1px, transparent 1px)',
+          backgroundSize: '52px 52px',
+          maskImage: 'radial-gradient(ellipse at 50% 45%, black 30%, transparent 88%)',
+          WebkitMaskImage: 'radial-gradient(ellipse at 50% 45%, black 30%, transparent 88%)',
+        }}
+      />
+    ) : null}
+    {children}
+  </div>
+);
 
 /** Cinematic dip to black at scene edges (in and/or out). */
 export const SceneFade: React.FC<{

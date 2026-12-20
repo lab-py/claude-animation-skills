@@ -1,6 +1,64 @@
 import React from 'react';
 import {Img, staticFile} from 'remotion';
-import {Background, C, CH, Display, FONT, MARKS, SceneFade, eOut, prog, useT} from '../lib';
+import {Background, C, CH, DataReadout, FONT, MARKS, Panel, SceneFade, eIO, eOut, fmt, prog, useT} from '../lib';
+import {SafetyChain} from '../components/SafetyChain';
+
+const STAGE_TIMES = [33.65, 34.11, 34.57, 35.03, 35.49];
+
+/* ---------- Weapon 1 parachute descent schematic (28-ft pilot + 100-ft main chute) ---------- */
+const W1Descent: React.FC<{a: number}> = ({a}) => {
+  const yB = 150 + 200 * prog(a, 31.3, 33.4);
+  return (
+    <svg viewBox="0 0 460 600" preserveAspectRatio="xMidYMid meet" style={{width: '100%', height: '100%', display: 'block'}}>
+      <defs>
+        <pattern id="groundHatch5" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="8" stroke="#7f97a3" strokeWidth="1" strokeOpacity="0.35" />
+        </pattern>
+      </defs>
+
+      {/* altitude reference lines */}
+      <g stroke="#39515f" strokeWidth="1" strokeDasharray="3 8" opacity="0.8">
+        <line x1="120" y1="86" x2="436" y2="86" />
+        <line x1="120" y1="190" x2="436" y2="190" />
+      </g>
+      <text x="30" y="92" fontFamily={FONT.mono} fontSize="19" fill={C.ink} opacity="0.9">9,000 ft</text>
+      <text x="30" y="196" fontFamily={FONT.mono} fontSize="19" fill={C.ink} opacity="0.9">7,000 ft</text>
+      <text x="30" y="62" fontFamily={FONT.mono} fontSize="15" fill={C.muted} letterSpacing="1.6">EST. RELEASE</text>
+
+      {/* ground */}
+      <line x1="30" y1="520" x2="436" y2="520" stroke="#b6c5cc" strokeWidth="1.6" />
+      <rect x="30" y="520" width="406" height="28" fill="url(#groundHatch5)" />
+
+      {/* descent trail */}
+      <line x1="250" y1="80" x2="250" y2={yB - 152} stroke={C.amberBright} strokeWidth="1.2" strokeDasharray="3 8" opacity="0.45" />
+
+      {/* parachute + weapon */}
+      <g transform={`translate(250,${yB})`}>
+        <path d="M-104,-92 Q-86,-140 0,-148 Q86,-140 104,-92" fill="rgba(242,194,124,0.08)" stroke={C.amberBright} strokeWidth="2.2" />
+        <path d="M-38,-110 Q-32,-138 0,-142 Q32,-138 38,-110" fill="rgba(242,194,124,0.12)" stroke={C.amberBright} strokeWidth="1.6" />
+        <line x1="-104" y1="-92" x2="-9" y2="-24" stroke={C.amberBright} strokeWidth="1.1" opacity="0.75" />
+        <line x1="104" y1="-92" x2="9" y2="-24" stroke={C.amberBright} strokeWidth="1.1" opacity="0.75" />
+        <line x1="-40" y1="-110" x2="-6" y2="-26" stroke={C.amberBright} strokeWidth="1" opacity="0.55" />
+        <line x1="40" y1="-110" x2="6" y2="-26" stroke={C.amberBright} strokeWidth="1" opacity="0.55" />
+        {/* weapon */}
+        <polygon points="-9,-34 9,-34 5,-22 -5,-22" fill="rgba(60,42,20,0.95)" stroke={C.amberBright} strokeWidth="1.3" />
+        <rect x="-9" y="-23" width="18" height="46" rx="8" fill="rgba(60,42,20,0.95)" stroke={C.amberBright} strokeWidth="1.6" />
+        <polygon points="-8,23 0,40 8,23" fill={C.amberBright} fillOpacity="0.85" stroke={C.amberBright} strokeWidth="1.2" />
+        <line x1="0" y1="-18" x2="0" y2="20" stroke={C.amberBright} strokeWidth="1" opacity="0.5" />
+        {/* canopy labels */}
+        <text x="118" y="-98" fontFamily={FONT.num} fontWeight={600} fontSize="27" fill={C.amberBright}>100 ft</text>
+        <text x="118" y="-74" fontFamily={FONT.mono} fontSize="15" fill={C.muted} letterSpacing="1.4">MAIN CHUTE</text>
+        <text x="-118" y="-116" textAnchor="end" fontFamily={FONT.num} fontWeight={600} fontSize="23" fill={C.amber}>28 ft</text>
+        <text x="-118" y="-94" textAnchor="end" fontFamily={FONT.mono} fontSize="14" fill={C.muted} letterSpacing="1.2">PILOT</text>
+      </g>
+
+      {/* weapon tag */}
+      <text x="250" y="580" textAnchor="middle" fontFamily={FONT.mono} fontSize="18" fill={C.muted} letterSpacing="2.4">
+        W1 · AFT BOMB BAY
+      </text>
+    </svg>
+  );
+};
 
 /* ---------- simplified MC-772 Arm/Safe switch graphic (illustrative) ---------- */
 const SwitchPanel: React.FC<{id: string; lit: number}> = ({id, lit}) => {
@@ -32,7 +90,7 @@ const SwitchPanel: React.FC<{id: string; lit: number}> = ({id, lit}) => {
           <stop offset="100%" stopColor="#0a1217" />
         </linearGradient>
         <radialGradient id={`lamp-${id}`} cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor={C.amberBright} stopOpacity={0.38 * lit} />
+          <stop offset="0%" stopColor={C.amberBright} stopOpacity={0.42 * lit} />
           <stop offset="100%" stopColor={C.amberBright} stopOpacity="0" />
         </radialGradient>
         <linearGradient id={`lever-${id}`} x1="0" y1="0" x2="1" y2="0">
@@ -55,11 +113,25 @@ const SwitchPanel: React.FC<{id: string; lit: number}> = ({id, lit}) => {
         </g>
       ))}
 
+      {/* plate labels */}
+      <text x="450" y="128" textAnchor="middle" fontFamily={FONT.mono} fontWeight={500} fontSize="33" letterSpacing="7" fill="#a9bcc4">
+        MC-772
+      </text>
+      <text x="450" y="160" textAnchor="middle" fontFamily={FONT.mono} fontSize="17" letterSpacing="3.2" fill={C.muted}>
+        ARM / SAFE SWITCH · WEAPON 1
+      </text>
+      <text x="72" y="100" fontFamily={FONT.mono} fontSize="17" letterSpacing="1.6" fill={C.muted}>
+        T-380 · SAFE
+      </text>
+      <text x="828" y="100" textAnchor="end" fontFamily={FONT.mono} fontSize="17" letterSpacing="1.6" fill={C.muted}>
+        T-249 · OFF
+      </text>
+
       {/* labels */}
-      <text x="208" y="364" textAnchor="middle" fontFamily={FONT.display} fontWeight={800} fontSize="62" letterSpacing="2" fill="#b97b6e">
+      <text x="208" y="382" textAnchor="middle" fontFamily={FONT.display} fontWeight={800} fontSize="62" letterSpacing="2" fill="#b97b6e">
         ARM
       </text>
-      <text x="692" y="364" textAnchor="middle" fontFamily={FONT.display} fontWeight={800} fontSize="62" letterSpacing="2" fill={C.amberBright}>
+      <text x="692" y="382" textAnchor="middle" fontFamily={FONT.display} fontWeight={800} fontSize="62" letterSpacing="2" fill={C.amberBright}>
         SAFE
       </text>
 
@@ -82,51 +154,48 @@ const SwitchPanel: React.FC<{id: string; lit: number}> = ({id, lit}) => {
       {/* indicator window */}
       <rect x="300" y="550" width="300" height="94" rx="9" fill={`url(#glass-${id})`} stroke="#4d636f" strokeWidth="2.2" />
       <ellipse cx="450" cy="600" rx="160" ry="72" fill={`url(#lamp-${id})`} />
-      {lit > 0.01 ? <rect x="300" y="550" width="300" height="94" rx="9" fill="none" stroke={C.amberBright} strokeWidth="2.2" opacity={lit} /> : null}
-      <text x="450" y="617" textAnchor="middle" fontFamily={FONT.mono} fontWeight={500} fontSize="48" letterSpacing="9" fill={C.amberBright}>
+      {lit > 0.01 ? <rect x="300" y="550" width="300" height="94" rx="9" fill="none" stroke={C.amberBright} strokeWidth="2.4" opacity={lit} /> : null}
+      <text x="450" y="617" textAnchor="middle" fontFamily={FONT.mono} fontWeight={500} fontSize="48" letterSpacing="9" fill={C.amberBright} opacity={0.22 + 0.78 * lit}>
         SAFE
       </text>
     </svg>
   );
 };
 
-/** SCENE 5 — THE FIRST BOMB (00:55–01:10) */
+/** SCENE 5 — THE FIRST BOMB (00:31.25–00:41.0) */
 export const Scene5: React.FC = () => {
-  const t = useT(); // local 0..15
-  const a = 55 + t;
+  const t = useT(); // local 0..9.75
+  const a = 31.25 + t;
 
-  // phase envelopes
-  const aOut = 1 - eOut(t, 2.85, 3.08);
-  const bIn = eOut(t, 3.0, 3.25);
-  const bOut = 1 - eOut(t, 6.88, 7.12);
-  const cIn = eOut(t, 6.95, 7.2);
-  const cOut = 1 - eOut(t, 10.42, 10.64);
-  const dIn = eOut(t, 10.42, 10.68);
+  // phase envelopes (absolute seconds)
+  const aIn = eOut(a, 31.3, 31.55) * (1 - eIO(a, 33.3, 33.52));
+  const bIn = eIO(a, 33.42, 33.62) * (1 - eIO(a, 35.88, 36.08));
+  const cIn = eIO(a, 35.9, 36.12);
 
-  // safety-sequence stages light one after the other while the line is spoken
-  const stages = [58.42, 58.94, 59.46, 59.98, 60.46];
-  const litStages = stages.reduce((acc, at) => acc + eOut(a, at, at + 0.22), 0);
-  const lineFill = stages.length > 1 ? (litStages / stages.length) * 100 : 100;
+  // safety sequence
+  const litStages = STAGE_TIMES.reduce((acc, at) => acc + eOut(a, at, at + 0.22), 0);
+  const stageCount = Math.round(litStages);
+  const timerVal = 42 * eOut(a, STAGE_TIMES[4], STAGE_TIMES[4] + 0.34);
 
-  // SAFE reveal: the indicator lights on the word "SAFE", without any pause
+  // SAFE reveal: the indicator lights on the word "SAFE", with no pause
   const safeLit = eOut(a, MARKS.safeWord, MARKS.safeWord + 0.28);
 
   return (
     <Background glow="amber" style={{backgroundColor: '#06090c'}}>
-      {/* ---------- PHASE A: archival weapon photograph (55.0–58.1) ---------- */}
-      {t < 3.1 ? (
-        <div style={{position: 'absolute', inset: 0, opacity: eOut(t, 0.1, 0.5) * aOut}}>
+      {/* ---------- PHASE A: Weapon 1 photograph + parachute schematic ---------- */}
+      {a < 33.6 ? (
+        <div style={{position: 'absolute', inset: 0, opacity: aIn}}>
           <div
             style={{
               position: 'absolute',
-              left: 200,
-              top: 200,
-              width: 680,
-              height: 840,
+              left: 72,
+              top: 196,
+              width: 432,
+              height: 600,
               overflow: 'hidden',
-              borderRadius: 2,
+              borderRadius: 4,
               border: `1px solid ${C.line}`,
-              boxShadow: '0 30px 70px rgba(0,0,0,0.55)',
+              boxShadow: '0 26px 60px rgba(0,0,0,0.5)',
               backgroundColor: '#0c1114',
             }}
           >
@@ -137,139 +206,121 @@ export const Scene5: React.FC = () => {
                 height: '100%',
                 objectFit: 'cover',
                 objectPosition: '50% 42%',
-                transform: `scale(${1.03 + 0.07 * prog(t, 0, 3.2)}) translateY(${8 - 14 * prog(t, 0, 3.2)}px)`,
+                transform: `scale(${1.04 + 0.07 * prog(a, 31.3, 33.4)}) translateY(${8 - 14 * prog(a, 31.3, 33.4)}px)`,
                 filter: 'contrast(1.06) saturate(0.82) brightness(0.9) sepia(0.08)',
               }}
             />
             <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(5,8,11,0.62) 0%, rgba(5,8,11,0) 24%, rgba(5,8,11,0) 74%, rgba(5,8,11,0.62) 100%)'}} />
-          </div>
-          <div style={{position: 'absolute', left: 72, top: 1080, width: 936}}>
-            <Display a={a} at={CH.s5a.start} out={CH.s5a.end + 0.22} size={82}>
-              ONE BOMB DEPLOYED
-              <br />
-              ITS PARACHUTE
-            </Display>
-          </div>
-        </div>
-      ) : null}
-
-      {/* ---------- PHASE B: safety sequence (58.0–62.1) ---------- */}
-      {t >= 3.0 && t < 7.2 ? (
-        <div style={{position: 'absolute', inset: 0, opacity: bIn * bOut}}>
-          <div style={{position: 'absolute', left: 72, top: 300, width: 936, textAlign: 'center'}}>
-            <Display a={a} at={CH.s5b.start} out={CH.s5b.end + 0.22} size={78} align="center">
-              THE SAFETY SEQUENCE
-              <br />
-              ADVANCED
-            </Display>
-          </div>
-
-          {/* one clean row of stages: the steps light up in order, no extra copy */}
-          <div style={{position: 'absolute', left: 72, top: 700, width: 936, height: 160}}>
-            <div style={{position: 'absolute', left: 58, top: 78, width: 820, height: 3, backgroundColor: C.lineSoft}} />
-            <div style={{position: 'absolute', left: 58, top: 78, width: (820 * Math.max(0, lineFill - 20)) / 80, height: 3, backgroundColor: C.amber}} />
-            <div style={{position: 'absolute', left: 0, top: 0, width: 936, height: 160, display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
-              {stages.map((at, i) => {
-                const p = eOut(a, at, at + 0.22);
-                return (
-                  <div
-                    key={i}
-                    style={{
-                      width: 116,
-                      height: 116,
-                      borderRadius: '50%',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      border: `2px solid rgba(242,194,124,${0.3 + 0.7 * p})`,
-                      backgroundColor: `rgba(242,194,124,${0.9 * p})`,
-                      boxShadow: p > 0.5 ? '0 0 34px rgba(242,194,124,0.25)' : 'none',
-                      fontFamily: FONT.num,
-                      fontWeight: 600,
-                      fontSize: 34,
-                      color: p > 0.5 ? '#1a1208' : '#c7b28f',
-                    }}
-                  >
-                    {i + 1}
-                  </div>
-                );
-              })}
+            <div style={{position: 'absolute', left: 18, bottom: 16, fontFamily: FONT.mono, fontSize: 17, letterSpacing: '0.12em', color: C.ink, opacity: 0.82}}>
+              W1 AS FOUND · 1961
             </div>
           </div>
-        </div>
-      ) : null}
 
-      {/* ---------- PHASE C: declassified report page (62.0–65.6) ---------- */}
-      {t >= 6.95 && t < 10.65 ? (
-        <div style={{position: 'absolute', inset: 0, opacity: cIn * cOut}}>
-          <div
-            style={{
-              position: 'absolute',
-              left: 120,
-              top: 200,
-              width: 840,
-              height: 1020,
-              overflow: 'hidden',
-              borderRadius: 2,
-              border: '1px solid rgba(236,230,218,0.22)',
-              boxShadow: '0 34px 70px rgba(0,0,0,0.6)',
-              backgroundColor: '#e9e6dd',
-              transform: `rotate(${-1.1 + 0.4 * prog(t, 7.2, 10.4)}deg)`,
-            }}
-          >
-            <Img
-              src={staticFile('docs/sandia_p10_analysis.png')}
-              style={{
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                objectPosition: '50% 36%',
-                transform: `scale(${1.03 + 0.08 * prog(t, 7.2, 10.4)})`,
-                filter: 'contrast(1.04) brightness(0.97) sepia(0.06)',
-              }}
+          <Panel style={{left: 522, top: 196, width: 486, height: 600}}>
+            <div style={{position: 'absolute', inset: 0}}>
+              <W1Descent a={a} />
+            </div>
+          </Panel>
+
+          <div style={{position: 'absolute', left: 72, top: 878, width: 936}}>
+            <DataReadout
+              a={a}
+              at={CH.s5a.start}
+              out={CH.s5b.start - 0.03}
+              label="WEAPON 1 · AFT BOMB BAY · PARACHUTES"
+              value="100 ft"
+              unit="MAIN CHUTE"
+              formula="28 ft + PILOT CHUTE · RELEASE 7,000–9,000 ft"
+              color={C.amberBright}
+              size={124}
             />
-            <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(20,14,8,0.10) 0%, rgba(20,14,8,0) 18%, rgba(20,14,8,0) 82%, rgba(20,14,8,0.18) 100%)'}} />
-          </div>
-
-          <div style={{position: 'absolute', left: 72, top: 1250, width: 936}}>
-            <Display a={a} at={CH.s5c1.start} out={CH.s5c1.end + 0.22} size={70}>
-              BUT ONE CRUCIAL DETAIL REMAINED
-            </Display>
           </div>
         </div>
       ) : null}
 
-      {/* ---------- PHASE D: the switch, then SAFE on the word (65.4–70.0) ---------- */}
-      {t >= 10.4 ? (
-        <div style={{position: 'absolute', inset: 0, opacity: dIn}}>
-          <div style={{position: 'absolute', left: 72, top: 190, width: 936, textAlign: 'center'}}>
-            <Display a={a} at={CH.s5c2a.start} out={CH.s5c2b.start - 0.03} size={68} align="center">
-              ITS ARM/SAFE SWITCH
-              <br />
-              WAS STILL IN THE
-            </Display>
-            <Display a={a} at={CH.s5c2b.start} out={CH.s5c2b.end + 0.22} size={112} align="center" color="#f5d190">
-              SAFE POSITION.
-            </Display>
-          </div>
+      {/* ---------- PHASE B: safety sequence schematic ---------- */}
+      {a >= 33.4 && a < 36.1 ? (
+        <div style={{position: 'absolute', inset: 0, opacity: bIn}}>
+          <Panel style={{left: 72, top: 196, width: 936, height: 640}}>
+            <div style={{position: 'absolute', left: 28, top: 24, fontFamily: FONT.mono, fontSize: 20, letterSpacing: '0.16em', color: C.muted}}>
+              WEAPON 1 · SAFETY SEQUENCE
+            </div>
+            <div style={{position: 'absolute', right: 28, top: 20, textAlign: 'right'}}>
+              <div style={{fontFamily: FONT.mono, fontSize: 18, letterSpacing: '0.14em', color: C.muted}}>MC-543 TIMER</div>
+              <div style={{fontFamily: FONT.num, fontWeight: 600, fontSize: 52, lineHeight: 1.05, color: timerVal > 1 ? C.amberBright : C.faint, fontVariantNumeric: 'tabular-nums'}}>
+                {fmt(timerVal)} s
+              </div>
+            </div>
+            <div style={{position: 'absolute', left: 0, right: 0, top: 285}}>
+              <SafetyChain a={a} times={STAGE_TIMES} />
+            </div>
+            <div style={{position: 'absolute', left: 0, right: 0, bottom: 34, textAlign: 'center', fontFamily: FONT.mono, fontSize: 19, letterSpacing: '0.16em', color: C.muted}}>
+              SEQUENCE RECONSTRUCTED FROM SCDR 81-61 · FIG. 4
+            </div>
+          </Panel>
 
-          <div
-            style={{
-              position: 'absolute',
-              left: 72,
-              top: 440,
-              width: 936,
-              height: 811,
-              borderRadius: 4,
-              overflow: 'hidden',
-            }}
-          >
-            <SwitchPanel id="mc772" lit={safeLit} />
+          <div style={{position: 'absolute', left: 72, top: 890, width: 936}}>
+            <DataReadout
+              a={a}
+              at={CH.s5b.start}
+              out={CH.s5c1.start - 0.03}
+              label="WEAPON 1 · SAFETY SEQUENCE"
+              value={`${stageCount}/5`}
+              unit="STAGES ADVANCED"
+              formula="SAFING PINS / CHUTES / BAROSWITCH / POWER / TIMER"
+              color={C.amberBright}
+              size={136}
+            />
           </div>
         </div>
       ) : null}
 
-      <SceneFade t={t} dur={15} inDur={0.28} outDur={0.28} />
+      {/* ---------- PHASE C/D: MC-772 Arm/Safe switch ---------- */}
+      {a >= 35.86 ? (
+        <div style={{position: 'absolute', inset: 0, opacity: cIn}}>
+          <Panel style={{left: 72, top: 196, width: 936, height: 760}} grid={false}>
+            <div style={{position: 'absolute', inset: 0}}>
+              <SwitchPanel id="mc772" lit={safeLit} />
+            </div>
+          </Panel>
+
+          <div style={{position: 'absolute', left: 72, top: 994, width: 936}}>
+            <DataReadout
+              a={a}
+              at={CH.s5c1.start}
+              out={CH.s5c2a.start - 0.03}
+              label="WEAPON 1 · MC-543 TIMER"
+              value="42 s"
+              unit="CLOSED ON IMPACT"
+              formula="NOSE CRUSHED · SEQUENCE HAD ADVANCED"
+              size={132}
+            />
+            <DataReadout
+              a={a}
+              at={CH.s5c2a.start}
+              out={CH.s5c2b.start - 0.03}
+              label="WEAPON 1 · MC-772 ARM/SAFE"
+              value="SAFE"
+              unit="SWITCH"
+              formula="MC-788 SAFING SWITCH · SAFE"
+              color={C.amberBright}
+              size={136}
+            />
+            <DataReadout
+              a={a}
+              at={CH.s5c2b.start}
+              out={CH.s5c2b.end + 0.22}
+              label="ARMING STATUS · 2 × MK 39"
+              value="0 / 2"
+              unit="WEAPONS ARMED"
+              formula="T-380 SAFE · T-249 OFF · MC-788 SAFE"
+              size={136}
+            />
+          </div>
+        </div>
+      ) : null}
+
+      <SceneFade t={t} dur={9.75} inDur={0.28} outDur={0.28} />
     </Background>
   );
 };

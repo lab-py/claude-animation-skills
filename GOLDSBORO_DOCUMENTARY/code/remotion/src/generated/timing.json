@@ -1,251 +1,251 @@
 {
   "fps": 30,
-  "duration": 115.0,
+  "duration": 74.5,
   "width": 1080,
   "height": 1920,
   "scenes": [
     {
       "id": "s1",
       "start": 0.0,
-      "end": 10.0,
+      "end": 7.75,
       "title": "THE HOOK"
     },
     {
       "id": "s2",
-      "start": 10.0,
-      "end": 25.0,
+      "start": 7.75,
+      "end": 17.75,
       "title": "THE MISSION"
     },
     {
       "id": "s3",
-      "start": 25.0,
-      "end": 42.0,
+      "start": 17.75,
+      "end": 25.0,
       "title": "THE FAILURE"
     },
     {
       "id": "s4",
-      "start": 42.0,
-      "end": 55.0,
+      "start": 25.0,
+      "end": 31.25,
       "title": "TWO BOMBS FALL"
     },
     {
       "id": "s5",
-      "start": 55.0,
-      "end": 70.0,
+      "start": 31.25,
+      "end": 41.0,
       "title": "THE FIRST BOMB"
     },
     {
       "id": "s6",
-      "start": 70.0,
-      "end": 82.0,
+      "start": 41.0,
+      "end": 48.75,
       "title": "THE SECOND BOMB"
     },
     {
       "id": "s7",
-      "start": 82.0,
-      "end": 98.0,
+      "start": 48.75,
+      "end": 61.0,
       "title": "THE INVESTIGATION"
     },
     {
       "id": "s8",
-      "start": 98.0,
-      "end": 115.0,
+      "start": 61.0,
+      "end": 74.5,
       "title": "THE ENDING"
     }
   ],
   "chunks": {
     "s1a": {
-      "start": 1.05,
-      "end": 4.396,
+      "start": 0.95,
+      "end": 4.296,
       "duration": 3.346,
       "seed": 2,
       "gain_db": 1.2
     },
     "s1b": {
-      "start": 5.75,
-      "end": 8.268,
+      "start": 4.75,
+      "end": 7.268,
       "duration": 2.518,
       "seed": 1,
       "gain_db": 1.6
     },
     "s2a": {
-      "start": 10.55,
-      "end": 12.768,
+      "start": 8.15,
+      "end": 10.368,
       "duration": 2.218,
       "seed": 1,
       "gain_db": 0.0
     },
     "s2b1": {
-      "start": 14.05,
-      "end": 16.534,
+      "start": 10.7,
+      "end": 13.184,
       "duration": 2.484,
       "seed": 1,
       "gain_db": 0.2
     },
     "s2b2": {
-      "start": 16.634,
-      "end": 18.457,
+      "start": 13.304,
+      "end": 15.127,
       "duration": 1.823,
       "seed": 1,
       "gain_db": 0.4
     },
     "s2c": {
-      "start": 19.95,
-      "end": 21.653,
+      "start": 15.55,
+      "end": 17.253,
       "duration": 1.703,
       "seed": 1,
       "gain_db": -0.3
     },
     "s3a": {
-      "start": 25.55,
-      "end": 26.546,
+      "start": 18.15,
+      "end": 19.146,
       "duration": 0.996,
       "seed": 1,
       "gain_db": 1.4
     },
     "s3b": {
-      "start": 28.05,
-      "end": 29.992,
+      "start": 19.55,
+      "end": 21.492,
       "duration": 1.942,
       "seed": 1,
       "gain_db": 1.0
     },
     "s3c1": {
-      "start": 31.2,
-      "end": 32.553,
+      "start": 21.7,
+      "end": 23.053,
       "duration": 1.353,
       "seed": 1,
       "gain_db": 1.2
     },
     "s3c2": {
-      "start": 32.653,
-      "end": 34.114,
+      "start": 23.173,
+      "end": 24.634,
       "duration": 1.461,
       "seed": 1,
       "gain_db": 1.5
     },
     "s4a": {
-      "start": 42.45,
-      "end": 43.859,
+      "start": 25.4,
+      "end": 26.809,
       "duration": 1.409,
       "seed": 1,
       "gain_db": 1.0
     },
     "s4b1": {
-      "start": 45.35,
-      "end": 47.45,
+      "start": 27.05,
+      "end": 29.15,
       "duration": 2.1,
       "seed": 1,
       "gain_db": 1.6
     },
     "s4b2": {
-      "start": 47.53,
-      "end": 48.668,
+      "start": 29.25,
+      "end": 30.388,
       "duration": 1.138,
       "seed": 1,
       "gain_db": 1.7
     },
     "s5a": {
-      "start": 55.4,
-      "end": 56.978,
+      "start": 31.6,
+      "end": 33.178,
       "duration": 1.578,
       "seed": 1,
       "gain_db": 0.4
     },
     "s5b": {
-      "start": 58.32,
-      "end": 60.554,
+      "start": 33.55,
+      "end": 35.784,
       "duration": 2.234,
       "seed": 1,
       "gain_db": 0.6
     },
     "s5c1": {
-      "start": 62.25,
-      "end": 63.673,
+      "start": 35.98,
+      "end": 37.403,
       "duration": 1.423,
       "seed": 1,
       "gain_db": 0.9
     },
     "s5c2a": {
-      "start": 65.896,
-      "end": 67.636,
+      "start": 37.6,
+      "end": 39.34,
       "duration": 1.74,
       "seed": 1,
       "gain_db": 1.1
     },
     "s5c2b": {
-      "start": 67.736,
-      "end": 68.706,
+      "start": 39.44,
+      "end": 40.41,
       "duration": 0.97,
       "seed": 1,
       "gain_db": 2.0
     },
     "s6a": {
-      "start": 70.5,
-      "end": 72.258,
+      "start": 41.4,
+      "end": 43.158,
       "duration": 1.758,
       "seed": 1,
       "gain_db": 0.8
     },
     "s6b": {
-      "start": 72.558,
-      "end": 73.898,
+      "start": 43.4,
+      "end": 44.74,
       "duration": 1.34,
       "seed": 1,
       "gain_db": 1.0
     },
     "s6c": {
-      "start": 75.959,
-      "end": 77.378,
+      "start": 44.95,
+      "end": 46.369,
       "duration": 1.419,
       "seed": 1,
       "gain_db": 1.5
     },
     "s6d": {
-      "start": 79.883,
-      "end": 80.991,
+      "start": 46.75,
+      "end": 47.858,
       "duration": 1.108,
       "seed": 1,
       "gain_db": 1.3
     },
     "s7a1": {
-      "start": 82.5,
-      "end": 84.172,
+      "start": 49.1,
+      "end": 50.772,
       "duration": 1.672,
       "seed": 1,
       "gain_db": 0.1
     },
     "s7a2": {
-      "start": 84.272,
-      "end": 86.763,
+      "start": 51.0,
+      "end": 53.491,
       "duration": 2.491,
       "seed": 1,
       "gain_db": 0.2
     },
     "s7b": {
-      "start": 87.213,
-      "end": 90.498,
+      "start": 53.8,
+      "end": 57.085,
       "duration": 3.285,
       "seed": 1,
       "gain_db": 0.4
     },
     "s8a": {
-      "start": 98.6,
-      "end": 101.487,
+      "start": 61.4,
+      "end": 64.287,
       "duration": 2.887,
       "seed": 1,
       "gain_db": -0.2
     },
     "s8b": {
-      "start": 103.55,
-      "end": 106.507,
+      "start": 64.75,
+      "end": 67.707,
       "duration": 2.957,
       "seed": 1,
       "gain_db": -0.4
     },
     "s8c": {
-      "start": 108.35,
-      "end": 110.831,
+      "start": 68.1,
+      "end": 70.581,
       "duration": 2.481,
       "seed": 1,
       "gain_db": 0.2
@@ -254,8 +254,8 @@
   "cues": [
     {
       "id": "s1a",
-      "start": 1.01,
-      "end": 4.536,
+      "start": 0.91,
+      "end": 4.436,
       "lines": [
         "What if two nuclear bombs fell",
         "out of the sky... over American soil?"
@@ -264,8 +264,8 @@
     },
     {
       "id": "s1b",
-      "start": 5.71,
-      "end": 8.408,
+      "start": 4.71,
+      "end": 7.408,
       "lines": [
         "And what if one of them came",
         "terrifyingly close to detonating?"
@@ -274,8 +274,8 @@
     },
     {
       "id": "s2a",
-      "start": 10.51,
-      "end": 12.908,
+      "start": 8.11,
+      "end": 10.508,
       "lines": [
         "January 24, 1961."
       ],
@@ -283,8 +283,8 @@
     },
     {
       "id": "s2b1",
-      "start": 14.01,
-      "end": 16.534,
+      "start": 10.66,
+      "end": 13.204,
       "lines": [
         "A B-52 bomber was flying over",
         "North Carolina,"
@@ -293,8 +293,8 @@
     },
     {
       "id": "s2b2",
-      "start": 16.594,
-      "end": 18.597,
+      "start": 13.264,
+      "end": 15.267,
       "lines": [
         "carrying two Mark 39",
         "hydrogen bombs."
@@ -303,8 +303,8 @@
     },
     {
       "id": "s2c",
-      "start": 19.91,
-      "end": 21.793,
+      "start": 15.51,
+      "end": 17.393,
       "lines": [
         "It was supposed to be another",
         "routine mission."
@@ -313,8 +313,8 @@
     },
     {
       "id": "s3a",
-      "start": 25.51,
-      "end": 26.686,
+      "start": 18.11,
+      "end": 19.286,
       "lines": [
         "Then disaster began."
       ],
@@ -322,8 +322,8 @@
     },
     {
       "id": "s3b",
-      "start": 28.01,
-      "end": 30.132,
+      "start": 19.51,
+      "end": 21.6,
       "lines": [
         "A severe fuel leak developed",
         "on the right wing."
@@ -332,8 +332,8 @@
     },
     {
       "id": "s3c1",
-      "start": 31.16,
-      "end": 32.553,
+      "start": 21.66,
+      "end": 23.073,
       "lines": [
         "The aircraft started losing fuel,"
       ],
@@ -341,8 +341,8 @@
     },
     {
       "id": "s3c2",
-      "start": 32.613,
-      "end": 34.254,
+      "start": 23.133,
+      "end": 24.774,
       "lines": [
         "and the crew struggled",
         "to keep control."
@@ -351,8 +351,8 @@
     },
     {
       "id": "s4a",
-      "start": 42.41,
-      "end": 43.999,
+      "start": 25.36,
+      "end": 26.949,
       "lines": [
         "The bomber began breaking apart."
       ],
@@ -360,8 +360,8 @@
     },
     {
       "id": "s4b1",
-      "start": 45.31,
-      "end": 47.43,
+      "start": 27.01,
+      "end": 29.15,
       "lines": [
         "Both nuclear weapons separated",
         "from the aircraft,"
@@ -370,8 +370,8 @@
     },
     {
       "id": "s4b2",
-      "start": 47.49,
-      "end": 48.808,
+      "start": 29.21,
+      "end": 30.528,
       "lines": [
         "and fell toward the ground."
       ],
@@ -379,8 +379,8 @@
     },
     {
       "id": "s5a",
-      "start": 55.36,
-      "end": 57.118,
+      "start": 31.56,
+      "end": 33.318,
       "lines": [
         "One bomb deployed its parachute."
       ],
@@ -388,8 +388,8 @@
     },
     {
       "id": "s5b",
-      "start": 58.28,
-      "end": 60.694,
+      "start": 33.51,
+      "end": 35.88,
       "lines": [
         "Its safety sequence advanced",
         "through several stages."
@@ -398,8 +398,8 @@
     },
     {
       "id": "s5c1",
-      "start": 62.21,
-      "end": 63.813,
+      "start": 35.94,
+      "end": 37.5,
       "lines": [
         "But one crucial detail remained:"
       ],
@@ -407,8 +407,8 @@
     },
     {
       "id": "s5c2a",
-      "start": 65.856,
-      "end": 67.64,
+      "start": 37.56,
+      "end": 39.344,
       "lines": [
         "Its Arm/Safe switch was",
         "still in the"
@@ -417,8 +417,8 @@
     },
     {
       "id": "s5c2b",
-      "start": 67.72,
-      "end": 68.846,
+      "start": 39.424,
+      "end": 40.55,
       "lines": [
         "SAFE position."
       ],
@@ -426,8 +426,8 @@
     },
     {
       "id": "s6a",
-      "start": 70.46,
-      "end": 72.398,
+      "start": 41.36,
+      "end": 43.298,
       "lines": [
         "The second bomb followed",
         "a different path."
@@ -436,8 +436,8 @@
     },
     {
       "id": "s6b",
-      "start": 72.518,
-      "end": 74.038,
+      "start": 43.36,
+      "end": 44.85,
       "lines": [
         "Its parachute never opened."
       ],
@@ -445,8 +445,8 @@
     },
     {
       "id": "s6c",
-      "start": 75.919,
-      "end": 77.518,
+      "start": 44.91,
+      "end": 46.509,
       "lines": [
         "It struck the ground and",
         "broke apart."
@@ -455,8 +455,8 @@
     },
     {
       "id": "s6d",
-      "start": 79.843,
-      "end": 81.131,
+      "start": 46.71,
+      "end": 47.998,
       "lines": [
         "Neither weapon detonated."
       ],
@@ -464,8 +464,8 @@
     },
     {
       "id": "s7a1",
-      "start": 82.46,
-      "end": 84.172,
+      "start": 49.06,
+      "end": 50.9,
       "lines": [
         "Investigators examined the wreckage"
       ],
@@ -473,8 +473,8 @@
     },
     {
       "id": "s7a2",
-      "start": 84.232,
-      "end": 86.903,
+      "start": 50.96,
+      "end": 53.631,
       "lines": [
         "and uncovered serious questions",
         "about nuclear weapon safety."
@@ -483,8 +483,8 @@
     },
     {
       "id": "s7b",
-      "start": 87.173,
-      "end": 90.638,
+      "start": 53.76,
+      "end": 57.225,
       "lines": [
         "The accident exposed how close a routine",
         "flight had come to catastrophe."
@@ -493,8 +493,8 @@
     },
     {
       "id": "s8a",
-      "start": 98.56,
-      "end": 101.627,
+      "start": 61.36,
+      "end": 64.427,
       "lines": [
         "It was one of the most alarming",
         "nuclear accidents in American history."
@@ -503,8 +503,8 @@
     },
     {
       "id": "s8b",
-      "start": 103.51,
-      "end": 106.647,
+      "start": 64.71,
+      "end": 67.847,
       "lines": [
         "Yet for years, much of the story",
         "remained out of public view."
@@ -513,8 +513,8 @@
     },
     {
       "id": "s8c",
-      "start": 108.31,
-      "end": 110.971,
+      "start": 68.06,
+      "end": 70.721,
       "lines": [
         "Goldsboro, North Carolina. 1961."
       ],
@@ -522,14 +522,14 @@
     }
   ],
   "marks": {
-    "titleReveal": 1.2,
-    "safeSilenceStart": 67.636,
-    "safeWord": 67.736,
+    "titleReveal": 0.45,
+    "safeSilenceStart": 39.34,
+    "safeWord": 39.44,
     "safeSilence": 0.1,
-    "impact": 76.059,
-    "finalTitle": 108.35,
-    "fadeOutStart": 114.25,
-    "fadeOutEnd": 115.0
+    "impact": 45.05,
+    "finalTitle": 68.1,
+    "fadeOutStart": 73.75,
+    "fadeOutEnd": 74.5
   },
   "voice": {
     "model": "Kyutai Pocket TTS 4.0.1 (English)",

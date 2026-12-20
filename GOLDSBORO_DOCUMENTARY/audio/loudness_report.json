@@ -1,11 +1,11 @@
 {
-  "duration_s": 115.0,
+  "duration_s": 74.5,
   "sample_rate": 48000,
   "channels": 2,
   "final": {
-    "integrated_lufs": -16.03,
+    "integrated_lufs": -16.02,
     "true_peak_dbtp": -1.89,
-    "lra_lu": 7.0,
+    "lra_lu": 7.8,
     "sample_peak_dbfs": -1.94,
     "target_integrated_lufs": -16.0,
     "target_true_peak_dbtp": -1.5
@@ -19,9 +19,9 @@
   },
   "silences": {
     "s6_after_detonated": {
-      "start": 81.071,
-      "end": 81.421,
-      "max_rms_dbfs": -61.5
+      "start": 47.938,
+      "end": 48.288,
+      "max_rms_dbfs": -62.3
     }
   },
   "ducking": {
@@ -40,5 +40,5 @@
     "mechanical": "audio/sound_effects/mechanical.wav",
     "transitions_impacts": "audio/sound_effects/transitions_impacts.wav"
   },
-  "master_chain": "volume + alimiter(0.80, attack 5 ms, release 80 ms) via ffmpeg; final gain +2.06 dB"
+  "master_chain": "volume + alimiter(0.80, attack 5 ms, release 80 ms) via ffmpeg; final gain +0.64 dB"
 }

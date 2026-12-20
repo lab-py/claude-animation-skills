@@ -10,23 +10,23 @@ Narration is an English synthetic voice generated **locally on CPU** with **Kyut
 
 ## Historical records and archives
 
-- **Sandia Corporation, SCDR 81-61 (Feb. 1961)** — J. M. de Montmollin and W. R. Hoagland, *Analysis of the Safety Aspects of the MK 39 MOD 2 Bombs Involved in B-52G Crash Near Greensboro, North Carolina*. Declassified copy (DOE Office of Classification, 9/30/2014; fuller public release 2021/2022). Courtesy of the National Security Archive, George Washington University; original FOIA release via Government Attic. On-screen pages: report pp. 11 and 14.
-- **Sandia Corporation, SCDR 101-61 (Feb. 1961)** — H. D. Bickelman, *Accident Report on B52G Near Seymour Johnson Air Force Base North Carolina*. Declassified; National Security Archive. Used for verification and cited in the timeline.
-- **Parker F. Jones, "Goldsboro Revisited"** — Sandia Laboratories internal review; Records of the U.S. Joint Chiefs of Staff, U.S. National Archives and Records Administration; digitized in NARA *Prologue*, "Brush with Catastrophe: The Day the U.S. Almost Nuked Itself" (22 January 2021). On-screen page: p. 2.
+- **Sandia Corporation, SCDR 81-61 (Feb. 1961)** — J. M. de Montmollin and W. R. Hoagland, *Analysis of the Safety Aspects of the MK 39 MOD 2 Bombs Involved in B-52G Crash Near Greensboro, North Carolina*. Declassified copy (DOE Office of Classification, 9/30/2014; fuller public release 2021/2022). Courtesy of the National Security Archive, George Washington University; original FOIA release via Government Attic. Used for data verification (site geometry p. 5, switch states p. 11, timer 42 s); no page image is shown in the film.
+- **Sandia Corporation, SCDR 101-61 (Feb. 1961)** — H. D. Bickelman, *Accident Report on B52G Near Seymour Johnson Air Force Base North Carolina*. Declassified; National Security Archive. Used for verification and cited in the timeline (SANDIA SAFETY REPORT SCDR 81-61).
+- **Parker F. Jones, "Goldsboro Revisited"** — Sandia Laboratories internal review; Records of the U.S. Joint Chiefs of Staff, U.S. National Archives and Records Administration; digitized in NARA *Prologue*, "Brush with Catastrophe: The Day the U.S. Almost Nuked Itself" (22 January 2021). Research verification only; no page image is shown in the film.
 
 ## Archival photographs
 
-- **U.S. Air Force / Wikimedia Commons (public domain):** B-52G in flight photographs (061026-F-1234S-020 / -021); Goldsboro 1961 recovery photographs of Weapon 1 and of USAF personnel recovering parts of a Mk 39 bomb from an excavation pit. On screen: Weapon 1 in a tree (Scene 5), recovery photograph (Scene 6), two Weapon 1 recovery photographs in the Scene 7 timeline strip, B-52G in flight (Scene 2, illustrative).
-- **Marion Post Wolcott, FSA/OWI, Library of Congress (public domain):** "Tobacco farmer's barns… Wake County, North Carolina" (1939), item 2017755410. On screen in Scene 8, labelled as 1939 Wake County — illustrative, not Goldsboro.
-- Archived but not in final cut: Pithon314 (CC0), Darwinpatrick (CC BY-SA 4.0), Ross B. Speer / AEC 1961 switch photo and a 2010 Sandia MC-772 reference frame (public domain, reference only). The Eureka marker photo (RJHaas, CC BY-SA 3.0) could not be downloaded and was neither retained nor used.
+- **U.S. Air Force / Wikimedia Commons (public domain):** B-52G in flight photographs (061026-F-1234S-020 / -021); Goldsboro 1961 recovery photographs of Weapon 1 and of USAF personnel recovering parts of a Mk 39 bomb from an excavation pit. On screen: B-52G in flight (Scene 2, illustrative, not the accident aircraft) and Weapon 1 in a tree (Scene 5).
+- **Marion Post Wolcott, FSA/OWI, Library of Congress (public domain):** "Tobacco farmer's barns… Wake County, North Carolina" (1939), item 2017755410. On screen in Scene 8 without an on-screen label — 1939 Wake County, illustrative rural North Carolina, not Goldsboro.
+- Archived but not in the final cut: Pithon314 (CC0), Darwinpatrick (CC BY-SA 4.0), Ross B. Speer / AEC 1961 switch photo, a 2010 Sandia MC-772 reference frame (public domain, reference only), the 1961 recovery excavation photograph, two further Weapon 1 photographs, the three Sandia trajectory figures and three unused footage clips. The declassified report pages and the NARA memo are kept in `archives/documents/` as research verification only and are not shown on screen. The Eureka marker photo (RJHaas, CC BY-SA 3.0) could not be downloaded and was neither retained nor used.
 
 ## Archival footage
 
-- **"B-52 Annual Report 1960"** (U.S. Air Force film, NARA 342-USAF-29407) via Wikimedia Commons (`File:B52 Annual Report 1960 USAF.webm`) / The Archive Project. Public domain. Clips used as **illustrative period B-52 footage, not the accident aircraft**, labelled on screen in every scene.
+- **"B-52 Annual Report 1960"** (U.S. Air Force film, NARA 342-USAF-29407) via Wikimedia Commons (`File:B52 Annual Report 1960 USAF.webm`) / The Archive Project. Public domain. Only the cloud clip (`clip_clouds.mp4`) is used, in Scene 1, as **illustrative period B-52 footage, not the accident aircraft** (no on-screen label; disclosed here and in the sources file). The other three clips are archived only.
 
 ## Maps and data
 
-- **us-atlas** (Mike Bostock; ISC license), derived from U.S. Census Bureau cartographic boundary data (public domain). Map geometry generated by `code/python/build_map.py`; all maps labelled schematic/approximate.
+- **us-atlas** (Mike Bostock; ISC license), derived from U.S. Census Bureau cartographic boundary data (public domain). Map geometry generated by `code/python/build_map.py`; maps on screen are schematic (state/region outlines, route, approximate crash-area ring). The B-52 plan view, safety chain, MC-772 switch panel, free-fall diagram, wreckage-field diagram and timeline are code-drawn illustrative schematics built from the verified values listed in `research/fact_check.md`.
 
 ## Music and sound
 
@@ -43,7 +43,7 @@ Narration is an English synthetic voice generated **locally on CPU** with **Kyut
 
 ## Software
 
-Remotion 4, React 19, FFmpeg, Python (numpy, soundfile, Pillow, PyMuPDF), Kyutai Pocket TTS 4.0.1 (voice generation; `pocket-tts` code MIT, English model weights CC BY 4.0 — © Kyutai). Voice `marius`: built-in voice embedding from `kyutai/pocket-tts` (`embeddings_v3`), covered by the CC BY 4.0 model licence. Tool and model licences apply to the tools, not to the film. Note: the Remotion licence is free for individuals and teams of up to three people; larger companies need a paid Remotion company licence before publishing or distributing the film. Fonts are OFL 1.1 (commercial use permitted).
+Remotion 4, React 19, FFmpeg, Python (numpy, soundfile, Pillow, PyMuPDF), Kyutai Pocket TTS 4.0.1 (voice generation; `pocket-tts` code MIT, English model weights CC BY 4.0 — © Kyutai). Voice `marius`: built-in voice embedding from `kyutai/pocket-tts` (`embeddings_v3`), covered by the CC BY 4.0 model licence. For the 74.5 s compact cut the same cached narration line takes were re-timed (no new synthesis run). Tool and model licences apply to the tools, not to the film. Note: the Remotion licence is free for individuals and teams of up to three people; larger companies need a paid Remotion company licence before publishing or distributing the film. Fonts are OFL 1.1 (commercial use permitted).
 
 ## Rights statement
 

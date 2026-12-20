@@ -146,8 +146,8 @@ def main() -> int:
     R.check("Cue count = 28", len(cues) == 28, f"found {len(cues)}")
     mono = all(cues[i]["end"] <= cues[i + 1]["start"] + 1e-6 for i in range(len(cues) - 1))
     R.check("Cues are chronological and non-overlapping", mono)
-    in_range = all(0.0 <= c["start"] < c["end"] <= 115.0 for c in cues)
-    R.check("All cues inside 0–115 s with positive duration", in_range)
+    in_range = all(0.0 <= c["start"] < c["end"] <= 74.5 for c in cues)
+    R.check("All cues inside 0–74.5 s with positive duration", in_range)
     max_lines = max(len(c["lines"]) for c in cues)
     R.check("Maximum two lines per cue", max_lines <= 2, f"max {max_lines}")
     max_len = max(len(l) for c in cues for l in c["lines"])
@@ -177,6 +177,19 @@ def main() -> int:
     R.check("Every photograph in archives/photographs/ has a licence row", not missing_photos,
             f"{len(arch_photos)} files" if not missing_photos else "missing: " + ", ".join(missing_photos))
 
+    # ---------------------------------------------------------------- design constraints
+    R.head("2c. Design constraints (schematics + data, no document scans)")
+    rem_src = DOC / "code" / "remotion" / "src"
+    tsx = {p.relative_to(rem_src).as_posix(): p.read_text(encoding="utf-8") for p in rem_src.rglob("*.tsx")}
+    all_src = "\n".join(tsx.values())
+    R.check("No document-page image loaded by the Remotion project (no staticFile('docs/...'))",
+            "staticFile('docs/" not in all_src and 'staticFile("docs/' not in all_src)
+    R.check("Remotion public/docs folder removed", not (DOC / "code" / "remotion" / "public" / "docs").exists())
+    R.check("Simplified B-52 plan-view schematic present (B52Plan.tsx)", (rem_src / "components" / "B52Plan.tsx").is_file())
+    R.check("Data readout + schematic components present (DataReadout, SafetyChain, SiteDiagram, Switch graphic)",
+            all(k in all_src for k in ["DataReadout", "SafetyChain", "SiteDiagram", "SwitchPanel"]))
+    R.check("No old display-copy component left (Display removed from lib.tsx)", "export const Display" not in tsx.get("lib.tsx", ""))
+
     # ---------------------------------------------------------------- container
     R.head("3. Container and streams")
     info = probe_text(FINAL)
@@ -185,7 +198,7 @@ def main() -> int:
     if dur_m:
         duration = int(dur_m.group(1)) * 3600 + int(dur_m.group(2)) * 60 + float(dur_m.group(3))
         R.info(f"duration    : {duration:.3f} s | overall bitrate {int(dur_m.group(5)) / 1000:.2f} Mb/s")
-    R.check("Container duration = 115.0 s (±0.05)", duration is not None and abs(duration - 115.0) <= 0.05, f"{duration}")
+    R.check("Container duration = 74.5 s (±0.05)", duration is not None and abs(duration - 74.5) <= 0.05, f"{duration}")
     head_bytes = FINAL.open("rb").read(64)
     R.check("File signature contains 'ftyp' (MP4/ISO-BMFF)", b"ftyp" in head_bytes)
     # faststart: moov atom before mdat
@@ -215,7 +228,7 @@ def main() -> int:
     cnt = run([FFMPEG, "-hide_banner", "-i", str(FINAL), "-map", "0:v:0", "-f", "null", "-"], timeout=400)
     fm = re.findall(r"frame=\s*(\d+)", cnt.stderr.replace("\r", "\n"))
     frames = int(fm[-1]) if fm else None
-    R.check("Video frame count = 3450 (115.0 s × 30 fps)", frames == 3450, f"found {frames}")
+    R.check("Video frame count = 2235 (74.5 s × 30 fps)", frames == 2235, f"found {frames}")
 
     # ---------------------------------------------------------------- loudness
     R.head("5. Loudness (EBU R128 / ATSC A/85 target −16 LUFS)")
@@ -243,12 +256,12 @@ def main() -> int:
     se = [float(x) for x in re.findall(r"silence_end:\s*([\d.]+)", sd.stderr)]
     sil = list(zip(ss, se))
     R.info("silencedetect (-50 dB, >= 0.2 s): " + (", ".join(f"{a:.2f}–{b:.2f}s" for a, b in sil) if sil else "none"))
-    pre_safe = [iv for iv in sil if iv[1] > 67.0 and iv[0] < 69.0]
-    R.check("No dead pause before 'SAFE' (no silence between 67.0 and 69.0 s)", not pre_safe, "" if not pre_safe else f"silence: {pre_safe}")
-    s6_sil = [iv for iv in sil if 80.9 <= iv[0] <= 81.3]
-    R.check("Brief silence after 'Neither weapon detonated.' detected in 80.9–81.4 s", bool(s6_sil), "" if s6_sil else "not detected")
-    v_s6 = max_vol(81.13, 0.24)
-    R.info(f"silence after 'detonated' (81.13–81.37 s): max_volume {v_s6} dB")
+    pre_safe = [iv for iv in sil if iv[1] > 39.0 and iv[0] < 40.0]
+    R.check("No dead pause before 'SAFE' (no silence between 39.0 and 40.0 s)", not pre_safe, "" if not pre_safe else f"silence: {pre_safe}")
+    s6_sil = [iv for iv in sil if 47.8 <= iv[0] <= 48.25]
+    R.check("Brief silence after 'Neither weapon detonated.' detected in 47.8–48.35 s", bool(s6_sil), "" if s6_sil else "not detected")
+    v_s6 = max_vol(48.0, 0.24)
+    R.info(f"silence after 'detonated' (48.00–48.24 s): max_volume {v_s6} dB")
     R.check("Scene 6 silence level <= −35 dBFS", v_s6 is not None and v_s6 <= -35.0, f"{v_s6} dB")
 
     # ---------------------------------------------------------------- black frames
@@ -258,15 +271,16 @@ def main() -> int:
     # Expected darkness only: opening fade-in, brief dip-to-black scene transitions,
     # and the fade to black before the final title (no blackout around "SAFE").
     allowed = [
-        (0.00, 0.80),    # opening fade-in from black
-        (9.80, 10.35),   # S1 -> S2 dip
-        (24.75, 25.35),  # S2 -> S3 dip
-        (41.60, 42.35),  # S3 -> S4 dip
-        (54.80, 55.35),  # S4 -> S5 dip
-        (69.80, 70.35),  # S5 -> S6 dip
-        (81.80, 82.35),  # S6 -> S7 dip
-        (97.80, 98.35),  # S7 -> S8 dip
-        (107.60, 108.60),# fade to black before the final title
+        (0.00, 0.70),    # opening fade-in from black
+        (7.35, 8.15),    # S1 -> S2 dip
+        (17.35, 18.15),  # S2 -> S3 dip
+        (24.60, 25.40),  # S3 -> S4 dip
+        (30.85, 31.60),  # S4 -> S5 dip
+        (40.60, 41.40),  # S5 -> S6 dip
+        (48.35, 49.15),  # S6 -> S7 dip
+        (60.60, 61.40),  # S7 -> S8 dip
+        (67.60, 68.25),  # fade to black before the final title
+        (73.70, 74.50),  # final fade-out to black
     ]
     R.info("black intervals: " + (", ".join(f"{a:.2f}–{b:.2f}s" for a, b in bl) if bl else "none detected"))
     unexpected = []
@@ -275,12 +289,12 @@ def main() -> int:
             unexpected.append((a, b))
     R.check("No black frames outside fades, dips and the final fade", not unexpected, "" if not unexpected else f"unexpected: {unexpected}")
     R.check("Open on black then fade in (Scene 1)", any(a <= 0.10 and b >= 0.20 for a, b in bl))
-    R.check("No blackout around 'SAFE' (67.5–69.0 s stays lit)", not any(67.4 <= a <= 69.0 or 67.4 <= b <= 69.0 for a, b in bl))
-    yb = run([FFMPEG, "-hide_banner", "-nostats", "-ss", "108.27", "-i", str(FINAL), "-map", "0:v:0", "-vf", "signalstats,metadata=print:key=lavfi.signalstats.YAVG", "-frames:v", "1", "-f", "null", "-"])
+    R.check("No blackout around 'SAFE' (38.8–40.5 s stays lit)", not any(38.8 <= a <= 40.5 or 38.8 <= b <= 40.5 for a, b in bl))
+    yb = run([FFMPEG, "-hide_banner", "-nostats", "-ss", "68.05", "-i", str(FINAL), "-map", "0:v:0", "-vf", "signalstats,metadata=print:key=lavfi.signalstats.YAVG", "-frames:v", "1", "-f", "null", "-"])
     ybm = re.findall(r"YAVG=([\d.]+)", yb.stderr)
     y_mid = float(ybm[0]) if ybm else None
-    R.info(f"luma between the map fade and the final title (108.27 s): {y_mid:.2f} (black level 16)" if y_mid is not None else "luma at 108.27 s: not measured")
-    R.check("Fades to black between the map and the final title (luma <= 18.5 at 108.27 s)", y_mid is not None and y_mid <= 18.5, f"YAVG {y_mid}")
+    R.info(f"luma between the map fade and the final title (68.05 s): {y_mid:.2f} (black level 16)" if y_mid is not None else "luma at 68.05 s: not measured")
+    R.check("Fades to black between the map and the final title (luma <= 18.5 at 68.05 s)", y_mid is not None and y_mid <= 18.5, f"YAVG {y_mid}")
     # Last frame luminance (black level = 16 in limited-range BT.709)
     yq = run([FFMPEG, "-hide_banner", "-nostats", "-sseof", "-0.06", "-i", str(FINAL), "-map", "0:v:0", "-vf", "signalstats,metadata=print:key=lavfi.signalstats.YAVG", "-frames:v", "2", "-f", "null", "-"])
     ys = [float(x) for x in re.findall(r"YAVG=([\d.]+)", yq.stderr)]

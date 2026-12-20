@@ -31,7 +31,7 @@ PICTURE="${1:-$WORKSPACE/.work/goldsboro/render/picture.mp4}"
 AUDIO="${2:-$BUNDLE/audio/final_mix.wav}"
 OUT="${3:-$WORKSPACE/goldsboro-1961.mp4}"
 
-DURATION=115.0
+DURATION=74.5
 
 for f in "$PICTURE" "$AUDIO"; do
   if [ ! -f "$f" ]; then echo "Missing input: $f" >&2; exit 1; fi
@@ -45,7 +45,7 @@ echo "→ output  : $OUT"
 # The h264_metadata bitstream filter rewrites the SPS colour description to explicit
 # BT.709 primaries/transfer/matrix without re-encoding (Remotion leaves primaries unknown).
 # Audio is encoded once to AAC-LC 192 kb/s at 48 kHz stereo.
-# -t guarantees the 115.0 s duration even if the picture or audio pad slightly.
+# -t guarantees the 74.5 s duration even if the picture or audio pad slightly.
 "$FFMPEG" -y -hide_banner -loglevel warning -stats \
   -i "$PICTURE" -i "$AUDIO" \
   -map 0:v:0 -map 1:a:0 \

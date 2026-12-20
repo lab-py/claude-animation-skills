@@ -12,7 +12,7 @@ code/ffmpeg/encode_final.sh \
 
 - **Video:** stream copy (no second generation) of the Remotion render: H.264 High, yuv420p, 1080×1920, 30 fps, bt709.
 - **Audio:** encoded once to AAC-LC 192 kb/s, 48 kHz stereo, from the 24-bit WAV master.
-- **Duration:** pinned to 115.0 s (`-t`).
+- **Duration:** pinned to 74.5 s (`-t`).
 - **Container:** MP4 with `+faststart` (moov before mdat) and descriptive metadata.
 - The summary at the end uses `ffprobe` if installed, otherwise `ffmpeg -hide_banner -i`.
 

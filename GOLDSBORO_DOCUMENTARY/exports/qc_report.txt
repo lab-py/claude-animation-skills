@@ -10,14 +10,14 @@ GOLDSBORO — 1961 · FINAL QC REPORT
 [PASS] Final MP4 is at workspace root (outside GOLDSBORO_DOCUMENTARY/) — /workspace/chats/60487caa6078472bfcbb8208/goldsboro-1961.mp4
 [PASS] No duplicate final MP4 inside the bundle
 [PASS] Subtitle delivered inside subtitles/
-       size        : 174,775,960 bytes (174.78 MB)
-       sha256      : dfd494c66ef5144081be2cf844f3782d6a0ec19dccbf7958137222e97e8dde93
+       size        : 101,271,922 bytes (101.27 MB)
+       sha256      : 35bb6e30906c74d0ab68430a94b93d6d00b6b96cdfbff8fbdc8f537317f6857f
 
 2. Subtitles (SRT)
 ------------------
 [PASS] Cue count = 28 — found 28
 [PASS] Cues are chronological and non-overlapping
-[PASS] All cues inside 0–115 s with positive duration
+[PASS] All cues inside 0–74.5 s with positive duration
 [PASS] Maximum two lines per cue — max 2
 [PASS] Line length <= 42 characters — max 40
 [PASS] S5 split flows straight into 'SAFE position.'
@@ -31,13 +31,21 @@ GOLDSBORO — 1961 · FINAL QC REPORT
 [PASS] Every row states a licence and a source URL (or n/a)
 [PASS] Every photograph in archives/photographs/ has a licence row — 15 files
 
+2c. Design constraints (schematics + data, no document scans)
+-------------------------------------------------------------
+[PASS] No document-page image loaded by the Remotion project (no staticFile('docs/...'))
+[PASS] Remotion public/docs folder removed
+[PASS] Simplified B-52 plan-view schematic present (B52Plan.tsx)
+[PASS] Data readout + schematic components present (DataReadout, SafetyChain, SiteDiagram, Switch graphic)
+[PASS] No old display-copy component left (Display removed from lib.tsx)
+
 3. Container and streams
 ------------------------
-       duration    : 115.000 s | overall bitrate 12.16 Mb/s
-[PASS] Container duration = 115.0 s (±0.05) — 115.0
+       duration    : 74.500 s | overall bitrate 10.87 Mb/s
+[PASS] Container duration = 74.5 s (±0.05) — 74.5
 [PASS] File signature contains 'ftyp' (MP4/ISO-BMFF)
 [PASS] Fast-start layout (moov atom before mdat)
-       video       : Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1080x1920 [SAR 1:1 DAR 9:16], 11958 kb/s, 30 fps, 30 tbr, 90k tbn (default)
+       video       : Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1080x1920 [SAR 1:1 DAR 9:16], 10673 kb/s, 30 fps, 30 tbr, 90k tbn (default)
        audio       : Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 191 kb/s (default)
 [PASS] Video codec H.264
 [PASS] H.264 High profile
@@ -52,30 +60,30 @@ GOLDSBORO — 1961 · FINAL QC REPORT
 4. Decode integrity and frame count
 -----------------------------------
 [PASS] Full decode of video + audio without errors — clean
-[PASS] Video frame count = 3450 (115.0 s × 30 fps) — found 3450
+[PASS] Video frame count = 2235 (74.5 s × 30 fps) — found 2235
 
 5. Loudness (EBU R128 / ATSC A/85 target −16 LUFS)
 --------------------------------------------------
-       integrated  : -16.03 LUFS | true peak -1.90 dBTP | LRA 7.0 LU
+       integrated  : -16.03 LUFS | true peak -1.89 dBTP | LRA 7.8 LU
 [PASS] Integrated loudness −16 LUFS ± 1.0 — -16.03 LUFS
-[PASS] True peak <= −1.0 dBTP (no clipping) — -1.90 dBTP
+[PASS] True peak <= −1.0 dBTP (no clipping) — -1.89 dBTP
 [PASS] Loudness measurement parsed
-       silencedetect (-50 dB, >= 0.2 s): 81.07–81.43s, 114.65–115.01s
-[PASS] No dead pause before 'SAFE' (no silence between 67.0 and 69.0 s)
-[PASS] Brief silence after 'Neither weapon detonated.' detected in 80.9–81.4 s
-       silence after 'detonated' (81.13–81.37 s): max_volume -51.5 dB
-[PASS] Scene 6 silence level <= −35 dBFS — -51.5 dB
+       silencedetect (-50 dB, >= 0.2 s): 47.94–48.30s, 74.17–74.52s
+[PASS] No dead pause before 'SAFE' (no silence between 39.0 and 40.0 s)
+[PASS] Brief silence after 'Neither weapon detonated.' detected in 47.8–48.35 s
+       silence after 'detonated' (48.00–48.24 s): max_volume -53.2 dB
+[PASS] Scene 6 silence level <= −35 dBFS — -53.2 dB
 
 6. Black-frame scan
 -------------------
-       black intervals: 0.00–0.27s, 10.00–10.17s, 54.93–55.13s, 69.93–70.13s, 81.87–82.13s, 97.87–98.13s, 108.13–108.53s
+       black intervals: 0.00–0.27s, 7.73–7.93s, 17.63–17.87s, 24.93–25.13s, 31.17–31.37s, 40.97–41.13s, 48.63–48.90s, 60.93–61.10s, 67.97–68.27s, 74.00–74.47s
 [PASS] No black frames outside fades, dips and the final fade
 [PASS] Open on black then fade in (Scene 1)
-[PASS] No blackout around 'SAFE' (67.5–69.0 s stays lit)
-       luma between the map fade and the final title (108.27 s): 16.26 (black level 16)
-[PASS] Fades to black between the map and the final title (luma <= 18.5 at 108.27 s) — YAVG 16.2648
-       final frame average luma: 16.25 (black level 16)
-[PASS] Film fades to black on the final frame (average luma <= 18) — YAVG 16.2498
+[PASS] No blackout around 'SAFE' (38.8–40.5 s stays lit)
+       luma between the map fade and the final title (68.05 s): 16.41 (black level 16)
+[PASS] Fades to black between the map and the final title (luma <= 18.5 at 68.05 s) — YAVG 16.4089
+       final frame average luma: 16.00 (black level 16)
+[PASS] Film fades to black on the final frame (average luma <= 18) — YAVG 16.0
 
 SUMMARY
 -------

@@ -1,6 +1,5 @@
 import React from 'react';
-import {OffthreadVideo, staticFile} from 'remotion';
-import {Background, C, CH, Display, SceneFade, eIO, eOut, prog, useT} from '../lib';
+import {Background, C, CH, DataReadout, FONT, Panel, SceneFade, eIO, eOut, prog, useT} from '../lib';
 import {LM, MapSvg, VB_REGION, VB_STATE, lerpVB, toScreen, zoomVB} from '../components/MapView';
 import {MapMarkers} from '../components/MapMarkers';
 
@@ -24,18 +23,18 @@ const Bomb: React.FC<{x: number; y: number; rot: number; color: string; dark: st
 const BreakupStage: React.FC<{lt: number}> = ({lt}) => {
   const groundY = 690;
   const br = eOut(lt, 0.0, 0.85);
-  const planeFade = 1 - prog(lt, 2.5, 3.9);
+  const planeFade = 1 - prog(lt, 2.7, 3.9);
   const crackOp = br * (1 - prog(lt, 0.9, 1.7));
 
-  // Weapon 1 (amber): aft bomb bay, separated high, slow descent.
+  // Weapon 1 (amber): aft bomb bay, separated high.
   const w1Start = 0.35;
-  const p1 = prog(lt, w1Start, 5.0);
+  const p1 = prog(lt, w1Start, 4.0);
   const w1x = 444 - 38 * eIO(p1, 0, 1) + 4 * Math.sin(p1 * 6);
-  const w1y = 192 + 198 * Math.pow(p1, 1.12);
+  const w1y = 192 + 360 * Math.pow(p1, 1.15);
 
   // Weapon 2 (rose): forward bomb bay, separated lower, fast tumbling fall.
   const w2Start = 0.85;
-  const p2 = prog(lt, w2Start, 4.98);
+  const p2 = prog(lt, w2Start, 3.95);
   const w2x = 462 + 44 * p2 + 5 * Math.sin(p2 * 9) * p2;
   const w2y = 466 + 200 * Math.pow(p2, 1.5);
   const w2rot = 14 + p2 * p2 * 225 + 10 * Math.sin(p2 * 11);
@@ -134,6 +133,9 @@ const BreakupStage: React.FC<{lt: number}> = ({lt}) => {
         <g>
           <line x1="450" y1="192" x2={w1x} y2={w1y} stroke={C.amberBright} strokeWidth="1.3" strokeDasharray="2 6" opacity="0.55" />
           <Bomb x={w1x} y={w1y} rot={0} color={C.amberBright} dark="rgba(60,42,20,0.9)" />
+          <text x={w1x - 46} y={w1y - 6} textAnchor="end" fontFamily={FONT.num} fontWeight={600} fontSize="25" fill={C.amberBright}>
+            W1
+          </text>
         </g>
       ) : null}
 
@@ -143,97 +145,82 @@ const BreakupStage: React.FC<{lt: number}> = ({lt}) => {
           <line x1="464" y1="466" x2={w2x} y2={w2y} stroke="#d9a08a" strokeWidth="1.3" strokeDasharray="2 6" opacity="0.6" />
           <circle cx="464" cy="466" r={8 + 26 * prog(lt, w2Start, w2Start + 0.5)} fill="none" stroke="#d9a08a" strokeWidth="1.2" opacity={1 - prog(lt, w2Start, w2Start + 0.6)} />
           <Bomb x={w2x} y={w2y} rot={w2rot} color="#e3aa93" dark="rgba(70,32,26,0.92)" />
+          <text x={w2x + 34} y={w2y - 6} textAnchor="start" fontFamily={FONT.num} fontWeight={600} fontSize="25" fill="#e3aa93">
+            W2
+          </text>
         </g>
       ) : null}
     </svg>
   );
 };
 
-/** SCENE 4 — TWO BOMBS FALL (00:42–00:55) */
+/** SCENE 4 — TWO BOMBS FALL (00:25.0–00:31.25) */
 export const Scene4: React.FC = () => {
-  const t = useT(); // local 0..13
-  const a = 42 + t;
+  const t = useT(); // local 0..6.25
+  const a = 25.0 + t;
 
-  const aOut = 1 - eOut(t, 2.76, 3.0);
-  const bIn = eOut(t, 2.86, 3.1);
-  const bOut = 1 - eOut(t, 7.62, 7.86);
-  const cIn = eOut(t, 8.5, 8.85);
-  const lt = t - 2.9;
+  const stageIn = eOut(a, 25.06, 25.34) * (1 - eIO(a, 29.0, 29.27));
+  const mapIn = eIO(a, 29.06, 29.32);
+  const lt = a - 25.15;
 
-  // phase C map zoom
-  const zoomP = eIO(t, 8.6, 10.3);
+  // map camera
+  const zoomP = eIO(a, 29.1, 30.15);
   const zoomed = zoomVB(VB_REGION, 0.93, 533, 134.5);
-  const vb = lerpVB(VB_STATE, lerpVB(VB_REGION, zoomed, eIO(t, 10.3, 13.0)), zoomP);
+  const vb = lerpVB(VB_STATE, lerpVB(VB_REGION, zoomed, eIO(a, 30.15, 31.2)), zoomP);
   const stage = {left: 72, top: 190, width: 936, height: 655.2};
   const fS = toScreen(LM.faro, vb, stage);
-  const rings = (t * 0.85) % 1;
+  const rings = ((a - 29.0) * 0.85) % 1;
 
   return (
     <Background glow="amber" style={{backgroundColor: '#06090c'}}>
-      {/* ---------- PHASE A: archival banking footage (42.0–45.0) ---------- */}
-      {t < 3.1 ? (
-        <div style={{position: 'absolute', inset: 0, opacity: aOut}}>
-          <div style={{position: 'absolute', left: 0, top: 196, width: 1080, height: 810, overflow: 'hidden'}}>
-            <OffthreadVideo
-              src={staticFile('footage/clip_bank.mp4')}
-              startFrom={8}
-              muted
-              style={{
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                transform: `scale(${1.04 + 0.06 * prog(t, 0, 3.1)}) translateX(${10 - 20 * prog(t, 0, 3.1)}px)`,
-                filter: 'grayscale(0.2) contrast(1.1) brightness(0.76) saturate(0.75) sepia(0.07)',
-              }}
-            />
-            <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(5,8,11,0.82) 0%, rgba(5,8,11,0.04) 26%, rgba(5,8,11,0.0) 66%, rgba(5,8,11,0.9) 100%)'}} />
+      {/* ---------- break-up schematic ---------- */}
+      {a < 29.35 ? (
+        <Panel style={{left: 72, top: 196, width: 936, height: 700, opacity: stageIn}}>
+          <div style={{position: 'absolute', inset: 0}}>
+            <BreakupStage lt={lt} />
           </div>
-          <div style={{position: 'absolute', left: 72, top: 1052, width: 936}}>
-            <Display a={a} at={CH.s4a.start} out={CH.s4a.end + 0.22} size={84}>
-              THE BOMBER BEGAN
-              <br />
-              BREAKING APART.
-            </Display>
+          <div style={{position: 'absolute', left: 28, top: 24, fontFamily: FONT.mono, fontSize: 20, letterSpacing: '0.16em', color: C.muted}}>
+            B-52G · BREAK-UP · ILLUSTRATIVE
           </div>
-        </div>
+        </Panel>
       ) : null}
 
-      {/* ---------- PHASE B: illustrative reconstruction (45.0–50.0) ---------- */}
-      {t >= 2.8 && t < 8.0 ? (
-        <div style={{position: 'absolute', inset: 0, opacity: bIn * bOut}}>
-          <div
-            style={{
-              position: 'absolute',
-              left: 72,
-              top: 214,
-              width: 936,
-              height: 800,
-              borderRadius: 3,
-              border: `1px solid ${C.line}`,
-              overflow: 'hidden',
-              backgroundColor: '#0a131a',
-              boxShadow: '0 26px 60px rgba(0,0,0,0.45)',
-            }}
-          >
-            <div style={{position: 'absolute', inset: 0}}>
-              <BreakupStage lt={lt} />
-            </div>
-          </div>
+      <div style={{position: 'absolute', left: 72, top: 916, width: 936}}>
+        <DataReadout
+          a={a}
+          at={CH.s4a.start}
+          out={CH.s4b1.start - 0.03}
+          label="B-52G KEEP 19 · BREAK-UP"
+          value="8"
+          unit="CREW ABOARD"
+          formula="3 KILLED · 5 SURVIVED"
+          size={136}
+        />
+        <DataReadout
+          a={a}
+          at={CH.s4b1.start}
+          out={CH.s4b2.start - 0.03}
+          label="SEPARATION ALTITUDE"
+          value={
+            <>
+              <span style={{display: 'block', color: C.amberBright}}>
+                W1&nbsp; <span style={{color: C.inkStrong}}>7,000–9,000</span>
+                <span style={{fontSize: 42, color: C.muted}}> ft</span>
+              </span>
+              <span style={{display: 'block', marginTop: 12, color: '#e3aa93'}}>
+                W2&nbsp; <span style={{color: C.inkStrong}}>2,000–5,000</span>
+                <span style={{fontSize: 42, color: C.muted}}> ft</span>
+              </span>
+            </>
+          }
+          formula="W1 = AFT BAY · W2 = FORWARD BAY"
+          size={74}
+        />
+      </div>
 
-          <div style={{position: 'absolute', left: 72, top: 1038, width: 936}}>
-            <Display a={a} at={CH.s4b1.start} out={CH.s4b2.start - 0.03} size={76}>
-              BOTH WEAPONS SEPARATED
-            </Display>
-            <Display a={a} at={CH.s4b2.start} out={CH.s4b2.end + 0.22} size={74}>
-              AND FELL TOWARD THE GROUND
-            </Display>
-          </div>
-        </div>
-      ) : null}
-
-      {/* ---------- PHASE C: map zoom to Wayne County (50.0–55.0) ---------- */}
-      {t >= 8.4 ? (
-        <div style={{position: 'absolute', inset: 0, opacity: cIn}}>
+      {/* ---------- map zoom to Wayne County ---------- */}
+      {a > 29.02 ? (
+        <div style={{position: 'absolute', inset: 0, opacity: mapIn}}>
           <div
             style={{
               position: 'absolute',
@@ -242,27 +229,32 @@ export const Scene4: React.FC = () => {
               width: stage.width,
               height: stage.height,
               overflow: 'hidden',
-              borderRadius: 3,
+              borderRadius: 4,
               border: `1px solid ${C.line}`,
               backgroundColor: '#09131a',
               boxShadow: '0 26px 60px rgba(0,0,0,0.45)',
             }}
           >
-            <MapSvg id="s4" vb={vb} counties={eOut(t, 8.9, 10.4) * 0.85} wayne={eOut(t, 9.5, 10.2)} />
+            <MapSvg id="s4" vb={vb} counties={eOut(a, 29.3, 30.2) * 0.85} wayne={eOut(a, 29.55, 30.15)} />
             <MapMarkers fS={fS} rings={rings} />
           </div>
 
           <div style={{position: 'absolute', left: 72, top: 884, width: 936}}>
-            <Display a={a} at={CH.s4b2.end + 1.3} out={CH.s5a.start - 0.55} size={74}>
-              WAYNE COUNTY,
-              <br />
-              NORTH CAROLINA
-            </Display>
+            <DataReadout
+              a={a}
+              at={CH.s4b2.start}
+              out={CH.s4b2.end + 0.22}
+              label="IMPACT SITE · FARO, NC"
+              value="12 mi"
+              unit="N OF GOLDSBORO"
+              formula="WAYNE COUNTY · 35.49°N 77.86°W"
+              size={128}
+            />
           </div>
         </div>
       ) : null}
 
-      <SceneFade t={t} dur={13} inDur={0.25} outDur={0.3} />
+      <SceneFade t={t} dur={6.25} inDur={0.26} outDur={0.28} />
     </Background>
   );
 };
