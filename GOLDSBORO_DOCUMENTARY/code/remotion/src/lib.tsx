@@ -48,27 +48,6 @@ export const eOutQ = (t: number, a: number, b: number): number => easeOutQuint(p
 export const lerp = (a: number, b: number, p: number): number => a + (b - a) * p;
 export const useT = (): number => useCurrentFrame() / FPS;
 
-/** Fade + rise reveal. */
-export const Reveal: React.FC<{
-  t: number;
-  at: number;
-  dur?: number;
-  y?: number;
-  style?: CSSProperties;
-  children: React.ReactNode;
-  out?: number;
-  hold?: number;
-}> = ({t, at, dur = 0.65, y = 24, style, children, out, hold = 0.35}) => {
-  const p = eOut(t, at, at + dur);
-  let op = p;
-  if (out !== undefined) {
-    op = p * (1 - eOut(t, out, out + hold));
-  }
-  return (
-    <div style={{opacity: op, transform: `translateY(${(1 - p) * y}px)`, ...style}}>{children}</div>
-  );
-};
-
 /** Masked line reveal for big typography. */
 export const LineReveal: React.FC<{
   t: number;
@@ -87,8 +66,11 @@ export const LineReveal: React.FC<{
 };
 
 /**
- * On-screen display line. It fades in at `at` and out at `out` (absolute seconds),
- * so each line follows the narration it belongs to.
+ * On-screen display line. It fades in at `at` and is fully gone at `out`
+ * (absolute seconds; the fade-out runs over the 0.2 s before `out`).
+ * Scenes pass `CH.<id>.end + 0.22` (or the next chunk's start - 0.03) so the
+ * headline leaves with the bottom subtitle, or start from a neighbouring mark
+ * inside a silent beat.
  */
 export const Display: React.FC<{
   a: number;
@@ -120,137 +102,6 @@ export const Display: React.FC<{
       }}
     >
       {children}
-    </div>
-  );
-};
-
-export const Kicker: React.FC<{
-  children: React.ReactNode;
-  color?: string;
-  style?: CSSProperties;
-  line?: boolean;
-}> = ({children, color = C.amber, style, line = true}) => {
-  return (
-    <div style={{display: 'flex', alignItems: 'center', gap: 14, ...style}}>
-      {line ? <div style={{width: 30, height: 2, backgroundColor: color, flexShrink: 0}} /> : null}
-      <div
-        style={{
-          fontFamily: FONT.mono,
-          fontWeight: 500,
-          fontSize: 20,
-          lineHeight: 1.2,
-          letterSpacing: '0.17em',
-          textTransform: 'uppercase',
-          color,
-        }}
-      >
-        {children}
-      </div>
-    </div>
-  );
-};
-
-export const ArchivalChip: React.FC<{
-  label: string;
-  sub?: string;
-  style?: CSSProperties;
-  tone?: 'dark' | 'amber' | 'red';
-}> = ({label, sub, style, tone = 'dark'}) => {
-  const border = tone === 'amber' ? 'rgba(215,162,90,0.75)' : tone === 'red' ? 'rgba(200,86,68,0.8)' : 'rgba(236,230,218,0.24)';
-  const accent = tone === 'red' ? C.red : C.amber;
-  return (
-    <div
-      style={{
-        display: 'inline-flex',
-        alignItems: 'flex-start',
-        gap: 11,
-        padding: '10px 14px 11px',
-        backgroundColor: 'rgba(5, 8, 11, 0.80)',
-        border: `1px solid ${border}`,
-        borderRadius: 2,
-        backdropFilter: 'blur(3px)',
-        ...style,
-      }}
-    >
-      <div style={{width: 4, alignSelf: 'stretch', backgroundColor: accent, flexShrink: 0, minHeight: 16}} />
-      <div>
-        <div
-          style={{
-            fontFamily: FONT.mono,
-            fontWeight: 500,
-            fontSize: 16.5,
-            lineHeight: 1.3,
-            letterSpacing: '0.10em',
-            textTransform: 'uppercase',
-            color: C.ink,
-          }}
-        >
-          {label}
-        </div>
-        {sub ? (
-          <div
-            style={{
-              marginTop: 3,
-              fontFamily: FONT.mono,
-              fontWeight: 500,
-              fontSize: 13.5,
-              lineHeight: 1.35,
-              letterSpacing: '0.075em',
-              textTransform: 'uppercase',
-              color: tone === 'red' ? '#e0a094' : '#c7b28f',
-            }}
-          >
-            {sub}
-          </div>
-        ) : null}
-      </div>
-    </div>
-  );
-};
-
-/** Persistent header chrome drawn inside each scene so it fades with the scene. */
-export const Chrome: React.FC<{
-  startSec: number;
-  opacity?: number;
-}> = ({startSec, opacity = 1}) => {
-  const frame = useCurrentFrame();
-  const t = startSec + frame / FPS;
-  const progress = Math.min(1, Math.max(0, t / DURATION));
-  return (
-    <div
-      style={{
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        width: WIDTH,
-        height: 132,
-        padding: '54px 72px 0',
-        boxSizing: 'border-box',
-        zIndex: 60,
-        opacity,
-        pointerEvents: 'none',
-      }}
-    >
-      <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: 36}}>
-        <div style={{display: 'flex', alignItems: 'center', gap: 12}}>
-          <div style={{width: 9, height: 9, backgroundColor: C.amber}} />
-          <div
-            style={{
-              fontFamily: FONT.mono,
-              fontWeight: 500,
-              fontSize: 19,
-              letterSpacing: '0.2em',
-              color: C.ink,
-              textTransform: 'uppercase',
-            }}
-          >
-            GOLDSBORO · 1961
-          </div>
-        </div>
-      </div>
-      <div style={{position: 'absolute', left: 72, right: 72, top: 104, height: 2, backgroundColor: 'rgba(236,230,218,0.16)'}}>
-        <div style={{width: `${progress * 100}%`, height: 2, backgroundColor: C.amber}} />
-      </div>
     </div>
   );
 };

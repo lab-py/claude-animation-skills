@@ -670,8 +670,8 @@ def main() -> None:
         place_peak(mech, s_paper, t, dur=dur, peak=pk, fi=0.04, fo=0.12, offset=off)
     for (t, off) in [(83.6, 0.05), (84.05, 0.05), (86.9, 0.05), (91.15, 0.05), (94.1, 0.05)]:
         place_peak(mech, s_type, t, dur=0.14, peak=0.04, fi=0.002, fo=0.05, offset=off)
-    # S8 gentle paper/title tick (title card lands with the spoken place name at 108.35 s)
-    place_peak(mech, s_type, 108.35, dur=0.14, peak=0.03, fi=0.002, fo=0.05, offset=0.05)
+    # S8 gentle paper/title tick (title card lands with the spoken place name)
+    place_peak(mech, s_type, MARKS["finalTitle"], dur=0.14, peak=0.03, fi=0.002, fo=0.05, offset=0.05)
     mech = lowpass_fft(mech, 6500, 1.2)
     mech *= 2.2  # lift paper/ticks/creaks into the audible but subtle range (peak about -15 dBFS)
 
@@ -704,8 +704,8 @@ def main() -> None:
     place_peak(trans, synth_whoosh(1.2, peak=0.10, cut=800, seed=14), s6_end + 0.36, fi=0.5, fo=0.4)
     # S7 → S8 soft cinematic swell
     place_peak(trans, synth_boom(dur=4.0, peak=1.0, f0=58, f1=32, decay=1.8, seed=15), 96.6, dur=4.0, peak=0.20, fi=1.8, fo=1.2)
-    # S8: final title accent (aligned with the title card reveal at 108.35 s)
-    place_peak(trans, synth_boom(dur=2.6, peak=1.0, f0=66, f1=34, decay=3.0, seed=16), 108.35, dur=2.6, peak=0.18, fi=0.01, fo=1.6)
+    # S8: final title accent (aligned with the title card reveal mark)
+    place_peak(trans, synth_boom(dur=2.6, peak=1.0, f0=66, f1=34, decay=3.0, seed=16), MARKS["finalTitle"], dur=2.6, peak=0.18, fi=0.01, fo=1.6)
     trans = lowpass_fft(trans, 4200, 1.2)
 
     # ---------------- save stems (pre-duck mix levels) --------------------

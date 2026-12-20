@@ -41,7 +41,7 @@ src/
 ├── Goldsboro.tsx          master timeline: Fonts, <Audio>, 8 <Sequence>s, FilmFinish, Subtitles
 ├── fonts.tsx              loads local OFL woff2 fonts with the FontFace API + delayRender()
 ├── lib.tsx                palette, type stacks, easing, timing helpers, CH (narration chunk marks),
-│                          Display (on-screen text timed to the narration), Reveal/LineReveal,
+│                          Display (on-screen text timed to the narration), LineReveal,
 │                          SceneFade, Background, FilmFinish (vignette + animated grain), Subtitles (separate layer)
 ├── generated/
 │   ├── timing.json        scene grid, chunk timings, 28 caption cues, key marks
@@ -88,7 +88,8 @@ Only the files the scenes load are kept here (the full research set stays in `..
 
 ## Sync rules (on-screen text and subtitles)
 
-- Every large on-screen text uses the `Display` component in `lib.tsx`, driven by `CH.<id>.start` / `CH.<id>.end` (narration chunk bounds from `generated/timing.json`). `Display` fades in at the start of the chunk and out at the end, so the picture text and the bottom subtitle appear and disappear together with the voice.
+- Every spoken display text uses the `Display` component in `lib.tsx`, driven by `CH.<id>.start` / `CH.<id>.end` (narration chunk bounds from `generated/timing.json`). `Display` fades in at the start of its chunk and is gone at `CH.<id>.end + 0.22` (or at the next chunk's start − 0.03 when two chunks share one beat), so the headline leaves together with the bottom subtitle.
+- Two display texts sit in silent beats and are tied to neighbouring marks instead of a voice chunk: the Scene 4 map caption (`CH.s4b2.end + 1.3` to `CH.s5a.start - 0.55`) and the three Scene 7 timeline cards (91.25–97.72 s). The final title reveal reads `MARKS.finalTitle` (108.35 s).
 - At most two pieces of information on screen at once: one display text (maximum two or three short lines) plus the bottom subtitle. No kicker, no chip, no caption, no corner label.
 - `Subtitles` renders cues from `generated/timing.json` as a separate top layer: white bold Inter, auto-fitted 40–48 px, maximum two lines, centred in the lower third above a soft gradient scrim. The same cues are exported to `../../subtitles/goldsboro-1961.srt`. Cue 17 ends at 67.64 s and cue 18 ("SAFE position.") starts at 67.72 s: the caption changes with no gap, and the subtitle layer sits above the final title card so the last line ("Goldsboro, North Carolina. 1961.") is captioned too.
 
@@ -98,8 +99,8 @@ Fonts are self-hosted and loaded in `fonts.tsx` with the `FontFace` API + `delay
 
 ## Editing notes
 
-- Narration timings live in `src/generated/timing.json`; `Scene6` reads the impact mark through `MARKS.impact` and the final title uses `CH.s8c.start`, so the Weapon 2 impact and the title card follow the data. Narration uses deterministic per-line sampling seeds and a per-line gain profile (see `SEEDS` and `DELIVERY` in `code/python/make_vo.py`). If you change the voice-over, re-run `code/python/make_vo.py` and `build_audio.py`, then re-render both picture and mix. `make_vo.py` seeds the global RNG before loading the model, so a full run or a line-by-line debug run gives the same take for every line; `make_vo.py` also refreshes `../../exports/goldsboro-1961.srt` and the copy in `public/subtitles/`.
+- Narration timings live in `src/generated/timing.json`; `Scene6` reads the impact mark through `MARKS.impact` and the final title uses `MARKS.finalTitle`, so the Weapon 2 impact and the title card follow the data. Narration uses deterministic per-line sampling seeds and a per-line gain profile (see `SEEDS` and `DELIVERY` in `code/python/make_vo.py`). If you change the voice-over, re-run `code/python/make_vo.py` and `build_audio.py`, then re-render both picture and mix. `make_vo.py` seeds the global RNG before loading the model, so a full run or a line-by-line debug run gives the same take for every line; `make_vo.py` also refreshes `../../exports/goldsboro-1961.srt` and the copy in `public/subtitles/`.
 - Scene-local animation curves are plain functions of `useT()` (seconds inside each `<Sequence>`), so scrubbing in Studio matches the render exactly.
-- On-screen copy is deliberately minimal: the narration and subtitles carry the detail, while the picture shows one short statement or diagram per beat. `Chrome`, `Kicker` and `ArchivalChip` remain exported in `lib.tsx` but are not used by the current scenes.
+- On-screen copy is deliberately minimal: the narration and subtitles carry the detail, while the picture shows one short statement or diagram per beat. The unused header/kicker/chip components were removed from `lib.tsx` in the 2026 readability pass.
 - `src/generated/maps.json` is generated; edit `code/python/build_map.py` instead of hand-editing it.
 - The map marker (Faro crash-area ring + dot) is one component, `src/components/MapMarkers.tsx`, used by Scene 4 and Scene 8; change it once for both.

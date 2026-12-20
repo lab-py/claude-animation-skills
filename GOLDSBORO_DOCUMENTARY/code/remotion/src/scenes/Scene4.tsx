@@ -1,6 +1,6 @@
 import React from 'react';
 import {OffthreadVideo, staticFile} from 'remotion';
-import {Background, C, CH, Display, FONT, SceneFade, eIO, eOut, prog, useT} from '../lib';
+import {Background, C, CH, Display, SceneFade, eIO, eOut, prog, useT} from '../lib';
 import {LM, MapSvg, VB_REGION, VB_STATE, lerpVB, toScreen, zoomVB} from '../components/MapView';
 import {MapMarkers} from '../components/MapMarkers';
 
@@ -189,7 +189,7 @@ export const Scene4: React.FC = () => {
             <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(5,8,11,0.82) 0%, rgba(5,8,11,0.04) 26%, rgba(5,8,11,0.0) 66%, rgba(5,8,11,0.9) 100%)'}} />
           </div>
           <div style={{position: 'absolute', left: 72, top: 1052, width: 936}}>
-            <Display a={a} at={CH.s4a.start} out={44.6} size={84}>
+            <Display a={a} at={CH.s4a.start} out={CH.s4a.end + 0.22} size={84}>
               THE BOMBER BEGAN
               <br />
               BREAKING APART.
@@ -224,7 +224,7 @@ export const Scene4: React.FC = () => {
             <Display a={a} at={CH.s4b1.start} out={CH.s4b2.start - 0.03} size={76}>
               BOTH WEAPONS SEPARATED
             </Display>
-            <Display a={a} at={CH.s4b2.start} out={49.6} size={74}>
+            <Display a={a} at={CH.s4b2.start} out={CH.s4b2.end + 0.22} size={74}>
               AND FELL TOWARD THE GROUND
             </Display>
           </div>
@@ -253,7 +253,7 @@ export const Scene4: React.FC = () => {
           </div>
 
           <div style={{position: 'absolute', left: 72, top: 884, width: 936}}>
-            <Display a={a} at={50.1} out={54.5} size={74}>
+            <Display a={a} at={CH.s4b2.end + 1.3} out={CH.s5a.start - 0.55} size={74}>
               WAYNE COUNTY,
               <br />
               NORTH CAROLINA

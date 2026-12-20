@@ -5,12 +5,12 @@
 | Property | Value |
 |---|---|
 | File | [`../../goldsboro-1961.mp4`](../../goldsboro-1961.mp4) (workspace root, outside `GOLDSBORO_DOCUMENTARY/`) |
-| Size | 175,159,221 bytes (≈ 167.0 MiB / 175.2 MB) |
-| SHA-256 | `9191cd1c2cf94d162bebedc3afa618eca45e6b37cd1d840afd60ccf47947cf03` |
+| Size | 174,775,960 bytes (≈ 166.7 MiB / 174.8 MB) |
+| SHA-256 | `dfd494c66ef5144081be2cf844f3782d6a0ec19dccbf7958137222e97e8dde93` |
 | Container | MP4 (ISO-BMFF, `isom`), fast-start (`moov` before `mdat`) |
-| Video | H.264 High, yuv420p, 1080×1920 (9:16, SAR 1:1), 30 fps, 3,450 frames, 115.000 s, ≈ 11.98 Mb/s, progressive, BT.709 (primaries/transfer/matrix explicitly signalled via `h264_metadata`) |
+| Video | H.264 High, yuv420p, 1080×1920 (9:16, SAR 1:1), 30 fps, 3,450 frames, 115.000 s, ≈ 11.96 Mb/s, progressive, BT.709 (primaries/transfer/matrix explicitly signalled via `h264_metadata`) |
 | Audio | AAC-LC, 48 kHz stereo, ≈ 191 kb/s (192 kb/s target), 115.0 s |
-| Overall bitrate | ≈ 12.18 Mb/s |
+| Overall bitrate | ≈ 12.16 Mb/s |
 | Loudness (measured on final MP4) | **−16.03 LUFS integrated**, **−1.90 dBTP true peak**, LRA 7.0 LU (EBU R128 / FFmpeg `loudnorm`) |
 | Colour / finishing | Dark archival grade, amber/red accents, subtle animated procedural film grain, vignette, controlled dip-to-black transitions |
 | Subtitles | Delivered separately as [`../subtitles/goldsboro-1961.srt`](../subtitles/goldsboro-1961.srt) (also copied to [`goldsboro-1961.srt`](goldsboro-1961.srt)); separate burned-in caption layer in the picture; 28 cues, max 2 lines, white bold Inter, lower third |
@@ -21,16 +21,16 @@
 2. **Music, sound design, mix & master** — `code/python/build_audio.py`: original synthesised score + 14 Freesound CC0 recordings + synthetic effects; seven stems; ducking; one brief silence after "Neither weapon detonated."; −16 LUFS master with limiter. Relay ticks follow the five safety-sequence stages (58.42, 58.94, 59.46, 59.98, 60.46 s); the SAFE chord and low hit land at 67.74 s; the title tick and accent land with the title card at 108.35 s. Result: `audio/final_mix.wav` (48 kHz stereo 24-bit, 115.0 s).
 3. **Maps & assets** — `code/python/build_map.py`, `code/python/prepare_archives.py`.
 4. **Picture** — Remotion 4.0.550 project `code/remotion/`, rendered picture-only:
-   `npx remotion render src/index.ts Goldsboro picture.mp4 --muted --codec=h264 --crf=15 --x264-preset=medium --pixel-format=yuv420p --concurrency=4 --overwrite` → 3,450 frames, 172.3 MB, 115.00 s. 2026 readability and sync pass: every large on-screen text is driven by the narration chunk bounds (`CH` / `Display`), at most two pieces of information are on screen at once (one short display text + the bottom subtitle), production mentions and labels/chips/kickers/callouts were removed, the pause and blackout before "SAFE" were removed, the final subtitle now sits above the title card, and fonts load with the `FontFace` API so text renders on minimal Linux hosts.
+   `npx remotion render src/index.ts Goldsboro picture.mp4 --muted --codec=h264 --crf=15 --x264-preset=medium --pixel-format=yuv420p --concurrency=4 --overwrite` → 3,450 frames, 171.9 MB, 115.00 s. 2026 readability and sync pass: every spoken display text is driven by the narration chunk bounds (`CH` / `Display`, appearing at the chunk start and leaving with the subtitle at chunk end + 0.22 s or the next chunk start − 0.03 s), the two silent beats (Scene 4 map caption, Scene 7 timeline cards) are tied to neighbouring marks, at most two pieces of information are on screen at once (one display text + the bottom subtitle), production mentions and labels/chips/kickers/callouts were removed, the pause and blackout before "SAFE" were removed, the final subtitle now sits above the title card, and fonts load with the `FontFace` API so text renders on minimal Linux hosts.
 5. **Final assembly** — `code/ffmpeg/encode_final.sh`: stream-copies the H.264 picture, rewrites colour metadata to BT.709, encodes the master WAV once to AAC-LC 192 kb/s with `-aac_coder fast`, pins duration to 115.0 s, `+faststart`, neutral metadata tags (title and sources only).
-6. **QC** — `code/python/qc.py` → [`qc_report.txt`](qc_report.txt): **all 42 checks pass** (tree, SRT rules, licence CSV integrity + archive-photo coverage, streams, full decode, frame count, loudness, SAFE continuity, Scene 6 silence, black-frame scan, fade-to-black).
+6. **QC** — `code/python/qc.py` → [`qc_report.txt`](qc_report.txt): **all 42 checks pass** (tree, SRT rules, licence CSV integrity + archive-photo coverage, streams, full decode, frame count, loudness, silencedetect no-pause check, Scene 6 silence, black-frame scan, fade-to-black).
 
 ## Measured checks on the final MP4
 
 - **Decode:** full video + audio decode with zero errors; frame count **3,450**; duration **115.00 s**.
 - **SAFE continuity and silences:**
-  - **No pause before "SAFE":** max volume in 67.66–67.96 s is **−2.1 dB** (the narration and music bed continue); "SAFE" is spoken at 67.736 s in the master.
-  - **Brief silence after "Neither weapon detonated.":** `silencedetect (-50 dB, ≥0.2 s)` on the master finds only **81.07–81.43 s** and the end fade tail (114.65–115.0 s); max volume in the muxed AAC during 81.13–81.37 s is **−51.5 dBFS**.
+  - **No pause before "SAFE":** `silencedetect (-50 dB, ≥0.2 s)` on the muxed AAC finds no silence between 67.0 and 69.0 s; "SAFE" is spoken at 67.736 s in the master and the audio bed continues under the whole sentence.
+  - **Brief silence after "Neither weapon detonated.":** the same scan detects only **81.07–81.43 s** and the end fade tail (114.65–115.0 s); max volume in the muxed AAC during 81.13–81.37 s is **−51.5 dBFS**.
 - **Loudness on final MP4:** −16.03 LUFS integrated, −1.90 dBTP true peak, LRA 7.0 LU. Master WAV: −16.03 LUFS, −1.89 dBTP, LRA 7.0 LU (`audio/loudness_report.txt`).
 - **Black-frame scan:** 0.00–0.27, 10.00–10.17, 54.93–55.13, 69.93–70.13, 81.87–82.13, 97.87–98.13 and 108.13–108.53 s (opening/closing fades, brief scene dips, fade between the map and the title card). No black frames during 67.5–69.0 s. Luma at 108.27 s is 16.26 (black level 16) and the final frame is 16.25.
 - **Licence CSV:** `credits/asset_licences.csv` parses to 51 data rows × 11 columns, no empty cells, unique asset IDs, licence and source URL on every row, and all 15 photographs in `archives/photographs/` have a row (checked by `qc.py`).
@@ -53,7 +53,7 @@ Frames were inspected as Remotion stills across all eight scenes (2.5, 11.5, 15.
 
 - The workspace was cleaned after the final render: old preview frames and preview HTML from earlier videos, the earlier project working folders and the scratch `.work/` build folder (pinned FFmpeg, virtualenvs, picture render) were removed. `skill` style folders (`skills/`, `kit/`, `docs/`, `.claude-plugin/`) and the MP4 files (`goldsboro-1961.mp4`, the earlier `moon-gone.mp4` and `never-sleep.mp4`) were kept; `projects/moon-gone` and `projects/never-sleep` (sources and audio of the earlier shorts) were removed.
 - `code/remotion/node_modules` and `out/` were removed from the bundle; `npm ci` restores them from `package-lock.json`. The Remotion `public/` folder holds only the files the scenes load (7 photos, 3 document pages, 4 clips, fonts, grain, mix, SRT); the other research photos and rendered pages remain in `archives/` only.
-- The film was then re-rendered after the 2026 readability and sync pass (narration and mix re-timed around "SAFE", scenes rewritten, subtitles raised above the final title card) and re-muxed; the delivered file is now SHA-256 `9191cd1c…` (175,159,221 bytes).
+- The film was then re-rendered after the 2026 readability and sync pass (narration and mix re-timed around "SAFE", scenes rewritten, subtitles raised above the final title card) and re-muxed; the delivered file is now SHA-256 `dfd494c6…` (174,775,960 bytes).
 
 ## Outputs in this folder
 

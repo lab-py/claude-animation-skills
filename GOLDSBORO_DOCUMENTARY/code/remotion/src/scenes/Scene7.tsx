@@ -74,7 +74,7 @@ export const Scene7: React.FC = () => {
             filter="contrast(1.06) brightness(0.95) sepia(0.14)"
           />
           <div style={{position: 'absolute', left: 72, top: 1225, width: 936}}>
-            <Display a={a} at={CH.s7a1.start} out={84.22} size={74}>
+            <Display a={a} at={CH.s7a1.start} out={CH.s7a2.start - 0.03} size={74}>
               INVESTIGATORS EXAMINED
               <br />
               THE WRECKAGE
@@ -93,7 +93,7 @@ export const Scene7: React.FC = () => {
             rotate={1.0 - 0.4 * prog(t, 2.2, 5.0)}
           />
           <div style={{position: 'absolute', left: 72, top: 1225, width: 936}}>
-            <Display a={a} at={CH.s7a2.start} out={87.1} size={68}>
+            <Display a={a} at={CH.s7a2.start} out={CH.s7a2.end + 0.20} size={68}>
               SERIOUS QUESTIONS ABOUT
               <br />
               NUCLEAR WEAPON SAFETY
@@ -112,7 +112,7 @@ export const Scene7: React.FC = () => {
             rotate={-0.9 + 0.4 * prog(t, 5.05, 8.8)}
           />
           <div style={{position: 'absolute', left: 72, top: 1225, width: 936}}>
-            <Display a={a} at={CH.s7b.start} out={90.9} size={68}>
+            <Display a={a} at={CH.s7b.start} out={CH.s7b.end + 0.22} size={68}>
               HOW CLOSE A
               <br />
               ROUTINE FLIGHT

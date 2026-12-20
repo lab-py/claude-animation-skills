@@ -1,6 +1,6 @@
 import React from 'react';
 import {Img, staticFile} from 'remotion';
-import {Background, C, CH, Display, FONT, MARKS, SceneFade, eIO, eOut, eOutQ, prog, useT} from '../lib';
+import {Background, C, CH, Display, MARKS, SceneFade, eIO, eOut, eOutQ, prog, useT} from '../lib';
 
 /** Illustrative reconstruction of Weapon 2's free-fall, failed parachute, impact and break-up (no explosion). */
 const FallStage: React.FC<{a: number}> = ({a}) => {
@@ -177,7 +177,7 @@ export const Scene6: React.FC = () => {
           </div>
 
           <div style={{position: 'absolute', left: 72, top: 840, width: 936}}>
-            <Display a={a} at={CH.s6a.start} out={72.42} size={62}>
+            <Display a={a} at={CH.s6a.start} out={CH.s6a.end + 0.15} size={62}>
               THE SECOND BOMB FOLLOWED
               <br />
               A DIFFERENT PATH
@@ -218,7 +218,7 @@ export const Scene6: React.FC = () => {
               <br />
               AND BROKE APART
             </Display>
-            <Display a={a} at={CH.s6d.start} out={81.92} size={84} align="center">
+            <Display a={a} at={CH.s6d.start} out={CH.s6d.end + 0.22} size={84} align="center">
               NEITHER WEAPON
               <br />
               DETONATED.

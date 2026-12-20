@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
-import {Background, C, CH, Display, FONT, LineReveal, SceneFade, eIO, eOut, prog, useT} from '../lib';
+import {Background, C, CH, Display, FONT, LineReveal, MARKS, SceneFade, eIO, eOut, prog, useT} from '../lib';
 import {LM, MapSvg, VB_REGION, VB_STATE, VB_ZOOM, lerpVB, toScreen, zoomVB} from '../components/MapView';
 import {MapMarkers} from '../components/MapMarkers';
 
@@ -26,7 +26,7 @@ export const Scene8: React.FC = () => {
   const rings = (t * 0.85) % 1;
 
   // final title starts on the spoken place name
-  const titleAt = CH.s8c.start - 98;
+  const titleAt = MARKS.finalTitle - 98;
   const titleFade = 1 - prog(t, 16.25, 17.0);
 
   return (
@@ -60,7 +60,7 @@ export const Scene8: React.FC = () => {
           </div>
 
           <div style={{position: 'absolute', left: 72, top: 1030, width: 936}}>
-            <Display a={a} at={CH.s8a.start} out={102.4} size={64}>
+            <Display a={a} at={CH.s8a.start} out={CH.s8a.end + 0.22} size={64}>
               ONE OF THE MOST ALARMING
               <br />
               NUCLEAR ACCIDENTS
@@ -93,7 +93,7 @@ export const Scene8: React.FC = () => {
           </div>
 
           <div style={{position: 'absolute', left: 72, top: 884, width: 936}}>
-            <Display a={a} at={CH.s8b.start} out={107.3} size={66}>
+            <Display a={a} at={CH.s8b.start} out={CH.s8b.end + 0.22} size={66}>
               FOR YEARS, THE STORY
               <br />
               STAYED OUT OF PUBLIC VIEW

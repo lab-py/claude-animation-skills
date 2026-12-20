@@ -38,7 +38,7 @@ GOLDSBORO_DOCUMENTARY/
 | 6 | The Investigation | 01:22–01:38 | NARA "Goldsboro Revisited" memo page, SCDR 81-61 pp. 11 & 14, three dated timeline cards |
 | 7 | The Ending | 01:38–01:55 | LoC 1939 rural North Carolina photo, slow county→site map zoom, fade to black, final title "GOLDSBORO — 1961" |
 
-Narration runs verbatim from the brief; all seven audio layers are separate stems and are mastered to −16 LUFS. Every on-screen text is driven by the narration chunk timings, with at most two pieces of information on screen at once (one display line + the bottom subtitle). The sentence runs straight into "SAFE" (no pause, no blackout), and a brief silence follows "Neither weapon detonated."
+Narration runs verbatim from the brief; all seven audio layers are separate stems and are mastered to −16 LUFS. Every spoken on-screen text is driven by the narration chunk timings: it appears with its chunk and leaves with the bottom subtitle (chunk end + 0.22 s, or the next chunk's start − 0.03 s); the two silent beats (Scene 4 map caption, Scene 7 timeline cards) are timed to neighbouring marks. At most two pieces of information are on screen at once (one display text + the bottom subtitle). The sentence runs straight into "SAFE" (no pause, no blackout), and a brief silence follows "Neither weapon detonated."
 
 ## Key verified facts on screen
 

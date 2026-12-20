@@ -144,7 +144,7 @@ export const Scene5: React.FC = () => {
             <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(5,8,11,0.62) 0%, rgba(5,8,11,0) 24%, rgba(5,8,11,0) 74%, rgba(5,8,11,0.62) 100%)'}} />
           </div>
           <div style={{position: 'absolute', left: 72, top: 1080, width: 936}}>
-            <Display a={a} at={CH.s5a.start} out={57.9} size={82}>
+            <Display a={a} at={CH.s5a.start} out={CH.s5a.end + 0.22} size={82}>
               ONE BOMB DEPLOYED
               <br />
               ITS PARACHUTE
@@ -157,7 +157,7 @@ export const Scene5: React.FC = () => {
       {t >= 3.0 && t < 7.2 ? (
         <div style={{position: 'absolute', inset: 0, opacity: bIn * bOut}}>
           <div style={{position: 'absolute', left: 72, top: 300, width: 936, textAlign: 'center'}}>
-            <Display a={a} at={CH.s5b.start} out={61.0} size={78} align="center">
+            <Display a={a} at={CH.s5b.start} out={CH.s5b.end + 0.22} size={78} align="center">
               THE SAFETY SEQUENCE
               <br />
               ADVANCED
@@ -232,7 +232,7 @@ export const Scene5: React.FC = () => {
           </div>
 
           <div style={{position: 'absolute', left: 72, top: 1250, width: 936}}>
-            <Display a={a} at={CH.s5c1.start} out={64.6} size={70}>
+            <Display a={a} at={CH.s5c1.start} out={CH.s5c1.end + 0.22} size={70}>
               BUT ONE CRUCIAL DETAIL REMAINED
             </Display>
           </div>
@@ -248,7 +248,7 @@ export const Scene5: React.FC = () => {
               <br />
               WAS STILL IN THE
             </Display>
-            <Display a={a} at={CH.s5c2b.start} out={69.9} size={112} align="center" color="#f5d190">
+            <Display a={a} at={CH.s5c2b.start} out={CH.s5c2b.end + 0.22} size={112} align="center" color="#f5d190">
               SAFE POSITION.
             </Display>
           </div>

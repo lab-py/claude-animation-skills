@@ -3,7 +3,7 @@
 
 Pure standard library + FFmpeg. Verifies the delivered MP4 (container, streams,
 duration, loudness, SAFE continuity, Scene 6 silence, unexpected black frames, full decode),
-the SRT subtitle file, checksums, and the required folder structure.
+the SRT subtitle file, the delivered file's SHA-256, and the required folder structure.
 
 Usage:  python3 code/python/qc.py
 Output: prints a report and writes exports/qc_report.txt; exit 0 only if all PASS.
@@ -236,12 +236,20 @@ def main() -> int:
         m = re.search(r"max_volume:\s*(-?[\d.]+)\s*dB", r.stderr)
         return float(m.group(1)) if m else None
 
-    v_s5 = max_vol(67.66, 0.30)
+    # Silence scan on the muxed AAC: no silence may occur around SAFE; the only
+    # deliberate silence is after "Neither weapon detonated." in Scene 6.
+    sd = run([FFMPEG, "-hide_banner", "-nostats", "-i", str(FINAL), "-map", "0:a:0", "-af", "silencedetect=noise=-50dB:d=0.2", "-f", "null", "-"])
+    ss = [float(x) for x in re.findall(r"silence_start:\s*(-?[\d.]+)", sd.stderr)]
+    se = [float(x) for x in re.findall(r"silence_end:\s*([\d.]+)", sd.stderr)]
+    sil = list(zip(ss, se))
+    R.info("silencedetect (-50 dB, >= 0.2 s): " + (", ".join(f"{a:.2f}–{b:.2f}s" for a, b in sil) if sil else "none"))
+    pre_safe = [iv for iv in sil if iv[1] > 67.0 and iv[0] < 69.0]
+    R.check("No dead pause before 'SAFE' (no silence between 67.0 and 69.0 s)", not pre_safe, "" if not pre_safe else f"silence: {pre_safe}")
+    s6_sil = [iv for iv in sil if 80.9 <= iv[0] <= 81.3]
+    R.check("Brief silence after 'Neither weapon detonated.' detected in 80.9–81.4 s", bool(s6_sil), "" if s6_sil else "not detected")
     v_s6 = max_vol(81.13, 0.24)
-    R.info(f"before SAFE (67.66–67.96 s): max_volume {v_s5} dB")
     R.info(f"silence after 'detonated' (81.13–81.37 s): max_volume {v_s6} dB")
-    R.check("No dead pause before 'SAFE' (audio bed continues, > −45 dBFS)", v_s5 is not None and v_s5 > -45.0, f"{v_s5} dB")
-    R.check("Brief silence in Scene 6 (<= −35 dBFS)", v_s6 is not None and v_s6 <= -35.0, f"{v_s6} dB")
+    R.check("Scene 6 silence level <= −35 dBFS", v_s6 is not None and v_s6 <= -35.0, f"{v_s6} dB")
 
     # ---------------------------------------------------------------- black frames
     R.head("6. Black-frame scan")

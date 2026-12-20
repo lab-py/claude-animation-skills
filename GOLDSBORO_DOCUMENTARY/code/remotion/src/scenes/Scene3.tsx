@@ -1,6 +1,6 @@
 import React from 'react';
 import {OffthreadVideo, staticFile} from 'remotion';
-import {Background, C, CH, Display, FONT, SceneFade, eOut, prog, useT} from '../lib';
+import {Background, C, CH, Display, SceneFade, eOut, prog, useT} from '../lib';
 import {B52Plan} from '../components/B52Plan';
 
 /** SCENE 3 — THE FAILURE (00:25–00:42) */
@@ -43,7 +43,7 @@ export const Scene3: React.FC = () => {
           </div>
 
           <div style={{position: 'absolute', left: 72, top: 1060, width: 936}}>
-            <Display a={a} at={CH.s3a.start} out={27.78} size={88}>
+            <Display a={a} at={CH.s3a.start} out={CH.s3a.end + 0.22} size={88}>
               THEN DISASTER BEGAN.
             </Display>
           </div>
@@ -90,7 +90,7 @@ export const Scene3: React.FC = () => {
               <br />
               ON THE RIGHT WING
             </Display>
-            <Display a={a} at={CH.s3c1.start} out={32.55} size={78}>
+            <Display a={a} at={CH.s3c1.start} out={CH.s3c2.start - 0.03} size={78}>
               THE AIRCRAFT STARTED
               <br />
               LOSING FUEL
@@ -119,7 +119,7 @@ export const Scene3: React.FC = () => {
           </div>
 
           <div style={{position: 'absolute', left: 72, top: 1052, width: 936}}>
-            <Display a={a} at={CH.s3c2.start} out={36.6} size={78}>
+            <Display a={a} at={CH.s3c2.start} out={CH.s3c2.end + 0.22} size={78}>
               THE CREW STRUGGLED
               <br />
               TO KEEP CONTROL.

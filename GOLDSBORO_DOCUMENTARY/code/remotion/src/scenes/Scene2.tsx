@@ -1,6 +1,6 @@
 import React from 'react';
 import {Img, staticFile} from 'remotion';
-import {Background, C, CH, Display, FONT, SceneFade, eIO, eOut, prog, useT} from '../lib';
+import {Background, C, CH, Display, SceneFade, eIO, eOut, prog, useT} from '../lib';
 import {LM, MAP, MapSvg, VB_STATE, pointOnPolyline} from '../components/MapView';
 
 /** SCENE 2 — THE MISSION (00:10–00:25) */
@@ -127,7 +127,7 @@ export const Scene2: React.FC = () => {
 
       {/* ---------- synchronised display ---------- */}
       <div style={{position: 'absolute', left: 72, top: 940, width: 936}}>
-        <Display a={a} at={CH.s2a.start} out={13.85} size={94} style={{whiteSpace: 'nowrap'}}>
+        <Display a={a} at={CH.s2a.start} out={CH.s2a.end + 0.22} size={94} style={{whiteSpace: 'nowrap'}}>
           JANUARY 24, <span style={{color: C.amberBright}}>1961</span>
         </Display>
         <Display a={a} at={CH.s2b1.start} out={CH.s2b2.start - 0.03} size={76}>
@@ -135,12 +135,12 @@ export const Scene2: React.FC = () => {
           <br />
           OVER NORTH CAROLINA
         </Display>
-        <Display a={a} at={CH.s2b2.start} out={18.85} size={76}>
+        <Display a={a} at={CH.s2b2.start} out={CH.s2b2.end + 0.22} size={76}>
           TWO MARK 39
           <br />
           HYDROGEN BOMBS
         </Display>
-        <Display a={a} at={CH.s2c.start} out={23.0} size={64} style={{whiteSpace: 'nowrap'}}>
+        <Display a={a} at={CH.s2c.start} out={CH.s2c.end + 0.22} size={64} style={{whiteSpace: 'nowrap'}}>
           ANOTHER ROUTINE MISSION
         </Display>
       </div>
