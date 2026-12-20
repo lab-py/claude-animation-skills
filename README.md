@@ -70,6 +70,7 @@ kit/setup.sh                    one-time setup
 
 - **GOLDSBORO 1961** — a 74.5-second vertical documentary about the 24 January 1961 B-52 accident at Goldsboro, North Carolina. Built entirely from code, genuine archival material and code-drawn schematics with verified values (no document scans, no repeated narration text).
   - Download: [goldsboro-1961.mp4](https://temp.sh/IalVA/goldsboro-1961.mp4) (1080x1920, 30 fps, 74.5 s, 101 MB). Open the link on a computer and click the download button. The link expires on 23 December 2026. The file is too big for GitHub (limit: 100 MB).
+  - Mirror with no download limit: three Gofile pages. [Master, 101 MB](https://gofile.io/d/JRxbI8zG) · [Small copy, 31 MB](https://gofile.io/d/Z0h8X8RK) · [Backup of the master](https://gofile.io/d/I2yrPcDS). The small copy is the same picture at CRF 20 (H.264 High, yuv420p, 1080x1920, 30 fps, 2235 frames) and the same audio. A free Gofile file stays online for 10 days without a download.
   - Sources, audio stems, subtitles and QC: [GOLDSBORO_DOCUMENTARY/](GOLDSBORO_DOCUMENTARY/README.md)
 
 ## Community add-ons

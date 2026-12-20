@@ -54,6 +54,7 @@ The whole film was reviewed on contact sheets extracted from a half-scale draft 
 - `code/remotion/public/` holds only the files the scenes load: 4 photos (`b52g_in_flight_01.jpg`, `b52g_in_flight_02.jpg`, `weapon1_color.jpg`, `loc_wake_hay_1939.jpg`), 1 clip (`clip_clouds.mp4`), fonts + OFL texts, `textures/grain.png`, `audio/final_mix.wav`, `subtitles/goldsboro-1961.srt`. No `docs/` folder: the three report page renders and the NARA memo scan stay in `archives/documents/` only. The other 3 photos and 3 clips stay in `archives/` only. `prepare_archives.py` was updated to match.
 - `code/remotion/node_modules` is not committed in the bundle; `npm ci` restores it from `package-lock.json`.
 - The delivered file was re-rendered, re-muxed and re-uploaded after the compact-cut rework and the audit fixes; it is now SHA-256 `0930241d…` (101,447,215 bytes), 74.5 s.
+- Mirror uploads (20 December 2026, after the temp.sh download limit was reached): Gofile master `https://gofile.io/d/JRxbI8zG` (101,447,215 bytes, MD5 `6760f22e3294e49b5697a071775df650`, same as the local master), backup `https://gofile.io/d/I2yrPcDS`, and a 31 MB copy `https://gofile.io/d/Z0h8X8RK` (`upload_small.mp4`, CRF 20 from the same picture render, same audio, 2235 frames, 74.500 s). The small copy is a derived upload file and is not in git. A free Gofile file stays online for 10 days without a download.
 
 ## Outputs in this folder
 
