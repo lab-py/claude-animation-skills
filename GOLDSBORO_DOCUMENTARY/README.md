@@ -3,7 +3,7 @@
 **THE NUCLEAR BOMB AMERICA ALMOST DROPPED ON ITSELF**
 A 115-second vertical (1080×1920, 30 fps) English historical documentary about the 24 January 1961 Goldsboro B-52 accident, built entirely with code and genuine archival material.
 
-- **Final film:** [`../goldsboro-1961.mp4`](../goldsboro-1961.mp4) — workspace root, outside this folder (MP4, H.264 High, yuv420p, 1080×1920, 30 fps, AAC-LC 48 kHz stereo ≈ 193 kb/s (192 kb/s target), −16.0 LUFS, fast-start).
+- **Final film:** [`../goldsboro-1961.mp4`](../goldsboro-1961.mp4) — repository root (MP4, H.264 High, yuv420p, 1080×1920, 30 fps, AAC-LC 48 kHz stereo ≈ 193 kb/s (192 kb/s target), −16.0 LUFS, fast-start).
 - **Final SRT:** [`subtitles/goldsboro-1961.srt`](subtitles/goldsboro-1961.srt) (28 cues, separately layered in the film).
 - **Sources:** [`research/historical_sources.md`](research/historical_sources.md)
 - **Fact-check:** [`research/fact_check.md`](research/fact_check.md)

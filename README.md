@@ -66,6 +66,12 @@ kit/setup.sh                    one-time setup
 
 </details>
 
+## Documentary
+
+- **GOLDSBORO 1961** — a 115-second vertical documentary about the 24 January 1961 B-52 accident at Goldsboro, North Carolina. Built entirely from code and genuine archival material.
+  - Watch: [goldsboro-1961.mp4](goldsboro-1961.mp4) (1080x1920, 30 fps, 115 s, 169 MB)
+  - Sources, audio stems, subtitles and QC: [GOLDSBORO_DOCUMENTARY/](GOLDSBORO_DOCUMENTARY/README.md)
+
 ## Community add-ons
 
 - [castfig](https://github.com/BarakBurger/castfig) by BarakBurger gives `/stick-figure` more than one body: builds, outfits, hairstyles, beards, glasses, animals and pets, on top of the same rig. It loads after `chars.js` and changes nothing else. A 3D version for `/zach-d-films` comes with it.
