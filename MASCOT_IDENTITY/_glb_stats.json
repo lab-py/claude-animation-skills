@@ -1,0 +1,21 @@
+{
+  "objects": 44,
+  "meshes": 29,
+  "tris": 56180,
+  "width": 1.02,
+  "depth": 1.07,
+  "height": 0.745,
+  "z_min": -0.409,
+  "z_max": 0.336,
+  "materials": [
+    "G_EYE_PORCELAIN_L",
+    "G_EYE_PORCELAIN_R",
+    "G_GOLD_BRUSHED_V4",
+    "G_GUNMETAL_V4",
+    "G_KEEL_LENS_V4",
+    "G_RING_EMBER_V4",
+    "G_RING_METAL_V4",
+    "G_SATIN_OBSIDIAN_V4",
+    "G_SHELL_CERAMIC_V4"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "updated": "2026-12-29",
+  "policy": "Only assets explicitly approved by the owner enter this library. Silence is not approval. Never overwrite an approved asset: add _v2, _v3.",
+  "categories": [
+    [
+      "01_mascot",
+      "THE GUIDE — approved recurring mascot (asset stored in MASCOT_IDENTITY/)"
+    ],
+    [
+      "02_vehicles",
+      "Cars, vans, buses, two-wheelers and other vehicles"
+    ],
+    [
+      "03_buildings_architecture",
+      "Buildings, facades, architectural modules and monuments"
+    ],
+    [
+      "04_street_objects",
+      "Street lamps, bollards, bins, traffic lights, columns, signs, benches"
+    ],
+    [
+      "05_furniture",
+      "Café, park, office, interior and exterior furniture"
+    ],
+    [
+      "06_trees_vegetation",
+      "Trees, shrubs, planters, grass and plants"
+    ],
+    [
+      "07_interior_objects",
+      "Interior props, decor and room elements"
+    ],
+    [
+      "08_scientific_equipment",
+      "Laboratory, medical, measurement and field science equipment"
+    ],
+    [
+      "09_technology_machines",
+      "Machines, devices, robots, computers and vehicles of technology"
+    ],
+    [
+      "10_everyday_objects",
+      "Small everyday objects (tools, dishes, bags, books, clothes)"
+    ],
+    [
+      "11_environmental_props",
+      "Terrain pieces, rocks, water, weather and nature props"
+    ],
+    [
+      "12_scenario_special_objects",
+      "Unique objects created for a hypothetical scenario"
+    ]
+  ],
+  "approved": [
+    {
+      "id": "mascot_the_guide_v4",
+      "name": "THE GUIDE — UNWRITTEN mascot (V4)",
+      "category": "01_mascot",
+      "approved": "2026-12-29",
+      "location": "MASCOT_IDENTITY",
+      "preview": "MASCOT_IDENTITY/identity_sheet.jpg",
+      "description": "Approved recurring main visual character of UNWRITTEN. Obsidian pebble body (#08090D), two inset ivory eyes (#F2F0EA) with amber iris, thin 304° ember-orange orbital ring (#FF7417), brushed gold accents (#D99A52); no arms, legs or robot parts. 56 180 triangles, 9 procedural materials. Reference asset with baked 7.0 s performance + rest-pose GLB + identity sheet + 7.0 s reference short.",
+      "files": {
+        "blend": "MASCOT_IDENTITY/unwritten_guide_v4.blend",
+        "glb": "MASCOT_IDENTITY/unwritten_guide_v4.glb",
+        "sheet": "MASCOT_IDENTITY/identity_sheet.jpg",
+        "still": "MASCOT_IDENTITY/reference_still.jpg",
+        "short": "MASCOT_IDENTITY/reference_short_7s.mp4",
+        "readme": "MASCOT_IDENTITY/README.md",
+        "code": "MASCOT_IDENTITY/source/v4_mascot.py"
+      }
+    }
+  ]
+}

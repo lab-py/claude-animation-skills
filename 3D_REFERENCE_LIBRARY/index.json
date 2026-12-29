@@ -1,0 +1,26 @@
+{
+  "updated": "2026-12-29",
+  "policy": "Only assets explicitly approved by the owner enter this library. Silence is not approval. Never overwrite an approved asset: add _v2, _v3.",
+  "root": "3D_REFERENCE_LIBRARY",
+  "approved_count": 1,
+  "assets": [
+    {
+      "id": "mascot_the_guide_v4",
+      "name": "THE GUIDE — UNWRITTEN mascot (V4)",
+      "category": "01_mascot",
+      "approved": "2026-12-29",
+      "location": "MASCOT_IDENTITY",
+      "preview": "MASCOT_IDENTITY/identity_sheet.jpg",
+      "files": {
+        "blend": "MASCOT_IDENTITY/unwritten_guide_v4.blend",
+        "glb": "MASCOT_IDENTITY/unwritten_guide_v4.glb",
+        "sheet": "MASCOT_IDENTITY/identity_sheet.jpg",
+        "still": "MASCOT_IDENTITY/reference_still.jpg",
+        "short": "MASCOT_IDENTITY/reference_short_7s.mp4",
+        "readme": "MASCOT_IDENTITY/README.md",
+        "code": "MASCOT_IDENTITY/source/v4_mascot.py"
+      },
+      "description": "Approved recurring main visual character of UNWRITTEN. Obsidian pebble body (#08090D), two inset ivory eyes (#F2F0EA) with amber iris, thin 304° ember-orange orbital ring (#FF7417), brushed gold accents (#D99A52); no arms, legs or robot parts. 56 180 triangles, 9 procedural materials. Reference asset with baked 7.0 s performance + rest-pose GLB + identity sheet + 7.0 s reference short."
+    }
+  ]
+}

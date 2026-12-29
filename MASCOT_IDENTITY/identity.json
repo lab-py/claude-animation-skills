@@ -1,0 +1,218 @@
+{
+  "id": "unwritten_mascot_the_guide_v4",
+  "name": "THE GUIDE",
+  "project": "UNWRITTEN",
+  "version": "V4",
+  "status": "approved",
+  "approved": "2026-12-29",
+  "role": "recurring guide and visual presenter; permanent channel identity",
+  "personality": [
+    "curious",
+    "intelligent",
+    "mysterious",
+    "observant",
+    "expressive",
+    "occasionally humorous",
+    "emotionally engaging"
+  ],
+  "palette": {
+    "obsidian_shell": "#08090D",
+    "ivory_eye": "#F2F0EA",
+    "ember_orange_ring": "#FF7417",
+    "brushed_gold": "#D99A52"
+  },
+  "identity_rules": [
+    "No arms, legs, human anatomy or robot parts.",
+    "Keep the pebble proportions, inset ivory eyes with amber iris, and the thin orange orbital ring.",
+    "Keep the ring subtle: controlled metal and emission, no excessive glow.",
+    "Keep the mascot small and precious on screen: ring about 45-51 % of frame width when shown at presentation distance."
+  ],
+  "geometry": {
+    "body_rx_ry_rz_m": [
+      0.3,
+      0.272,
+      0.336
+    ],
+    "ring_radius_m": 0.52,
+    "ring_tube_m": 0.013,
+    "ring_rail_radius_m": 0.506,
+    "ring_arc_degrees": 304,
+    "eye_radius_m": 0.068,
+    "eye_sink_m": 0.018,
+    "eye_iris_angle_rad": 0.52,
+    "rest_bbox_m": {
+      "width": 1.02,
+      "depth": 1.07,
+      "height": 0.745,
+      "z_min": -0.409,
+      "z_max": 0.336
+    },
+    "objects": 44,
+    "meshes": 29,
+    "triangles": 56180,
+    "materials": [
+      "G_SHELL_CERAMIC_V4",
+      "G_EYE_PORCELAIN_L",
+      "G_EYE_PORCELAIN_R",
+      "G_RING_METAL_V4",
+      "G_RING_EMBER_V4",
+      "G_GOLD_BRUSHED_V4",
+      "G_GUNMETAL_V4",
+      "G_KEEL_LENS_V4",
+      "G_SATIN_OBSIDIAN_V4"
+    ],
+    "textures": "none (fully procedural shader nodes)"
+  },
+  "rig": {
+    "root": "GUIDE_ROOT (location, yaw; spot light G_POOL on the ground)",
+    "children": [
+      "GUIDE_BODY (pitch, roll)",
+      "G_SHELL + G_INLAY_CROWN + G_INLAY_LOW + seams + studs + keel + lens",
+      "G_EYE_R / G_EYE_L",
+      "G_GLOW point light"
+    ],
+    "eye_channels": [
+      "G_GAZE_R / G_GAZE_L (gaze yaw, pitch)",
+      "G_LIDU_R / G_LIDU_L (upper lid)",
+      "G_LIDL_R / G_LIDL_L (lower lid)",
+      "PUPIL_ANGLE shader value on the eye materials"
+    ],
+    "ring_channels": [
+      "G_RING_TILT",
+      "G_RING_SPIN",
+      "G_SAT_SPIN"
+    ]
+  },
+  "reference_performance": {
+    "duration_s": 7.0,
+    "fps": 24,
+    "frames": 168,
+    "file": "unwritten_guide_v4.blend",
+    "actions": 17,
+    "beats": [
+      {
+        "t": 0.0,
+        "beat": "empty avenue"
+      },
+      {
+        "t": 0.85,
+        "beat": "enters from the right, gliding"
+      },
+      {
+        "t": 2.0,
+        "beat": "settled, calm float"
+      },
+      {
+        "t": 2.5,
+        "beat": "curious look to the right"
+      },
+      {
+        "t": 3.4,
+        "beat": "observes the city"
+      },
+      {
+        "t": 4.2,
+        "beat": "delight: wide eyes, ring flare, rises 46 mm"
+      },
+      {
+        "t": 4.55,
+        "beat": "soft settle"
+      },
+      {
+        "t": 5.05,
+        "beat": "returns to the camera"
+      },
+      {
+        "t": 5.5,
+        "beat": "gaze locked on the lens"
+      },
+      {
+        "t": 6.2,
+        "beat": "open-eyed blink"
+      },
+      {
+        "t": 6.55,
+        "beat": "faces the viewer, eyes open"
+      }
+    ],
+    "rest_limits": {
+      "body_pitch_deg": [
+        -3.0,
+        8.0
+      ],
+      "body_roll_deg": [
+        -9.0,
+        5.0
+      ],
+      "upper_lid_rest_deg": -42.0,
+      "upper_lid_blink_deg": 72.0,
+      "lower_lid_rest_deg": 32.0,
+      "lower_lid_blink_deg": 24.0,
+      "pupil_angle": [
+        0.092,
+        0.148
+      ],
+      "ring_spin_rad_s": {
+        "rest": 0.5,
+        "range": [
+          0.36,
+          0.86
+        ]
+      },
+      "sat_spin_rad_s": [
+        -0.44,
+        -0.26
+      ],
+      "g_glow_w": {
+        "rest": 14.0,
+        "formula": "14 + 6*delight + 1.5*sin",
+        "range": [
+          12.5,
+          21.5
+        ]
+      },
+      "g_pool_w": {
+        "rest": 150.0,
+        "formula": "150 + 70*delight + 6*sin",
+        "range": [
+          144.0,
+          226.0
+        ]
+      },
+      "studio_preview_lights_w": {
+        "g_glow": [
+          13,
+          20
+        ],
+        "g_pool": [
+          22,
+          40
+        ],
+        "note": "v4_studio.py previews only; the V4 street shot and film performances use the 150 W pool / 14 W glow values above."
+      }
+    }
+  },
+  "files": {
+    "blend": "MASCOT_IDENTITY/unwritten_guide_v4.blend",
+    "glb": "MASCOT_IDENTITY/unwritten_guide_v4.glb",
+    "identity_sheet": "MASCOT_IDENTITY/identity_sheet.jpg",
+    "reference_still": "MASCOT_IDENTITY/reference_still.jpg",
+    "reference_short": "MASCOT_IDENTITY/reference_short_7s.mp4",
+    "source_code": "MASCOT_IDENTITY/source/",
+    "canonical_source": "3d_local_test_v4/v4_mascot.py"
+  },
+  "history": [
+    {
+      "version": "V4",
+      "date": "2026-12-29",
+      "status": "approved",
+      "notes": "Refined pebble, inset ivory/amber eyes, 50 % width ring, gold hairline inlays; post-audit fixes: inlays flush, iris 0.52 rad, lids -42/32 deg."
+    },
+    {
+      "version": "V3",
+      "date": "2026-12-29",
+      "status": "archived",
+      "notes": "Previous test iteration, kept in 3d_local_test_v3 only."
+    }
+  ]
+}
