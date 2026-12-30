@@ -17,7 +17,8 @@ belongs to other projects and is not part of UNWRITTEN.
 | `MASCOT_IDENTITY/` | THE GUIDE — approved recurring mascot: `the_guide.blend`, `the_guide.glb`, identity sheet, reference still, 7.0 s reference short, `identity.json`, source code. |
 | `3D référence/` | **Approved reusable 3D assets**, flat files (no folder per object): `<name>.blend`, `<name>.glb`, `<name>.jpg` preview, optional `<name>_views.jpg`, plus `approved.json`, `index.json`, `README.md`. |
 | `3D à valider/` | Objects waiting for the owner's explicit approval: **one JPEG per object** (`<name>.jpg`) + `README.md`. No 3D files, no sub-folders. |
-| `production/` | Production source code: mascot, street scene, reusable object builders, pending-object builder, catalogue tools, `unwritten_street.blend`. Working files go to `production/build/` and `production/out/` (ignored by git). |
+| `episode_001/` | Episode 001 master: `unwritten_ep001_loop.mp4` (82.0 s, 1080×1920, 30 fps, seamless loop with THE GUIDE), `contact_sheet.jpg`, `README.md` (timeline, measured loop evidence, rebuild notes). |
+| `production/` | Production source code: mascot, street scene, reusable object builders, pending-object builder, catalogue tools, `unwritten_street.blend`, Episode 001 code (`episode001.py`, `episode001_editor_scene.tsx`). Working files go to `production/build/` and `production/out/` (ignored by git). |
 
 ## Current state (2026-12-30)
 
@@ -28,6 +29,7 @@ belongs to other projects and is not part of UNWRITTEN.
 | 3D référence | **16 approved assets**: THE GUIDE (stored in `MASCOT_IDENTITY/`) + the 3 trees, swan-neck street lamp, park bench, litter bin, kerb bollard, Morris column, café table set, terrace planter, traffic light + the 4 parked cars (`car_sedan_sand`, `car_hatch_crimson`, `car_suv_navy`, `car_van_cream`). |
 | 3D à valider | **Empty** — no object waits for validation. The 4 cars were approved on 2026-12-30: their JPEGs left `3D à valider/` and their models are in `3D référence/`. |
 | Street scene | `production/unwritten_street.blend`; rebuilt from code by `production/render.py`. |
+| Episode 001 | **Master produced 2026-12-30**: `episode_001/unwritten_ep001_loop.mp4` — 82.0 s, 1080×1920, 30 fps, H.264 + AAC, −19.7 LUFS, 74.3 MB. Ethan Carter + THE GUIDE, seamless loop, no end card, no episode number, no credits. Loop evidence and timeline in `episode_001/README.md`. |
 
 ## Quick start
 

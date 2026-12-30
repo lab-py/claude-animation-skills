@@ -15,6 +15,7 @@ UNWRITTEN_3D/
 ├── MASCOT_IDENTITY/              THE GUIDE — approved recurring mascot (model, rig, code, references)
 ├── 3D référence/                 approved reusable 3D assets, flat files + index (no folder per object)
 ├── 3D à valider/                 objects waiting for approval: ONE JPEG per object + README
+├── episode_001/                  Episode 001 master (82.0 s seamless loop), contact sheet, README with loop evidence
 └── production/                   production source: mascot, street, object builders, catalogue tools
 ```
 
@@ -237,5 +238,5 @@ to solve an unrelated problem. Deliverables come before endless experimentation.
 | Reference short | `MASCOT_IDENTITY/reference_short_7s.mp4` (7.0 s, 432×768, 24 fps, H.264); no end card. |
 | 3D référence | 16 approved assets: THE GUIDE (`MASCOT_IDENTITY/`) + 11 street objects (3 trees, lamp, bench, bin, bollard, Morris column, café set, planter, traffic light) + 4 parked cars (`car_sedan_sand`, `car_hatch_crimson`, `car_suv_navy`, `car_van_cream`). |
 | 3D à valider | Empty: no object waiting for approval. |
-| Episode 001 | Ethan Carter remains protagonist; no full episode master is stored in this folder. |
-| Mascot in Episode 001 | Role fixed (guide/presenter); integration into an Episode 001 render is the next production step. |
+| Episode 001 | **Master produced 2026-12-30**: `episode_001/unwritten_ep001_loop.mp4` — 82.0 s, 1080×1920, 30 fps, H.264 + AAC 48 kHz stereo, −19.7 LUFS, 74.3 MB; title "WHAT IF EVERY HUMAN VANISHED?" at the open; no end card, no episode number, no credits, no fade to black; loop seam measured (video 10.60 vs ≈10 between ordinary frames, audio jump 0.0067 below the last-second max 0.0149). Details and timeline: `episode_001/README.md`; source: `production/episode001.py`, `production/episode001_editor_scene.tsx`. |
+| Mascot in Episode 001 | THE GUIDE (unchanged `mascot.py` build) opens the Short, appears 4 times as guide (about 12.3 s of 82 s in total) and closes on the exact opening loop (source 0 → 2.0 s twice, last frame → first frame). |
