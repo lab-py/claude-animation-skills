@@ -1,0 +1,242 @@
+{
+  "updated": "2026-12-30",
+  "policy": "Only assets explicitly approved by the owner enter this library. Silence is not approval. Never overwrite an approved asset: give a revised version a new id and keep the old one.",
+  "categories": [
+    [
+      "01_mascot",
+      "THE GUIDE — approved recurring mascot (asset stored in MASCOT_IDENTITY/)"
+    ],
+    [
+      "02_vehicles",
+      "Cars, vans, buses, two-wheelers and other vehicles"
+    ],
+    [
+      "03_buildings_architecture",
+      "Buildings, facades, architectural modules and monuments"
+    ],
+    [
+      "04_street_objects",
+      "Street lamps, bollards, bins, traffic lights, columns, signs, benches"
+    ],
+    [
+      "05_furniture",
+      "Café, park, office, interior and exterior furniture"
+    ],
+    [
+      "06_trees_vegetation",
+      "Trees, shrubs, planters, grass and plants"
+    ],
+    [
+      "07_interior_objects",
+      "Interior props, decor and room elements"
+    ],
+    [
+      "08_scientific_equipment",
+      "Laboratory, medical, measurement and field science equipment"
+    ],
+    [
+      "09_technology_machines",
+      "Machines, devices, robots, computers and vehicles of technology"
+    ],
+    [
+      "10_everyday_objects",
+      "Small everyday objects (tools, dishes, bags, books, clothes)"
+    ],
+    [
+      "11_environmental_props",
+      "Terrain pieces, rocks, water, weather and nature props"
+    ],
+    [
+      "12_scenario_special_objects",
+      "Unique objects created for a hypothetical scenario"
+    ]
+  ],
+  "approved": [
+    {
+      "id": "mascot_the_guide",
+      "name": "THE GUIDE — UNWRITTEN mascot",
+      "category": "01_mascot",
+      "approved": "2026-12-29",
+      "location": "MASCOT_IDENTITY",
+      "preview": "MASCOT_IDENTITY/identity_sheet.jpg",
+      "description": "Approved recurring main visual character of UNWRITTEN. Obsidian pebble body (#08090D), two inset ivory eyes (#F2F0EA) with amber iris, thin 304° ember-orange orbital ring (#FF7417), brushed gold accents (#D99A52); no arms, legs or robot parts. 56 180 triangles, 9 procedural materials. Reference asset with baked 7.0 s performance + rest-pose GLB + identity sheet + 7.0 s reference short.",
+      "files": {
+        "blend": "MASCOT_IDENTITY/the_guide.blend",
+        "glb": "MASCOT_IDENTITY/the_guide.glb",
+        "sheet": "MASCOT_IDENTITY/identity_sheet.jpg",
+        "still": "MASCOT_IDENTITY/reference_still.jpg",
+        "short": "MASCOT_IDENTITY/reference_short_7s.mp4",
+        "readme": "MASCOT_IDENTITY/README.md",
+        "code": "MASCOT_IDENTITY/source/mascot.py"
+      }
+    },
+    {
+      "id": "tree_plane_street",
+      "name": "Tree Plane Street",
+      "category": "06_trees_vegetation",
+      "approved": "2026-12-29",
+      "location": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_plane_street",
+      "preview": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_plane_street/tree_plane_street_preview.jpg",
+      "description": "London plane street tree, early-autumn crown (olive green to gold), bent trunk, near-cinema leaf density.",
+      "files": {
+        "blend": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_plane_street/tree_plane_street.blend",
+        "glb": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_plane_street/tree_plane_street.glb",
+        "preview": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_plane_street/tree_plane_street_preview.jpg",
+        "readme": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_plane_street/README.md"
+      }
+    },
+    {
+      "id": "tree_maple_autumn",
+      "name": "Tree Maple Autumn",
+      "category": "06_trees_vegetation",
+      "approved": "2026-12-29",
+      "location": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_maple_autumn",
+      "preview": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_maple_autumn/tree_maple_autumn_preview.jpg",
+      "description": "Autumn maple, orange and ember crown, slender trunk; the signature warm foliage of the avenue.",
+      "files": {
+        "blend": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_maple_autumn/tree_maple_autumn.blend",
+        "glb": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_maple_autumn/tree_maple_autumn.glb",
+        "preview": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_maple_autumn/tree_maple_autumn_preview.jpg",
+        "views": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_maple_autumn/tree_maple_autumn_views.jpg",
+        "readme": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_maple_autumn/README.md"
+      }
+    },
+    {
+      "id": "tree_green_avenue",
+      "name": "Tree Green Avenue",
+      "category": "06_trees_vegetation",
+      "approved": "2026-12-29",
+      "location": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_green_avenue",
+      "preview": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_green_avenue/tree_green_avenue_preview.jpg",
+      "description": "Green avenue tree with a dense rounded crown and bright green foliage.",
+      "files": {
+        "blend": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_green_avenue/tree_green_avenue.blend",
+        "glb": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_green_avenue/tree_green_avenue.glb",
+        "preview": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_green_avenue/tree_green_avenue_preview.jpg",
+        "readme": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_green_avenue/README.md"
+      }
+    },
+    {
+      "id": "street_lamp_swan",
+      "name": "Street Lamp Swan",
+      "category": "04_street_objects",
+      "approved": "2026-12-29",
+      "location": "3D_REFERENCE_LIBRARY/04_street_objects/street_lamp_swan",
+      "preview": "3D_REFERENCE_LIBRARY/04_street_objects/street_lamp_swan/street_lamp_swan_preview.jpg",
+      "description": "Parisian swan-neck street lamp: dark green cast-iron base and pole, curved neck, dish shade and warm glowing globe.",
+      "files": {
+        "blend": "3D_REFERENCE_LIBRARY/04_street_objects/street_lamp_swan/street_lamp_swan.blend",
+        "glb": "3D_REFERENCE_LIBRARY/04_street_objects/street_lamp_swan/street_lamp_swan.glb",
+        "preview": "3D_REFERENCE_LIBRARY/04_street_objects/street_lamp_swan/street_lamp_swan_preview.jpg",
+        "views": "3D_REFERENCE_LIBRARY/04_street_objects/street_lamp_swan/street_lamp_swan_views.jpg",
+        "readme": "3D_REFERENCE_LIBRARY/04_street_objects/street_lamp_swan/README.md"
+      }
+    },
+    {
+      "id": "bench_park",
+      "name": "Bench Park",
+      "category": "05_furniture",
+      "approved": "2026-12-29",
+      "location": "3D_REFERENCE_LIBRARY/05_furniture/bench_park",
+      "preview": "3D_REFERENCE_LIBRARY/05_furniture/bench_park/bench_park_preview.jpg",
+      "description": "Park bench: three dark wood slats resting on two flat iron legs.",
+      "files": {
+        "blend": "3D_REFERENCE_LIBRARY/05_furniture/bench_park/bench_park.blend",
+        "glb": "3D_REFERENCE_LIBRARY/05_furniture/bench_park/bench_park.glb",
+        "preview": "3D_REFERENCE_LIBRARY/05_furniture/bench_park/bench_park_preview.jpg",
+        "readme": "3D_REFERENCE_LIBRARY/05_furniture/bench_park/README.md"
+      }
+    },
+    {
+      "id": "litter_bin",
+      "name": "Litter Bin",
+      "category": "04_street_objects",
+      "approved": "2026-12-29",
+      "location": "3D_REFERENCE_LIBRARY/04_street_objects/litter_bin",
+      "preview": "3D_REFERENCE_LIBRARY/04_street_objects/litter_bin/litter_bin_preview.jpg",
+      "description": "Open-top public litter bin, dark green cast-iron body with iron rim ring.",
+      "files": {
+        "blend": "3D_REFERENCE_LIBRARY/04_street_objects/litter_bin/litter_bin.blend",
+        "glb": "3D_REFERENCE_LIBRARY/04_street_objects/litter_bin/litter_bin.glb",
+        "preview": "3D_REFERENCE_LIBRARY/04_street_objects/litter_bin/litter_bin_preview.jpg",
+        "readme": "3D_REFERENCE_LIBRARY/04_street_objects/litter_bin/README.md"
+      }
+    },
+    {
+      "id": "bollard_kerb",
+      "name": "Bollard Kerb",
+      "category": "04_street_objects",
+      "approved": "2026-12-29",
+      "location": "3D_REFERENCE_LIBRARY/04_street_objects/bollard_kerb",
+      "preview": "3D_REFERENCE_LIBRARY/04_street_objects/bollard_kerb/bollard_kerb_preview.jpg",
+      "description": "Kerb bollard: tapered dark green iron post with ball finial and base ring.",
+      "files": {
+        "blend": "3D_REFERENCE_LIBRARY/04_street_objects/bollard_kerb/bollard_kerb.blend",
+        "glb": "3D_REFERENCE_LIBRARY/04_street_objects/bollard_kerb/bollard_kerb.glb",
+        "preview": "3D_REFERENCE_LIBRARY/04_street_objects/bollard_kerb/bollard_kerb_preview.jpg",
+        "readme": "3D_REFERENCE_LIBRARY/04_street_objects/bollard_kerb/README.md"
+      }
+    },
+    {
+      "id": "morris_column",
+      "name": "Morris Column",
+      "category": "04_street_objects",
+      "approved": "2026-12-29",
+      "location": "3D_REFERENCE_LIBRARY/04_street_objects/morris_column",
+      "preview": "3D_REFERENCE_LIBRARY/04_street_objects/morris_column/morris_column_preview.jpg",
+      "description": "Morris advertising column: dark green cylinder, moulded base, domed crown with finial.",
+      "files": {
+        "blend": "3D_REFERENCE_LIBRARY/04_street_objects/morris_column/morris_column.blend",
+        "glb": "3D_REFERENCE_LIBRARY/04_street_objects/morris_column/morris_column.glb",
+        "preview": "3D_REFERENCE_LIBRARY/04_street_objects/morris_column/morris_column_preview.jpg",
+        "readme": "3D_REFERENCE_LIBRARY/04_street_objects/morris_column/README.md"
+      }
+    },
+    {
+      "id": "cafe_table_stools",
+      "name": "Cafe Table Stools",
+      "category": "05_furniture",
+      "approved": "2026-12-29",
+      "location": "3D_REFERENCE_LIBRARY/05_furniture/cafe_table_stools",
+      "preview": "3D_REFERENCE_LIBRARY/05_furniture/cafe_table_stools/cafe_table_stools_preview.jpg",
+      "description": "Café terrace set: round bistro table with two stools (dark top, green iron stem and feet).",
+      "files": {
+        "blend": "3D_REFERENCE_LIBRARY/05_furniture/cafe_table_stools/cafe_table_stools.blend",
+        "glb": "3D_REFERENCE_LIBRARY/05_furniture/cafe_table_stools/cafe_table_stools.glb",
+        "preview": "3D_REFERENCE_LIBRARY/05_furniture/cafe_table_stools/cafe_table_stools_preview.jpg",
+        "views": "3D_REFERENCE_LIBRARY/05_furniture/cafe_table_stools/cafe_table_stools_views.jpg",
+        "readme": "3D_REFERENCE_LIBRARY/05_furniture/cafe_table_stools/README.md"
+      }
+    },
+    {
+      "id": "cafe_planter_box",
+      "name": "Cafe Planter Box",
+      "category": "11_environmental_props",
+      "approved": "2026-12-29",
+      "location": "3D_REFERENCE_LIBRARY/11_environmental_props/cafe_planter_box",
+      "preview": "3D_REFERENCE_LIBRARY/11_environmental_props/cafe_planter_box/cafe_planter_box_preview.jpg",
+      "description": "Terrace planter: dark box with two clipped box-shrub balls.",
+      "files": {
+        "blend": "3D_REFERENCE_LIBRARY/11_environmental_props/cafe_planter_box/cafe_planter_box.blend",
+        "glb": "3D_REFERENCE_LIBRARY/11_environmental_props/cafe_planter_box/cafe_planter_box.glb",
+        "preview": "3D_REFERENCE_LIBRARY/11_environmental_props/cafe_planter_box/cafe_planter_box_preview.jpg",
+        "readme": "3D_REFERENCE_LIBRARY/11_environmental_props/cafe_planter_box/README.md"
+      }
+    },
+    {
+      "id": "traffic_light",
+      "name": "Traffic Light",
+      "category": "04_street_objects",
+      "approved": "2026-12-29",
+      "location": "3D_REFERENCE_LIBRARY/04_street_objects/traffic_light",
+      "preview": "3D_REFERENCE_LIBRARY/04_street_objects/traffic_light/traffic_light_preview.jpg",
+      "description": "Junction traffic light: iron pole, three-lamp head with dark red/amber/green lenses (unlit).",
+      "files": {
+        "blend": "3D_REFERENCE_LIBRARY/04_street_objects/traffic_light/traffic_light.blend",
+        "glb": "3D_REFERENCE_LIBRARY/04_street_objects/traffic_light/traffic_light.glb",
+        "preview": "3D_REFERENCE_LIBRARY/04_street_objects/traffic_light/traffic_light_preview.jpg",
+        "readme": "3D_REFERENCE_LIBRARY/04_street_objects/traffic_light/README.md"
+      }
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+# kit dependencies and caches
 kit/node_modules/
 kit/vendor/
 kit/models
@@ -11,9 +12,6 @@ __pycache__/
 skills/stick-figure/engine/template/seg/
 skills/stick-figure/engine/template/stills/
 skills/stick-figure/engine/template/silent.mp4
-GOLDSBORO_DOCUMENTARY/code/remotion/node_modules/
-goldsboro-1961.mp4
-GOLDSBORO_DOCUMENTARY/archives/footage/B52_Annual_Report_1960_USAF_640x480.webm
 
 # ---- UNWRITTEN 3D production ----
 # caches and Blender backups
@@ -21,24 +19,8 @@ GOLDSBORO_DOCUMENTARY/archives/footage/B52_Annual_Report_1960_USAF_640x480.webm
 *.blend1
 __pycache__/
 # temporary renders, debug sheets, logs, stats (reproducible from source)
-3d_local_test_v4/out/anim/
-3d_local_test_v4/out/dbg/
-3d_local_test_v4/out/*.log
-3d_local_test_v4/out/stats_*.json
-3d_local_test_v3/out/anim/
-3d_local_test_v3/out/dbg/
-3d_local_test_v3/out/*.log
+UNWRITTEN_3D/production/out/
 # pending-asset working files (raw renders, tiles, build log) — previews and sources are kept
-3D a valider/_sources/build.log
-3D a valider/_sources/*/raw/
-3D a valider/_sources/*/views/
-# local convenience copies at the repository root (canonical deliverables live in 3d_local_test_v4/out/)
-/local_test_v1_432x768.mp4
-/local_test_v2_432x768.mp4
-/v2_still_864x1536_64spp.png
-/v3_*
-/v4_*
-/unwritten_guide.blend
-/unwritten_guide_v4.blend
-/unwritten_v3_street.blend
-/unwritten_v4_street.blend
+UNWRITTEN_3D/3D a valider/_sources/build.log
+UNWRITTEN_3D/3D a valider/_sources/*/raw/
+UNWRITTEN_3D/3D a valider/_sources/*/views/
