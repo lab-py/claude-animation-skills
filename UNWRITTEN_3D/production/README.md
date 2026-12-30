@@ -18,14 +18,16 @@ system `python3` + Pillow/numpy for the catalogue tools.
 | `deliver.py` | Post-production sheets from `out/`: contact sheet, model sheet, still JPG. |
 | `identity_export.py` | Rest-pose GLB export of THE GUIDE into `../MASCOT_IDENTITY/the_guide.glb` + `_glb_stats.json`. |
 | `lookcheck.py` | Analytic check of the gaze lock on the camera. |
-| `pending.py` | Builds the pending objects listed in `ORDER`/`CONFIG`: saves clean `.blend` + `.glb`, renders raw studio views, updates `../3D a valider/_sources/manifest.json`. Resumable (`--force` redoes everything). |
-| `pipeline.py` | Catalogue composer (no Blender): composites previews + 4-view sheets, writes `../3D a valider/README.md`, `../3D_REFERENCE_LIBRARY/README.md`, `index.json`, category READMEs; `approve <id>` moves a pending object into the library. |
+| `pending.py` | Builds the pending objects listed in `ORDER`/`CONFIG`: saves `.blend` + `.glb` and raw studio views in `build/<name>/` (ignored), records the object sheet in `pending.json`, writes ONE preview JPEG per object into `../3D à valider/<name>.jpg`. Resumable (`--force` redoes everything; `--source-only` skips renders). |
+| `pipeline.py` | Catalogue composer (no Blender): composites the preview JPEGs, writes `../3D à valider/README.md`, `../3D référence/README.md` + `index.json`; `approve <id>` moves a pending object (`.blend` + `.glb` + JPEG, plus `_views.jpg`) into `../3D référence/`, deletes its JPEG from `../3D à valider/` and updates the indexes. |
 | `bl45.sh` | Blender 4.5.3 launcher with local X11/GL libraries (`/tmp/xlibs`). Override with `BLENDER_BIN` / `BLENDER_XLIBS`. |
 | `run_pending.sh` | Resumable loop that builds every pending object. |
 | `assets/` | HDRI, PBR textures and fonts used by the scene builders. |
 | `unwritten_street.blend` | Saved copy of the complete street scene + mascot (Blender 4.5.3), ready to open from this folder; `render.py blend` rebuilds it into `out/`. |
 
-`out/` holds temporary renders, logs and stats (ignored by git). The public reference
+`out/` holds temporary renders, logs and stats and `build/` holds pending-object working files
+(`<name>/<name>.blend|glb`, `raw/`, `views/`) — both ignored by git. `pending.json` keeps the sheet
+of the objects waiting for approval (one JPEG each in `../3D à valider/`). The public reference
 deliverables are kept in `../MASCOT_IDENTITY/` (`reference_short_7s.mp4`, `reference_still.jpg`,
 `identity_sheet.jpg`).
 

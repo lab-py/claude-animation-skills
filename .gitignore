@@ -23,7 +23,6 @@ goldsboro-1961.mp4
 __pycache__/
 # temporary renders, debug sheets, logs, stats (reproducible from source)
 UNWRITTEN_3D/production/out/
-# pending-asset working files (raw renders, tiles, build log) — previews and sources are kept
-UNWRITTEN_3D/3D a valider/_sources/build.log
-UNWRITTEN_3D/3D a valider/_sources/*/raw/
-UNWRITTEN_3D/3D a valider/_sources/*/views/
+# pending-object working files (sources, raw renders, tiles, build log) — ignored;
+# the preview JPEG in 3D à valider/ and the approved files in 3D référence/ are kept
+UNWRITTEN_3D/production/build/

@@ -2,7 +2,7 @@
 # Build/resume every pending asset (pending.py is resumable); relaunch up to 6 times if
 # Blender stops before printing "[pending] ALL DONE" in this run.
 cd "$(dirname "$0")"
-LOG="../3D a valider/_sources/build.log"
+LOG="build/build.log"
 mkdir -p "$(dirname "$LOG")"
 [ -f "$LOG" ] || : > "$LOG"
 START=$(wc -l < "$LOG")

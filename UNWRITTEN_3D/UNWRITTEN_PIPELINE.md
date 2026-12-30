@@ -1,19 +1,21 @@
 # UNWRITTEN — Official 3D Production Pipeline
 
-Version 1.1 · 2026-12-30 · Applies to every future UNWRITTEN episode and Short.
+Version 1.2 · 2026-12-30 · Applies to every future UNWRITTEN episode and Short.
 
-This document is the operating rule set of the UNWRITTEN 3D production system. It works
-together with `MASCOT_IDENTITY/` (the approved mascot), `3D_REFERENCE_LIBRARY/` (approved
-assets only), `3D a valider/` (objects waiting for approval) and `production/` (source code).
+Operating rule set of the UNWRITTEN 3D production system. It works together with
+`UNWRITTEN_OFFICIAL_PROMPT.md` (the official video prompt), `MASCOT_IDENTITY/` (the approved
+mascot), `3D référence/` (approved assets only), `3D à valider/` (objects waiting for
+approval, one JPEG each) and `production/` (source code).
 
 ```
 UNWRITTEN_3D/
-├── README.md                  project overview, current state, quick start
-├── UNWRITTEN_PIPELINE.md      this rule set
-├── MASCOT_IDENTITY/           THE GUIDE — approved recurring mascot (model, rig, code, references)
-├── 3D_REFERENCE_LIBRARY/      approved reusable 3D assets only (+ index)
-├── 3D a valider/              pending objects: preview JPGs + source models + index
-└── production/                production source: mascot, street, object builders, catalogue tools
+├── README.md                     project overview, current state, quick start
+├── UNWRITTEN_OFFICIAL_PROMPT.md  official video prompt (mascot, protagonist, loop ending)
+├── UNWRITTEN_PIPELINE.md         this rule set
+├── MASCOT_IDENTITY/              THE GUIDE — approved recurring mascot (model, rig, code, references)
+├── 3D référence/                 approved reusable 3D assets, flat files + index (no folder per object)
+├── 3D à valider/                 objects waiting for approval: ONE JPEG per object + README
+└── production/                   production source: mascot, street, object builders, catalogue tools
 ```
 
 The rest of the repository (`projects/`, `skills/`, `kit/`, `docs/`) is unrelated to
@@ -28,7 +30,7 @@ THE GUIDE is the permanent, approved recurring main visual character of UNWRITTE
 Before any new video:
 
 1. Locate `MASCOT_IDENTITY/` and inspect its contents.
-2. Read `MASCOT_IDENTITY/README.md`.
+2. Read `MASCOT_IDENTITY/README.md` and `UNWRITTEN_OFFICIAL_PROMPT.md`.
 3. Reuse the original assets directly: `the_guide.blend` (rig + performance) or the
    `production/mascot.py` builder.
 4. Preserve the exact visual identity: geometry, proportions, colours (`#08090D` obsidian body,
@@ -73,78 +75,85 @@ distinct and must not be merged.
 recurring guide who introduces and accompanies the viewer through Ethan's experience; it does
 not replace Ethan's emotions, decisions or actions.
 
-## 4. 3D asset reference library (`3D_REFERENCE_LIBRARY/`)
+## 4. Approved 3D reference folder (`3D référence/`)
 
-A permanent collection of **approved** reusable 3D assets: vehicles, buildings and architectural
-elements, furniture, street objects, trees and vegetation, interior objects, scientific
-equipment, technology and machines, everyday objects, environmental props and special objects
-created for hypothetical scenarios.
+A permanent collection of **approved, reusable 3D assets**: vehicles, buildings and
+architectural elements, furniture, street objects, trees and vegetation, interior objects,
+scientific equipment, technology and machines, everyday objects, environmental props and
+special objects created for hypothetical scenarios.
 
-For every approved object keep, when available: original model, `.blend`, `.glb`, textures,
-materials, associated assets, preview JPG, a short description and modelling/rendering notes.
-Organise by category folders; one clear unique name per object; no unnecessary duplicates.
+Layout — **flat files, no folder per object**:
+
+| File | Role |
+|---|---|
+| `<name>.blend` | Reference Blender 4.5.3 model (full procedural materials, origin at base centre, front faces −Y). |
+| `<name>.glb` | glTF 2.0 exchange export (simplified PBR). |
+| `<name>.jpg` | 960 × 960 studio preview of the approved object. |
+| `<name>_views.jpg` | Optional 4-view sheet (face, side, back, 3/4). |
+| `approved.json` | Index source: metadata of every approved object. |
+| `index.json` · `README.md` | Generated index and documentation (`pipeline.py library`). |
+
+The mascot THE GUIDE stays in its dedicated identity folder `MASCOT_IDENTITY/` and is indexed
+with the other approved objects.
 
 ### Reuse rules (every new video)
 
-1. Search the approved library first.
-2. Identify existing assets that match the new scene.
-3. Reuse approved models whenever appropriate.
-4. Adapt placement, lighting, materials or animation without damaging the source asset.
-5. Create a new model only when no approved asset fits.
+1. Search `3D référence/` first.
+2. Reuse approved models whenever appropriate: no regeneration, no new validation.
+3. Adapt placement, lighting, materials or animation without damaging the source file.
+4. Create a new model only when no approved asset fits.
+5. Never overwrite an approved asset with a revised version: give it a new id and keep the old one.
 
-**Only assets explicitly approved by the owner may enter the library.** Generated objects are
+**Only assets explicitly approved by the owner enter `3D référence/`.** Generated objects are
 never approved automatically. Silence is not approval.
 
-## 5. Pending validation area (`3D a valider/`)
+## 5. Validation folder (`3D à valider/`)
 
-Review area for newly created reusable objects that are not approved yet.
+Review area for newly created reusable objects that are not approved yet. It contains
+**one single JPEG per object** (`<name>.jpg`, 960 × 960 studio preview, Cycles + OIDN, neutral
+grey backdrop) and its `README.md`. No sub-folders and no 3D files there.
 
 For every new reusable object:
 
-1. Create the object from the production code.
-2. Render a clean studio preview JPG: neutral background, good lighting, readable geometry and
-   materials, useful camera angle, 960 × 960, Cycles + OIDN. Add a 4-view sheet (front, side,
-   back, three-quarter) when useful.
-3. Name previews consistently with the asset: `<asset_name>_preview.jpg`,
-   `<asset_name>_views.jpg`. Use the library category folder name as the object category
-   (`02_vehicles`, `04_street_objects`, `05_furniture`, `06_trees_vegetation`,
-   `11_environmental_props`, ...).
-4. Place the preview in `3D a valider/`.
-5. Preserve the source model in `3D a valider/_sources/<asset_name>/` (`.blend` + `.glb` + raw
-   renders), traceable from the preview.
-6. Keep the index `3D a valider/README.md` (and `_sources/manifest.json`) up to date: object
-   name, preview file, source model location, formats, date created, validation status.
-7. Wait for the owner's explicit approval. Do not assume that silence means approval.
+1. Build the object from the production code (`pending.py`): the `.blend` + `.glb` working
+   files and the raw renders stay in `production/build/<name>/` (ignored by git, rebuildable
+   in ~1 s), and the object's sheet is recorded in `production/pending.json` (name, category,
+   description, dimensions, notes).
+2. Only its preview JPEG is written into `3D à valider/<name>.jpg`; the 4 raw studio views
+   stay in `production/build/<name>/raw/` for the approval sheet.
+3. Wait for the owner's explicit approval. Do not assume that silence means approval.
 
 **Approval workflow**
 
 | Step | Action |
 |---|---|
-| Owner approves an object | Run `python3 pipeline.py approve <asset_name>` from `production/` (or do the same steps by hand): it copies the source asset and previews to `../3D_REFERENCE_LIBRARY/<category_folder>/<asset_name>/`, adds the entry to `../3D_REFERENCE_LIBRARY/approved.json`, removes the object from `3D a valider/` and regenerates both indexes. Approved ids are filtered out of `pending.py`, so a rebuild never lists them as pending again. |
-| Owner rejects an object | Do not add it to the library. Keep or remove the pending files as instructed. |
-| Revised version needed | Never overwrite an approved asset: give the revised asset a new id (for example a new name) and keep the old version, then send the new version through `3D a valider/` again. |
+| Owner approves an object | From `production/`, run `python3 pipeline.py approve <name>`: it moves `<name>.blend` + `<name>.glb` into `../3D référence/`, moves the JPEG there as `<name>.jpg` (**deleting it from `3D à valider/`**), adds `<name>_views.jpg` when the 4 raw views exist, updates `../3D référence/approved.json`, `README.md`, `index.json`, and removes the working folder `production/build/<name>/`. If the working sources were cleaned, `approve` rebuilds them from code first (`pending.py -- <name> --source-only`). Approved ids are filtered out of `pending.py`, so a rebuild never lists them as pending again. |
+| Owner rejects an object | Delete its JPEG in `3D à valider/` and its sheet in `production/pending.json`. It never enters `3D référence/`. |
+| Revised version needed | Never overwrite an approved asset: give the revised asset a new id (new name) and send it through `3D à valider/` again. |
 
 Tools (in `production/`):
 
 ```bash
-# build + export .blend/.glb + render raw studio views for all pending assets (resumable)
+# build + export .blend/.glb + render raw studio views for all pending objects (resumable)
 ./bl45.sh -b --factory-startup -P pending.py -- all
-# composite previews/sheets and rewrite 3D a valider/README.md
+# composite the preview JPEGs and rewrite 3D à valider/README.md
 python3 pipeline.py pending
-# rewrite 3D_REFERENCE_LIBRARY/README.md + index.json + category READMEs from approved.json
+# rewrite 3D référence/README.md + index.json from approved.json
 python3 pipeline.py library
+# owner approval: move one object from 3D à valider/ into 3D référence/
+python3 pipeline.py approve <name>
 ```
 
-Status (2026-12-30): the library holds **12 approved assets** — THE GUIDE mascot (in
-`MASCOT_IDENTITY/`) and 11 street objects: the 3 trees, swan-neck street lamp, park bench,
-litter bin, kerb bollard, Morris column, café table set, terrace planter and traffic light.
-The current pending catalogue is the 4 parked cars (`car_sedan_sand`, `car_hatch_crimson`,
-`car_suv_navy`, `car_van_cream`), awaiting approval, in `3D a valider/README.md`.
+Status (2026-12-30): `3D référence/` holds **16 approved assets** — THE GUIDE mascot (in
+`MASCOT_IDENTITY/`), 11 street objects (3 trees, swan-neck street lamp, park bench, litter
+bin, kerb bollard, Morris column, café table set, terrace planter, traffic light) and the
+4 parked cars (`car_sedan_sand`, `car_hatch_crimson`, `car_suv_navy`, `car_van_cream`),
+approved by the owner on 2026-12-30. `3D à valider/` is empty.
 
 Note on buildings: the street buildings are **facade kits** (front wall with windows, shop
 front and roof pieces, but no side or rear walls and no closed volume). They are set dressing
 for the street and are not exported as reusable assets. A closed, reusable building shell
-kit is the next recommended object to model and send through `3D a valider/`.
+kit is the next recommended object to model and send through `3D à valider/`.
 
 ## 6. Official ending — seamless loop
 
@@ -191,8 +200,9 @@ Workflow for UNWRITTEN changes:
 1. Inspect `git status`, branches, remotes and the current diff.
 2. Stage only UNWRITTEN project files (never other projects, never other chats' files).
 3. Do not commit temporary renders, caches or huge intermediate files (see `.gitignore`:
-   `production/out/`, `*.log`, `*.blend1`, `raw/`, `views/`, `__pycache__/`).
-4. Keep essential assets and documentation in the repository.
+   `production/out/`, `production/build/`, `*.log`, `*.blend1`, `__pycache__/`).
+4. Keep essential assets and documentation in the repository: `3D référence/` (approved
+   assets), `3D à valider/` (pending JPEGs), `MASCOT_IDENTITY/`, `production/` code.
 5. Check for secrets before committing: never commit API keys, passwords, tokens, credentials,
    `.env` files or private information.
 6. Commit with a meaningful message, push the branch, open/refresh the pull request.
@@ -201,11 +211,11 @@ Workflow for UNWRITTEN changes:
 
 ## 9. Production checklist (every new episode)
 
-- [ ] Read `MASCOT_IDENTITY/README.md`; reuse `the_guide.blend` / `production/mascot.py`.
+- [ ] Read `UNWRITTEN_OFFICIAL_PROMPT.md` and `MASCOT_IDENTITY/README.md`; reuse `the_guide.blend` / `production/mascot.py`.
 - [ ] Define the episode's new protagonist (name, age, role, look, personality, goals, arc).
-- [ ] Search `3D_REFERENCE_LIBRARY/`; reuse approved assets. Never modify approved sources.
-- [ ] Model missing objects; preview them into `3D a valider/` with sources and index row.
-- [ ] Ask for approval before any new object enters the library.
+- [ ] Search `3D référence/`; reuse approved assets. Never modify approved sources.
+- [ ] Model missing objects; preview them as one JPEG each in `3D à valider/`.
+- [ ] Ask for approval before any new object enters `3D référence/`.
 - [ ] Build the short with THE GUIDE used strategically; keep the approved identity untouched.
 - [ ] End on a seamless loop; no end card, no episode number, no credits, no logo outro.
 - [ ] Check loop frame match and audio continuity; record measured evidence.
@@ -225,7 +235,7 @@ to solve an unrelated problem. Deliverables come before endless experimentation.
 |---|---|
 | Mascot | THE GUIDE, approved; identity folder `MASCOT_IDENTITY/` (`the_guide.blend`, `the_guide.glb`, identity sheet, reference still, 7.0 s reference short, code, `identity.json`). |
 | Reference short | `MASCOT_IDENTITY/reference_short_7s.mp4` (7.0 s, 432×768, 24 fps, H.264); no end card. |
-| Approved library | 12 assets: THE GUIDE (`MASCOT_IDENTITY/`, indexed in `3D_REFERENCE_LIBRARY/01_mascot/`) + 11 street objects (3 trees, lamp, bench, bin, bollard, Morris column, café set, planter, traffic light). |
-| Pending review | 4 parked cars (`car_sedan_sand`, `car_hatch_crimson`, `car_suv_navy`, `car_van_cream`) in `3D a valider/`: previews, 4-view sheets, sources, index; awaiting owner approval. |
+| 3D référence | 16 approved assets: THE GUIDE (`MASCOT_IDENTITY/`) + 11 street objects (3 trees, lamp, bench, bin, bollard, Morris column, café set, planter, traffic light) + 4 parked cars (`car_sedan_sand`, `car_hatch_crimson`, `car_suv_navy`, `car_van_cream`). |
+| 3D à valider | Empty: no object waiting for approval. |
 | Episode 001 | Ethan Carter remains protagonist; no full episode master is stored in this folder. |
 | Mascot in Episode 001 | Role fixed (guide/presenter); integration into an Episode 001 render is the next production step. |

@@ -1,0 +1,243 @@
+{
+  "updated": "2026-12-30",
+  "policy": "Only assets explicitly approved by the owner enter 3D référence. Silence is not approval. Never overwrite an approved asset: give a revised version a new id and keep the old one.",
+  "root": "3D référence",
+  "approved_count": 16,
+  "assets": [
+    {
+      "id": "mascot_the_guide",
+      "name": "THE GUIDE — UNWRITTEN mascot",
+      "category": "01_mascot",
+      "approved": "2026-12-29",
+      "location": "MASCOT_IDENTITY",
+      "preview": "MASCOT_IDENTITY/identity_sheet.jpg",
+      "files": {
+        "blend": "MASCOT_IDENTITY/the_guide.blend",
+        "glb": "MASCOT_IDENTITY/the_guide.glb",
+        "sheet": "MASCOT_IDENTITY/identity_sheet.jpg",
+        "still": "MASCOT_IDENTITY/reference_still.jpg",
+        "short": "MASCOT_IDENTITY/reference_short_7s.mp4",
+        "readme": "MASCOT_IDENTITY/README.md",
+        "code": "MASCOT_IDENTITY/source/mascot.py"
+      },
+      "description": "Approved recurring main visual character of UNWRITTEN. Obsidian pebble body (#08090D), two inset ivory eyes (#F2F0EA) with amber iris, thin 304° ember-orange orbital ring (#FF7417), brushed gold accents (#D99A52); no arms, legs or robot parts. 56 180 triangles, 9 procedural materials. Reference asset with baked 7.0 s performance + rest-pose GLB + identity sheet + 7.0 s reference short."
+    },
+    {
+      "id": "tree_plane_street",
+      "name": "Tree Plane Street",
+      "category": "06_trees_vegetation",
+      "approved": "2026-12-29",
+      "location": "3D référence",
+      "preview": "3D référence/tree_plane_street.jpg",
+      "files": {
+        "blend": "3D référence/tree_plane_street.blend",
+        "glb": "3D référence/tree_plane_street.glb",
+        "preview": "3D référence/tree_plane_street.jpg"
+      },
+      "description": "London plane street tree, early-autumn crown (olive green to gold), bent trunk, near-cinema leaf density."
+    },
+    {
+      "id": "tree_maple_autumn",
+      "name": "Tree Maple Autumn",
+      "category": "06_trees_vegetation",
+      "approved": "2026-12-29",
+      "location": "3D référence",
+      "preview": "3D référence/tree_maple_autumn.jpg",
+      "files": {
+        "blend": "3D référence/tree_maple_autumn.blend",
+        "glb": "3D référence/tree_maple_autumn.glb",
+        "preview": "3D référence/tree_maple_autumn.jpg",
+        "views": "3D référence/tree_maple_autumn_views.jpg"
+      },
+      "description": "Autumn maple, orange and ember crown, slender trunk; the signature warm foliage of the avenue."
+    },
+    {
+      "id": "tree_green_avenue",
+      "name": "Tree Green Avenue",
+      "category": "06_trees_vegetation",
+      "approved": "2026-12-29",
+      "location": "3D référence",
+      "preview": "3D référence/tree_green_avenue.jpg",
+      "files": {
+        "blend": "3D référence/tree_green_avenue.blend",
+        "glb": "3D référence/tree_green_avenue.glb",
+        "preview": "3D référence/tree_green_avenue.jpg"
+      },
+      "description": "Green avenue tree with a dense rounded crown and bright green foliage."
+    },
+    {
+      "id": "street_lamp_swan",
+      "name": "Street Lamp Swan",
+      "category": "04_street_objects",
+      "approved": "2026-12-29",
+      "location": "3D référence",
+      "preview": "3D référence/street_lamp_swan.jpg",
+      "files": {
+        "blend": "3D référence/street_lamp_swan.blend",
+        "glb": "3D référence/street_lamp_swan.glb",
+        "preview": "3D référence/street_lamp_swan.jpg",
+        "views": "3D référence/street_lamp_swan_views.jpg"
+      },
+      "description": "Parisian swan-neck street lamp: dark green cast-iron base and pole, curved neck, dish shade and warm glowing globe."
+    },
+    {
+      "id": "bench_park",
+      "name": "Bench Park",
+      "category": "05_furniture",
+      "approved": "2026-12-29",
+      "location": "3D référence",
+      "preview": "3D référence/bench_park.jpg",
+      "files": {
+        "blend": "3D référence/bench_park.blend",
+        "glb": "3D référence/bench_park.glb",
+        "preview": "3D référence/bench_park.jpg"
+      },
+      "description": "Park bench: three dark wood slats resting on two flat iron legs."
+    },
+    {
+      "id": "litter_bin",
+      "name": "Litter Bin",
+      "category": "04_street_objects",
+      "approved": "2026-12-29",
+      "location": "3D référence",
+      "preview": "3D référence/litter_bin.jpg",
+      "files": {
+        "blend": "3D référence/litter_bin.blend",
+        "glb": "3D référence/litter_bin.glb",
+        "preview": "3D référence/litter_bin.jpg"
+      },
+      "description": "Open-top public litter bin, dark green cast-iron body with iron rim ring."
+    },
+    {
+      "id": "bollard_kerb",
+      "name": "Bollard Kerb",
+      "category": "04_street_objects",
+      "approved": "2026-12-29",
+      "location": "3D référence",
+      "preview": "3D référence/bollard_kerb.jpg",
+      "files": {
+        "blend": "3D référence/bollard_kerb.blend",
+        "glb": "3D référence/bollard_kerb.glb",
+        "preview": "3D référence/bollard_kerb.jpg"
+      },
+      "description": "Kerb bollard: tapered dark green iron post with ball finial and base ring."
+    },
+    {
+      "id": "morris_column",
+      "name": "Morris Column",
+      "category": "04_street_objects",
+      "approved": "2026-12-29",
+      "location": "3D référence",
+      "preview": "3D référence/morris_column.jpg",
+      "files": {
+        "blend": "3D référence/morris_column.blend",
+        "glb": "3D référence/morris_column.glb",
+        "preview": "3D référence/morris_column.jpg"
+      },
+      "description": "Morris advertising column: dark green cylinder, moulded base, domed crown with finial."
+    },
+    {
+      "id": "cafe_table_stools",
+      "name": "Cafe Table Stools",
+      "category": "05_furniture",
+      "approved": "2026-12-29",
+      "location": "3D référence",
+      "preview": "3D référence/cafe_table_stools.jpg",
+      "files": {
+        "blend": "3D référence/cafe_table_stools.blend",
+        "glb": "3D référence/cafe_table_stools.glb",
+        "preview": "3D référence/cafe_table_stools.jpg",
+        "views": "3D référence/cafe_table_stools_views.jpg"
+      },
+      "description": "Café terrace set: round bistro table with two stools (dark top, green iron stem and feet)."
+    },
+    {
+      "id": "cafe_planter_box",
+      "name": "Cafe Planter Box",
+      "category": "11_environmental_props",
+      "approved": "2026-12-29",
+      "location": "3D référence",
+      "preview": "3D référence/cafe_planter_box.jpg",
+      "files": {
+        "blend": "3D référence/cafe_planter_box.blend",
+        "glb": "3D référence/cafe_planter_box.glb",
+        "preview": "3D référence/cafe_planter_box.jpg"
+      },
+      "description": "Terrace planter: dark box with two clipped box-shrub balls."
+    },
+    {
+      "id": "traffic_light",
+      "name": "Traffic Light",
+      "category": "04_street_objects",
+      "approved": "2026-12-29",
+      "location": "3D référence",
+      "preview": "3D référence/traffic_light.jpg",
+      "files": {
+        "blend": "3D référence/traffic_light.blend",
+        "glb": "3D référence/traffic_light.glb",
+        "preview": "3D référence/traffic_light.jpg"
+      },
+      "description": "Junction traffic light: iron pole, three-lamp head with dark red/amber/green lenses (unlit)."
+    },
+    {
+      "id": "car_sedan_sand",
+      "name": "Car Sedan Sand",
+      "category": "02_vehicles",
+      "approved": "2026-12-30",
+      "location": "3D référence",
+      "preview": "3D référence/car_sedan_sand.jpg",
+      "files": {
+        "blend": "3D référence/car_sedan_sand.blend",
+        "glb": "3D référence/car_sedan_sand.glb",
+        "preview": "3D référence/car_sedan_sand.jpg",
+        "views": "3D référence/car_sedan_sand_views.jpg"
+      },
+      "description": "Four-door saloon: crisp sand-gold body, chrome-window glazed cabin, twin-spoke alloy wheels, full lamp clusters."
+    },
+    {
+      "id": "car_hatch_crimson",
+      "name": "Car Hatch Crimson",
+      "category": "02_vehicles",
+      "approved": "2026-12-30",
+      "location": "3D référence",
+      "preview": "3D référence/car_hatch_crimson.jpg",
+      "files": {
+        "blend": "3D référence/car_hatch_crimson.blend",
+        "glb": "3D référence/car_hatch_crimson.glb",
+        "preview": "3D référence/car_hatch_crimson.jpg",
+        "views": "3D référence/car_hatch_crimson_views.jpg"
+      },
+      "description": "Compact five-door hatchback: deep crimson paint, steep tailgate with roof spoiler, dark alloy wheels."
+    },
+    {
+      "id": "car_suv_navy",
+      "name": "Car Suv Navy",
+      "category": "02_vehicles",
+      "approved": "2026-12-30",
+      "location": "3D référence",
+      "preview": "3D référence/car_suv_navy.jpg",
+      "files": {
+        "blend": "3D référence/car_suv_navy.blend",
+        "glb": "3D référence/car_suv_navy.glb",
+        "preview": "3D référence/car_suv_navy.jpg",
+        "views": "3D référence/car_suv_navy_views.jpg"
+      },
+      "description": "Family SUV: navy blue paint, roof rails, dark wheel-arch cladding, larger wheels, tailgate spoiler."
+    },
+    {
+      "id": "car_van_cream",
+      "name": "Car Van Cream",
+      "category": "02_vehicles",
+      "approved": "2026-12-30",
+      "location": "3D référence",
+      "preview": "3D référence/car_van_cream.jpg",
+      "files": {
+        "blend": "3D référence/car_van_cream.blend",
+        "glb": "3D référence/car_van_cream.glb",
+        "preview": "3D référence/car_van_cream.jpg",
+        "views": "3D référence/car_van_cream_views.jpg"
+      },
+      "description": "Panel van: cream-white paint, glazed front doors, painted cargo sides, double rear doors with vertical tail lamps."
+    }
+  ]
+}

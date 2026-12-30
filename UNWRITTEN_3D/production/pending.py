@@ -1,18 +1,21 @@
 """UNWRITTEN 3D — pending-asset catalogue builder (objects awaiting approval).
 
 Builds reusable 3D objects one by one from the project builders (car, env),
-saves a clean source .blend and a .glb, renders a neutral studio preview
-JPG and, for key objects, a 4-view sheet source.  Nothing is written to the
-approved library: outputs go to `3D a valider/` and `3D a valider/_sources/`.
+saves a clean source .blend and a .glb in `production/build/<name>/` (working
+files, ignored by git), renders raw studio views and writes ONE preview JPEG
+per pending object into `../3D à valider/` (no per-object folder there).
+Nothing is written to `../3D référence/` (approved library) until the owner
+runs `python3 pipeline.py approve <name>`.
 
     ./bl45.sh -b --factory-startup -P pending.py -- all --probe     # build only, print stats
     ./bl45.sh -b --factory-startup -P pending.py -- all              # build + export + render
     ./bl45.sh -b --factory-startup -P pending.py -- car_sedan_sand tree_maple_autumn
     ./bl45.sh -b --factory-startup -P pending.py -- all --force      # redo existing outputs
     ./bl45.sh -b --factory-startup -P pending.py -- all --hero-only  # skip 4-view tiles
+    ./bl45.sh -b --factory-startup -P pending.py -- <name> --source-only  # .blend/.glb only (no render)
 
-Existing outputs are skipped (resumable).  The manifest is refreshed after each asset;
-run `python3 pipeline.py pending` afterwards to write the catalogue README and sheets.
+Existing outputs are skipped (resumable).  `production/pending.json` is refreshed after each
+asset; `python3 pipeline.py pending` then writes the JPEG preview and the README.
 """
 import bpy
 import os
@@ -30,9 +33,9 @@ import street_cars
 import car
 import env as E
 
-PEND = os.path.join(ROOT, '3D a valider')
-SRC = os.path.join(PEND, '_sources')
-MANIFEST = os.path.join(SRC, 'manifest.json')
+PEND = os.path.join(ROOT, '3D à valider')
+BUILD = os.path.join(HERE, 'build')
+MANIFEST = os.path.join(HERE, 'pending.json')
 TODAY = '2026-12-30'
 
 # order = catalogue order
@@ -392,11 +395,11 @@ def load_manifest():
     if os.path.exists(MANIFEST):
         with open(MANIFEST) as f:
             return json.load(f)
-    return dict(updated=TODAY, root='3D a valider', items={})
+    return dict(updated=TODAY, root='3D à valider', items={})
 
 
 def save_manifest(m):
-    os.makedirs(SRC, exist_ok=True)
+    os.makedirs(HERE, exist_ok=True)
     with open(MANIFEST, 'w') as f:
         json.dump(m, f, indent=2, ensure_ascii=False)
 
@@ -409,7 +412,7 @@ def rel(p):
 # main
 # ---------------------------------------------------------------------------------------
 
-def process(name, force=False, probe=False, hero_only=False):
+def process(name, force=False, probe=False, hero_only=False, source_only=False):
     c = CONFIG[name]
     t0 = time.time()
     scene, col, ob = build(name)
@@ -427,11 +430,11 @@ def process(name, force=False, probe=False, hero_only=False):
     if probe:
         return
 
-    adir = os.path.join(SRC, name)
+    adir = os.path.join(BUILD, name)
     os.makedirs(adir, exist_ok=True)
     blend_p = os.path.join(adir, name + '.blend')
     glb_p = os.path.join(adir, name + '.glb')
-    prev_p = os.path.join(PEND, name + '_preview.jpg')
+    prev_p = os.path.join(PEND, name + '.jpg')
     m = load_manifest()
     ent = m['items'].get(name, {})
     ent.update(dict(
@@ -453,6 +456,11 @@ def process(name, force=False, probe=False, hero_only=False):
                                   export_apply=True, export_yup=True)
         ob.select_set(False)
         log('[pending] saved', rel(blend_p), os.path.getsize(blend_p) // 1024, 'KB ;', rel(glb_p), os.path.getsize(glb_p) // 1024, 'KB')
+    if source_only:
+        m['items'][name] = ent
+        m['updated'] = TODAY
+        save_manifest(m)
+        return
 
     # ---- previews: raw RGBA renders, composited later by pipeline.py (pending)
     rawdir = os.path.join(adir, 'raw')
@@ -498,21 +506,22 @@ def main():
     force = '--force' in flags
     probe = '--probe' in flags
     hero_only = '--hero-only' in flags
+    source_only = '--source-only' in flags
     names = ORDER if (not args or args == ['all']) else []
     for a in args:
         if a != 'all':
             assert a in CONFIG, 'unknown asset ' + a
             names.append(a)
     # never rebuild or re-list an object that has been approved into the library
-    app = os.path.join(ROOT, '3D_REFERENCE_LIBRARY', 'approved.json')
+    app = os.path.join(ROOT, '3D référence', 'approved.json')
     if os.path.exists(app):
         with open(app) as f:
             done = set(a.get('id') for a in json.load(f).get('approved', []))
         names = [n for n in names if n not in done]
-    os.makedirs(SRC, exist_ok=True)
+    os.makedirs(BUILD, exist_ok=True)
     for n in names:
         t0 = time.time()
-        process(n, force=force, probe=probe, hero_only=hero_only)
+        process(n, force=force, probe=probe, hero_only=hero_only, source_only=source_only)
         log('[pending] %s done in %.1fs' % (n, time.time() - t0))
     log('[pending] ALL DONE')
 
