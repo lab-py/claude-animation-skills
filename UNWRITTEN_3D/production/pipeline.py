@@ -12,6 +12,7 @@ import os
 import sys
 import json
 import shutil
+import time
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -185,7 +186,7 @@ def approve(name):
                                approved=e.get('approved_on', m.get('updated', '')),
                                location=_rel(dst), preview=_rel(os.path.join(dst, name + '_preview.jpg')),
                                description=e.get('description', ''), files=files))
-    ap['updated'] = '2026-12-29'
+    ap['updated'] = time.strftime('%Y-%m-%d')
     with open(APPROVED, 'w') as f:
         json.dump(ap, f, indent=2, ensure_ascii=False)
     m['items'].pop(name)

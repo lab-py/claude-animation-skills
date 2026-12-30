@@ -198,6 +198,6 @@
     "reference_still": "MASCOT_IDENTITY/reference_still.jpg",
     "reference_short": "MASCOT_IDENTITY/reference_short_7s.mp4",
     "source_code": "MASCOT_IDENTITY/source/",
-    "canonical_source": "UNWRITTEN_3D/production/mascot.py"
+    "canonical_source": "production/mascot.py"
   }
 }

@@ -13,6 +13,9 @@ skills/stick-figure/engine/template/seg/
 skills/stick-figure/engine/template/stills/
 skills/stick-figure/engine/template/silent.mp4
 
+# Goldsboro film (stored in the GitHub release, not in git)
+goldsboro-1961.mp4
+
 # ---- UNWRITTEN 3D production ----
 # caches and Blender backups
 *.pyc

@@ -23,7 +23,7 @@ system `python3` + Pillow/numpy for the catalogue tools.
 | `bl45.sh` | Blender 4.5.3 launcher with local X11/GL libraries (`/tmp/xlibs`). Override with `BLENDER_BIN` / `BLENDER_XLIBS`. |
 | `run_pending.sh` | Resumable loop that builds every pending object. |
 | `assets/` | HDRI, PBR textures and fonts used by the scene builders. |
-| `unwritten_street.blend` | Saved complete street scene + mascot (Blender 4.5.3). |
+| `unwritten_street.blend` | Saved copy of the complete street scene + mascot (Blender 4.5.3), ready to open from this folder; `render.py blend` rebuilds it into `out/`. |
 
 `out/` holds temporary renders, logs and stats (ignored by git). The public reference
 deliverables are kept in `../MASCOT_IDENTITY/` (`reference_short_7s.mp4`, `reference_still.jpg`,
