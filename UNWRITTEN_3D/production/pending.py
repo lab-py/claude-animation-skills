@@ -412,7 +412,7 @@ def rel(p):
 # main
 # ---------------------------------------------------------------------------------------
 
-def process(name, force=False, probe=False, hero_only=False, source_only=False):
+def process(name, force=False, probe=False, hero_only=False, source_only=False, views_only=False):
     c = CONFIG[name]
     t0 = time.time()
     scene, col, ob = build(name)
@@ -466,7 +466,7 @@ def process(name, force=False, probe=False, hero_only=False, source_only=False):
     rawdir = os.path.join(adir, 'raw')
     os.makedirs(rawdir, exist_ok=True)
     raw_hero = os.path.join(rawdir, 'hero.png')
-    need_hero = force or not os.path.exists(raw_hero)
+    need_hero = (force or not os.path.exists(raw_hero)) and not views_only
     sheet_views = c['views'] if (c['views'] and not hero_only) else None
     need_tiles = []
     if sheet_views:
@@ -507,6 +507,7 @@ def main():
     probe = '--probe' in flags
     hero_only = '--hero-only' in flags
     source_only = '--source-only' in flags
+    views_only = '--views-only' in flags
     names = ORDER if (not args or args == ['all']) else []
     for a in args:
         if a != 'all':
@@ -517,11 +518,12 @@ def main():
     if os.path.exists(app):
         with open(app) as f:
             done = set(a.get('id') for a in json.load(f).get('approved', []))
-        names = [n for n in names if n not in done]
+        if '--allow-approved' not in flags:
+            names = [n for n in names if n not in done]
     os.makedirs(BUILD, exist_ok=True)
     for n in names:
         t0 = time.time()
-        process(n, force=force, probe=probe, hero_only=hero_only, source_only=source_only)
+        process(n, force=force, probe=probe, hero_only=hero_only, source_only=source_only, views_only=views_only)
         log('[pending] %s done in %.1fs' % (n, time.time() - t0))
     log('[pending] ALL DONE')
 

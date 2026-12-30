@@ -91,16 +91,17 @@
       },
       "tris": 14216,
       "materials": [
-        "m",
-        "m",
-        "m",
-        "m",
-        "m",
-        "m"
+        "ENV_BARK_plane",
+        "ENV_LEAFTREE_5F7E2A",
+        "ENV_LEAFTREE_7E9231",
+        "ENV_LEAFTREE_9E9C38",
+        "ENV_LEAFTREE_B08A2C",
+        "ENV_SOIL"
       ],
       "builder": "env.make_tree(height=10.2, crown=4.4, species='plane', seed=12, density=1.05, leaf_scale=1.03)",
       "notes": "Full-detail LOD (near camera). Joined mesh: trunk + branches + leaf cards, 5 materials. Base at z=0.",
-      "created": "2026-12-29"
+      "created": "2026-12-29",
+      "verts": 14074
     },
     {
       "id": "tree_maple_autumn",
@@ -123,16 +124,17 @@
       },
       "tris": 16688,
       "materials": [
-        "m",
-        "m",
-        "m",
-        "m",
-        "m",
-        "m"
+        "ENV_BARK_maple",
+        "ENV_LEAFTREE_B23A18",
+        "ENV_LEAFTREE_D2581C",
+        "ENV_LEAFTREE_E68626",
+        "ENV_LEAFTREE_EFB02E",
+        "ENV_SOIL"
       ],
       "builder": "env.make_tree(height=10.0, crown=4.2, species='maple', seed=26, density=1.05, leaf_scale=1.03)",
       "notes": "Full-detail LOD; maple palette (#D2581C, #E68626, #B23A18, #EFB02E).",
-      "created": "2026-12-29"
+      "created": "2026-12-29",
+      "verts": 16269
     },
     {
       "id": "tree_green_avenue",
@@ -154,16 +156,17 @@
       },
       "tris": 12772,
       "materials": [
-        "m",
-        "m",
-        "m",
-        "m",
-        "m",
-        "m"
+        "ENV_BARK_green",
+        "ENV_LEAFTREE_3F5C24",
+        "ENV_LEAFTREE_4E6E2A",
+        "ENV_LEAFTREE_64842C",
+        "ENV_LEAFTREE_86962E",
+        "ENV_SOIL"
       ],
       "builder": "env.make_tree(height=10.2, crown=4.4, species='green', seed=63, density=1.05, leaf_scale=1.03)",
       "notes": "Full-detail LOD; green palette (#4E6E2A, #64842C, #3F5C24, #86962E).",
-      "created": "2026-12-29"
+      "created": "2026-12-29",
+      "verts": 12269
     },
     {
       "id": "street_lamp_swan",
@@ -186,12 +189,13 @@
       },
       "tris": 1252,
       "materials": [
-        "m",
-        "m"
+        "ENV_BULB",
+        "ENV_IRON_GREEN"
       ],
       "builder": "env.swan_lamp(side=+1, lit=True) after env.env_mats()",
       "notes": "Height 8.4 m; the neck reaches 1.55 m over the road; globe uses ENV_BULB emissive material (9 W).",
-      "created": "2026-12-29"
+      "created": "2026-12-29",
+      "verts": 680
     },
     {
       "id": "bench_park",
@@ -213,12 +217,13 @@
       },
       "tris": 60,
       "materials": [
-        "m",
-        "m"
+        "ENV_BENCHWOOD",
+        "ENV_IRON"
       ],
       "builder": "env.make_street_furniture() -> BENCH_S0_*, BENCH_L0_*",
       "notes": "1.40 m wide, seat height 0.47 m. Three wood slats + two flat iron leg plates.",
-      "created": "2026-12-29"
+      "created": "2026-12-29",
+      "verts": 40
     },
     {
       "id": "litter_bin",
@@ -240,12 +245,13 @@
       },
       "tris": 300,
       "materials": [
-        "m",
-        "m"
+        "ENV_IRON",
+        "ENV_IRON_GREEN"
       ],
       "builder": "env.make_street_furniture() -> BIN_0, BIN_R_0",
       "notes": "0.86 m tall, 0.54 m top diameter.",
-      "created": "2026-12-29"
+      "created": "2026-12-29",
+      "verts": 152
     },
     {
       "id": "bollard_kerb",
@@ -267,11 +273,12 @@
       },
       "tris": 256,
       "materials": [
-        "m"
+        "ENV_IRON_GREEN"
       ],
       "builder": "env.make_street_furniture() -> BOLLARD_1_122, BOLLARD_T_1_122, BOLLARD_R_1_122",
       "notes": "0.88 m tall, 0.15 m diameter.",
-      "created": "2026-12-29"
+      "created": "2026-12-29",
+      "verts": 134
     },
     {
       "id": "morris_column",
@@ -293,11 +300,12 @@
       },
       "tris": 720,
       "materials": [
-        "m"
+        "ENV_IRON_GREEN"
       ],
       "builder": "env.make_street_furniture() -> COLUMN_K, COLUMN_BASE, COLUMN_DOME, COLUMN_FINIAL",
       "notes": "3.80 m tall, 1.56 m diameter; plain green surface (poster strips can be added per episode).",
-      "created": "2026-12-29"
+      "created": "2026-12-29",
+      "verts": 381
     },
     {
       "id": "cafe_table_stools",
@@ -320,13 +328,14 @@
       },
       "tris": 540,
       "materials": [
-        "m",
-        "m",
-        "m"
+        "ENV_CAFE_STOOL",
+        "ENV_CAFE_TOP",
+        "ENV_IRON_GREEN"
       ],
       "builder": "env.make_street_furniture() -> CAFE_T0_*, CAFE_ST0_*",
       "notes": "Table top 0.66 m, height 0.75 m; stools 0.48 m high; table + two stools in one mesh.",
-      "created": "2026-12-29"
+      "created": "2026-12-29",
+      "verts": 288
     },
     {
       "id": "cafe_planter_box",
@@ -348,12 +357,13 @@
       },
       "tris": 756,
       "materials": [
-        "m",
-        "m"
+        "ENV_PLANTER",
+        "ENV_SHRUB"
       ],
       "builder": "env.make_street_furniture() -> TERRACE_PLANTER_0, TERRACE_SHRUB_0, TERRACE_SHRUB_0_B",
       "notes": "Box 0.64 x 0.64 x 0.56 m, shrub balls to 0.88 m.",
-      "created": "2026-12-29"
+      "created": "2026-12-29",
+      "verts": 384
     },
     {
       "id": "traffic_light",
@@ -375,14 +385,15 @@
       },
       "tris": 648,
       "materials": [
-        "m",
-        "m",
-        "m",
-        "m"
+        "ENV_IRON",
+        "ENV_TL_0",
+        "ENV_TL_1",
+        "ENV_TL_2"
       ],
       "builder": "env.make_street_furniture() -> TL_POLE_-1, TL_BOX_-1, TL_L-1_0..2",
       "notes": "3.8 m tall; lenses are separate materials (ENV_TL_0..2) for switching colours per episode.",
-      "created": "2026-12-29"
+      "created": "2026-12-29",
+      "verts": 334
     },
     {
       "id": "car_sedan_sand",

@@ -57,9 +57,6 @@ CATEGORIES = [
     ('12_scenario_special_objects', 'Objets spécifiques au scénario'),
 ]
 
-VIEW_LABELS = {'front': 'FACE', 'side': 'CÔTÉ', 'back': 'DOS', '34': '3/4'}
-
-
 def font(path, size):
     return ImageFont.truetype(path, size)
 
@@ -166,9 +163,16 @@ def approve(name):
     if not all(os.path.exists(p) for p in srcs):
         # working files were cleaned: rebuild the sources from code (fast, no render)
         print('sources missing in production/build -> rebuilding sources of', name)
-        subprocess.run(['bash', os.path.join(HERE, 'bl45.sh'), '-b', '--factory-startup',
-                        '-P', os.path.join(HERE, 'pending.py'), '--', name, '--source-only'],
-                       check=True, cwd=HERE)
+        try:
+            subprocess.run(['bash', os.path.join(HERE, 'bl45.sh'), '-b', '--factory-startup',
+                            '-P', os.path.join(HERE, 'pending.py'), '--', name, '--source-only'],
+                           check=True, cwd=HERE)
+        except (OSError, subprocess.CalledProcessError) as exc:
+            raise SystemExit('cannot rebuild the sources of %s automatically (%s). '
+                             'Check Blender (BLENDER_BIN / BLENDER_XLIBS) and re-run pending.py -- %s --source-only.'
+                             % (name, exc, name))
+        if not all(os.path.exists(p) for p in srcs):
+            raise SystemExit('rebuild of %s finished without .blend/.glb in production/build/%s' % (name, name))
     prev = os.path.join(PEND, name + '.jpg')
     if not os.path.exists(prev):
         raw_hero = os.path.join(bdir, 'raw', 'hero.png')
@@ -212,8 +216,6 @@ def approve(name):
     m['items'].pop(name)
     m['updated'] = time.strftime('%Y-%m-%d')
     save_manifest(m)
-    if os.path.exists(prev):
-        os.remove(prev)
     shutil.rmtree(bdir, ignore_errors=True)
     library()
     pending()
