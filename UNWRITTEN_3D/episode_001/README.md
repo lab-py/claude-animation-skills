@@ -60,8 +60,8 @@ no jump at the turnaround), interpolated 24 → 60 fps with ffmpeg `minterpolate
 |---|---|---|---|
 | `anim_traffic` | 40 (1.63 s) | 3.183 s, 191 frames | Dolly-in + zoom 35 → 40 mm on the green light (`f/2.9 → 2.4`); wind Displace modifier on 4 street trees (height-weighted vertex group, noise field slid by an animated empty) so branches and leaf cards sway; 16 real 3D autumn leaves keyframed (position + tumbling); green lens emission and point glow pulse (`6.5 → 8.5`, `8.5 → 13 W`). |
 | `anim_dusk` | 36 (1.46 s) | 2.850 s, 171 frames | Forward dolly 2.8 m + slight rise down the centre line, lens 26 → 27.5 mm, `f/4.2 → 3.6`; wind in 5 trees; 8 paper sheets skimming the asphalt + 8 leaves in the air, all keyframed. |
-| `anim_overgrown` | 36 (1.46 s) | 2.850 s, 171 frames | Dolly 1.7 m through the growth, lens 30 → 32.5 mm, `f/3.4 → 3.0`; wind Displace modifier on the 4 merged grass meshes (weight rises with height, bases stay planted) and on 2 tree crowns; 13 keyframed drifting leaves. |
-| `anim_rooftop_wide` | 48 (1.96 s) | 3.850 s, 231 frames | 5.9 m crane-in from the wide skyline to Ethan at the parapet, lens 27 → 32.5 mm, `f/5.6 → 4.8`; Ethan's rig keyed (breathing, chest lift, head raises toward the sun); sun energy 5.2 → 6.3 and dawn sky strength 1.0 → 1.12 swell; 6 birds soar on slow arcs with flapping wings in front of the sun. |
+| `anim_overgrown` | 36 (1.46 s) | 2.850 s, 171 frames | Dolly ≈1.6 m through the growth, lens 30 → 32.5 mm, `f/3.4 → 3.0`; wind Displace modifier on the 4 merged grass meshes (weight rises with height, bases stay planted) and on 2 tree crowns; 13 keyframed drifting leaves. |
+| `anim_rooftop_wide` | 48 (1.96 s) | 3.850 s, 231 frames | ≈5.7 m crane-in from the wide skyline to Ethan at the parapet, lens 27 → 32.5 mm, `f/5.6 → 4.8`; Ethan's rig keyed (breathing, chest lift, head raises toward the sun); sun energy 5.2 → 6.3 and dawn sky strength 1.0 → 1.12 swell; 6 birds soar on slow arcs with flapping wings in front of the sun. |
 
 Render times (4 CPU cores): rooftop 578 s, dusk 1 069 s, overgrown 1 340 s, traffic 1 852 s —
 4 839 s ≈ 81 min for 160 native 1080×1920 frames. The boomerang clips live in
