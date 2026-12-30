@@ -29,7 +29,7 @@ belongs to other projects and is not part of UNWRITTEN.
 | 3D référence | **16 approved assets**: THE GUIDE (stored in `MASCOT_IDENTITY/`) + the 3 trees, swan-neck street lamp, park bench, litter bin, kerb bollard, Morris column, café table set, terrace planter, traffic light + the 4 parked cars (`car_sedan_sand`, `car_hatch_crimson`, `car_suv_navy`, `car_van_cream`). |
 | 3D à valider | **Empty** — no object waits for validation. The 4 cars were approved on 2026-12-30: their JPEGs left `3D à valider/` and their models are in `3D référence/`. |
 | Street scene | `production/unwritten_street.blend`; rebuilt from code by `production/render.py`. |
-| Episode 001 | **Master produced 2026-12-30**: `episode_001/unwritten_ep001_loop.mp4` — 82.0 s, 1080×1920, 30 fps, H.264 + AAC, −19.7 LUFS, 74.3 MB. Ethan Carter + THE GUIDE, seamless loop, no end card, no episode number, no credits. Loop evidence and timeline in `episode_001/README.md`. |
+| Episode 001 | **Master produced 2026-12-30, 3D animation pass (rev 13)**: `episode_001/unwritten_ep001_loop.mp4` — 82.0 s, 1080×1920, 30 fps, H.264 + AAC, −19.7 LUFS, 75.9 MB (7.27 Mbps video). Ethan Carter + THE GUIDE, seamless loop, no end card, no episode number, no credits. **All pictures are rendered 3D shots**: the four former 2.5D stills (55.15 s, 67 % of the timeline) were replaced by native 1080×1920 Cycles animated shots (`anim_traffic`, `anim_dusk`, `anim_overgrown`, `anim_rooftop_wide`). Loop evidence and timeline in `episode_001/README.md`; contact sheet updated. |
 
 ## Quick start
 

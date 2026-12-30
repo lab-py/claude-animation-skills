@@ -6,9 +6,12 @@ Builds every 3D shot of Episode 001 on top of the approved street scene
     ./bl45.sh -b --factory-startup -P episode001.py -- list
     ./bl45.sh -b --factory-startup -P episode001.py -- still <clip> <frame> [rx ry spp tag]
     ./bl45.sh -b --factory-startup -P episode001.py -- clip <clip> [f0 f1]
+    ./bl45.sh -b --factory-startup -P episode001.py -- anim <name> [f0 f1]
+    ./bl45.sh -b --factory-startup -P episode001.py -- anim_test <name> <f0> <f1> [rx ry spp tag]
 
-Clips: guide_loop, ethan_door, guide_present, phone_call, dog_hope, rooftop,
-       still_traffic, still_dusk, still_overgrown, still_rooftop_wide
+Legacy clips: guide_loop, ethan_door, guide_present, phone_call, dog_hope, rooftop
+Legacy stills: still_traffic, still_dusk, still_overgrown, still_rooftop_wide
+Animated 3D shots (1080x1920): anim_traffic, anim_dusk, anim_overgrown, anim_rooftop_wide
 Frames go to out/ep001/<clip>/f_####.jpg (resumable).
 """
 import bpy
@@ -1577,6 +1580,341 @@ CLIPS = {'guide_loop': clip_guide_loop, 'ethan_door': clip_ethan_door, 'guide_pr
 STILLS = {'still_traffic': build_still_traffic, 'still_dusk': build_still_dusk,
           'still_overgrown': build_still_overgrown, 'still_rooftop_wide': build_still_rooftop_wide}
 
+# --------------------------------------------------------------------------------------
+# ANIMATED 3D SHOTS (1080 x 1920, Cycles) replacing the four 2.5D stills
+# Rendered at native 1080x1920; Cycles 4 spp + OIDN, adaptive sampling, 2 bounces.
+# Each shot is rendered as a short 24 fps move (N frames); the editor receives a
+# 60 fps boomerang version (forward + reverse, then motion interpolation).
+# --------------------------------------------------------------------------------------
+ANIM_RX, ANIM_RY = 1080, 1920
+ANIM_SPP = 4
+ANIM_N = {'anim_traffic': 40, 'anim_dusk': 36, 'anim_overgrown': 36, 'anim_rooftop_wide': 48}
+
+
+def ep_render_anim(scene, rx=ANIM_RX, ry=ANIM_RY, spp=ANIM_SPP, exposure=0.10, mist=0.10):
+    ep_render(scene, rx, ry, spp, jpg=True, exposure=exposure, mist=mist)
+    c = scene.cycles
+    c.adaptive_threshold = 0.30
+    c.adaptive_min_samples = 1
+    c.max_bounces = 2
+    c.diffuse_bounces = 1
+    c.glossy_bounces = 1
+    c.transmission_bounces = 1
+    c.transparent_max_bounces = 4
+    c.samples = spp
+
+
+def add_wind(scene, col, names, nframes, strength=0.06, scale=2.0, floor=2.0, span=8.0,
+             speed=0.55, name='EP_WIND'):
+    """Real 3D wind: a Displace modifier whose noise field is slid by an animated empty.
+    The vertex group is weighted by height so bases stay planted and crowns / blades sway."""
+    tex = bpy.data.textures.new(name + '_TEX', 'CLOUDS')
+    tex.noise_scale = scale
+    tex.noise_depth = 2
+    emp = new_empty(name + '_FIELD', col, loc=(0.0, 0.0, 0.0), size=0.4)
+    for f in range(1, nframes + 1):
+        t = (f - 1) / 24.0
+        ph = 2 * pi * speed * t
+        emp.location = (1.35 * sin(ph), 0.95 * cos(ph * 0.83 + 0.5), 0.55 * sin(ph * 1.31 + 1.0))
+        emp.keyframe_insert('location', frame=f)
+    M._linearize(emp)
+    for nm in names:
+        ob = bpy.data.objects.get(nm)
+        if ob is None or ob.type != 'MESH' or 'WIND' in ob.vertex_groups:
+            continue
+        vg = ob.vertex_groups.new(name='WIND')
+        buckets = {}
+        for v in ob.data.vertices:
+            w = clamp((v.co.z - floor) / span)
+            if w > 0.002:
+                w = w * w * (3.0 - 2.0 * w)
+                k = int(round(w * 32.0))
+                if k > 0:
+                    buckets.setdefault(k, []).append(v.index)
+        for k, idx in buckets.items():
+            vg.add(idx, k / 32.0, 'REPLACE')
+        md = ob.modifiers.new(name, 'DISPLACE')
+        md.texture = tex
+        md.texture_coords = 'OBJECT'
+        md.texture_coords_object = emp
+        md.direction = 'X'
+        md.strength = strength
+        md.mid_level = 0.5
+        md.vertex_group = 'WIND'
+
+
+def add_drift(col, nframes, kind='leaf', count=14, region=(3.6, 8.6, 11.0, 19.5, 0.6, 4.0),
+              seed=11, name='EP_DRIFT', size=1.0):
+    """Animated 3D leaves / paper sheets fluttering in the wind (real geometry, no billboards)."""
+    rng = RNG(seed)
+    if kind == 'leaf':
+        hm = [simple('EP_LF_A', base='#D9661F', rough=0.6, spec=0.3),
+              simple('EP_LF_B', base='#E7A02E', rough=0.6, spec=0.3),
+              simple('EP_LF_C', base='#9C4A1C', rough=0.65, spec=0.28),
+              simple('EP_LF_D', base='#D8B548', rough=0.6, spec=0.3)]
+    else:
+        hm = [simple('EP_PAPER_A', base='#B4AC9A', rough=0.85, spec=0.2),
+              simple('EP_PAPER_B', base='#8F887A', rough=0.86, spec=0.18),
+              simple('EP_PAPER_C', base='#A79D88', rough=0.85, spec=0.2)]
+    x0, x1, y0, y1, z0, z1 = region
+    for i in range(count):
+        cx = rng.u(x0, x1)
+        cy = rng.u(y0, y1)
+        cz = rng.u(z0, z1)
+        if kind == 'leaf':
+            s = rng.u(0.055, 0.105) * size
+            pts = [(-s, 0, 0.0), (0, -0.48 * s, 0.10 * s), (s, 0, 0.02 * s), (0, 0.48 * s, 0.16 * s)]
+            ax, ay, az = rng.u(0.12, 0.45) * size, rng.u(0.10, 0.36) * size, rng.u(0.10, 0.32) * size
+        else:
+            s = rng.u(0.085, 0.145) * size
+            pts = [(-s, -0.75 * s, 0.02 * s), (s, -0.75 * s, -0.02 * s), (s, 0.75 * s, 0.03 * s), (-s, 0.75 * s, -0.01 * s)]
+            ax, ay, az = rng.u(0.7, 1.7), rng.u(0.5, 1.3), rng.u(0.015, 0.06)
+            cz = min(cz, z0 + 0.10)
+        ob = quad('%s_%02d' % (name, i), pts, col, rng.pick(hm))
+        p = [rng.u(0, 2 * pi) for _ in range(3)]
+        w = [rng.u(0.9, 1.9), rng.u(0.7, 1.6), rng.u(0.8, 2.2)]
+        r0 = [rng.u(0, 2 * pi) for _ in range(3)]
+        spin = [rng.u(0.5, 1.5), rng.u(0.4, 1.2), rng.u(0.3, 1.0)]
+        for f in range(1, nframes + 1):
+            t = (f - 1) / 24.0
+            ob.location = (cx + ax * sin(w[0] * t + p[0]), cy + ay * sin(w[1] * t + p[1]),
+                           cz + az * sin(w[2] * t + p[2]))
+            ob.rotation_euler = (r0[0] + spin[0] * t, r0[1] + spin[1] * t, r0[2] + spin[2] * t)
+            ob.keyframe_insert('location', frame=f)
+            ob.keyframe_insert('rotation_euler', frame=f)
+        M._linearize(ob)
+
+
+def add_birds(col, nframes, count=6, seed=5, name='EP_BIRD'):
+    """Distant birds soaring in front of the sunrise (flapping wings, slow arcs)."""
+    rng = RNG(seed)
+    mb = simple('EP_BIRD_MAT', base='#0B0E17', rough=0.9, spec=0.1)
+    T = (nframes - 1) / 24.0
+    for i in range(count):
+        root = new_empty('%s_%d' % (name, i), col, loc=(0.0, -70.0, 26.0), size=0.6)
+        for sx, tag in ((1, 'R'), (-1, 'L')):
+            w = quad('%s_%d_W%s' % (name, i, tag),
+                     [(0.0, 0.05, 0.0), (sx * 1.25, 0.45, 0.06), (sx * 1.55, -0.05, 0.0), (sx * 0.25, -0.30, 0.02)],
+                     col, mb, parent=root)
+        cx = rng.u(-26.0, 16.0)
+        cy = rng.u(-96.0, -58.0)
+        cz = rng.u(20.0, 34.0)
+        rx_ = rng.u(10.0, 22.0)
+        ry_ = rng.u(4.0, 9.0)
+        rz_ = rng.u(1.2, 2.5)
+        a0 = rng.u(0, 2 * pi)
+        amp = rng.u(0.35, 0.65) * rng.choice((-1, 1))
+        sc_ = rng.u(0.62, 0.95)
+        fl_ph = rng.u(0, 2 * pi)
+        for f in range(1, nframes + 1):
+            t = (f - 1) / 24.0
+            a = a0 + amp * (0.5 - 0.5 * cos(2 * pi * t / T))   # zero speed at both ends
+            root.location = (cx + rx_ * cos(a), cy + ry_ * sin(a), cz + rz_ * sin(2 * a + 0.4))
+            root.rotation_euler = (0.0, 0.0, -0.25 * sin(a))
+            root.scale = (sc_, sc_, sc_)
+            root.keyframe_insert('location', frame=f)
+            root.keyframe_insert('rotation_euler', frame=f)
+            root.keyframe_insert('scale', frame=f)
+            flap = 0.5 - 0.5 * cos(2 * pi * 1.6 * t + fl_ph)
+            for sx, tag in ((1, 'R'), (-1, 'L')):
+                w = bpy.data.objects['%s_%d_W%s' % (name, i, tag)]
+                w.rotation_euler = (0.0, radians(sx * (-10.0 - 24.0 * flap)), 0.0)
+                w.keyframe_insert('rotation_euler', frame=f)
+        for o in [root] + [bpy.data.objects['%s_%d_W%s' % (name, i, tag)] for tag in ('R', 'L')]:
+            M._linearize(o)
+
+
+def build_anim_traffic(sc, rx=ANIM_RX, ry=ANIM_RY, spp=ANIM_SPP):
+    """Empty avenue, green traffic light, autumn leaves in the wind; slow dolly-in on the light."""
+    NF = ANIM_N['anim_traffic']
+    T = (NF - 1) / 24.0
+    col = new_col('EP_ATRAFFIC')
+    mats = ep_mats()
+    green = build_traffic_light(col, mats, 7.62, 17.30, 0.0)
+    gd = bpy.data.lights.new('EP_TL_GLOW', 'POINT')
+    gd.energy = 9.0
+    gd.color = srgb('#35E070')
+    gd.shadow_soft_size = 0.10
+    go = bpy.data.objects.new('EP_TL_GLOW', gd)
+    col.objects.link(go)
+    go.location = (7.62, 16.95, 2.95)
+    add_wind(sc, col, ['TREE_00_maple', 'TREE_01_green', 'TREE_02_plane', 'TREE_03_maple'], NF,
+             strength=0.085, scale=2.2, floor=2.4, span=7.5, speed=0.62, name='EP_WIND_TRAF')
+    add_drift(col, NF, kind='leaf', count=16, region=(3.9, 8.8, 12.4, 19.6, 1.5, 4.6), seed=21,
+              size=1.1, name='EP_LF_TRAF')
+    bs = green.node_tree.nodes.get('Principled BSDF')
+    for f in range(1, NF + 1):
+        t = (f - 1) / 24.0
+        pl = 0.5 - 0.5 * cos(2 * pi * t / 1.6)
+        gd.energy = 8.5 + 4.5 * pl
+        gd.keyframe_insert('energy', frame=f)
+        if bs:
+            bs.inputs['Emission Strength'].default_value = 6.5 + 2.0 * pl
+            bs.inputs['Emission Strength'].keyframe_insert('default_value', frame=f)
+    for idb in (gd, green.node_tree):
+        M._linearize(idb)
+    cam, tgt, foc = make_cam(sc, col, lens=36.0, fstop=2.6)
+
+    def cam_fn(t):
+        u = smooth(clamp(t / T))
+        return (lerp(4.05, 4.62, u), lerp(10.45, 12.35, u), lerp(1.20, 1.40, u))
+
+    def aim_fn(t):
+        u = smooth(clamp(t / T))
+        return (lerp(7.40, 7.58, u), 17.30, lerp(3.12, 2.96, u))
+
+    key_cam(cam, tgt, foc, NF, cam_fn, aim_fn,
+            lambda t: (7.62, lerp(17.5, 17.2, smooth(clamp(t / T))), 2.95),
+            fstop_fn=lambda t: lerp(2.9, 2.4, smooth(clamp(t / T))),
+            lens_fn=lambda t: lerp(35.0, 40.0, smooth(clamp(t / T))))
+    sc.frame_start = 1
+    sc.frame_end = NF
+    ep_render_anim(sc, rx, ry, spp, exposure=0.34)
+    return sc, NF, rx, ry, spp, 'jpg'
+
+
+def build_anim_dusk(sc, rx=ANIM_RX, ry=ANIM_RY, spp=ANIM_SPP):
+    """Dusk avenue seen from the centre line: slow forward dolly, wind in the trees, papers tumbling."""
+    NF = ANIM_N['anim_dusk']
+    T = (NF - 1) / 24.0
+    _swap_world_hdri(sc, 'gold.hdr', rotz=-28, strength=0.50, tint=(1.10, 0.66, 0.50), sat=1.35, bc=0.05)
+    sun = bpy.data.objects.get('SUN')
+    if sun is not None:
+        sun.data.energy = 2.2
+        sun.data.color = srgb('#FF7A42')
+        sun.rotation_euler = (radians(85.0), 0.0, radians(-140.0))
+    col = new_col('EP_ADUSK')
+    add_wind(sc, col, ['TREE_00_maple', 'TREE_01_green', 'TREE_02_plane', 'TREE_03_maple', 'TREE_04_maple'], NF,
+             strength=0.080, scale=2.4, floor=2.4, span=7.5, speed=0.55, name='EP_WIND_DUSK')
+    add_drift(col, NF, kind='paper', count=8, region=(-3.4, 3.4, 9.0, 24.0, 0.02, 0.14), seed=33,
+              size=1.0, name='EP_PAPER_DUSK')
+    add_drift(col, NF, kind='leaf', count=8, region=(-4.2, 4.2, 9.5, 21.0, 0.5, 2.4), seed=35,
+              size=1.0, name='EP_LF_DUSK')
+    cam, tgt, foc = make_cam(sc, col, lens=26.0, fstop=4.0)
+
+    def cam_fn(t):
+        u = smooth(clamp(t / T))
+        return (lerp(0.25, 0.50, u), lerp(5.40, 8.20, u), lerp(1.48, 1.82, u))
+
+    def aim_fn(t):
+        u = smooth(clamp(t / T))
+        return (lerp(0.10, 0.0, u), 30.0, lerp(3.20, 3.55, u))
+
+    key_cam(cam, tgt, foc, NF, cam_fn, aim_fn, lambda t: (0.0, 14.0, 1.5),
+            fstop_fn=lambda t: lerp(4.2, 3.6, smooth(clamp(t / T))),
+            lens_fn=lambda t: lerp(26.0, 27.5, smooth(clamp(t / T))))
+    sc.frame_start = 1
+    sc.frame_end = NF
+    ep_render_anim(sc, rx, ry, spp, exposure=0.28)
+    return sc, NF, rx, ry, spp, 'jpg'
+
+
+def build_anim_overgrown(sc, rx=ANIM_RX, ry=ANIM_RY, spp=ANIM_SPP):
+    """Reclaimed street: real wind in the grass and tree crowns, drifting leaves, slow dolly through the growth."""
+    NF = ANIM_N['anim_overgrown']
+    T = (NF - 1) / 24.0
+    _swap_world_hdri(sc, 'rain.hdr', rotz=-40, strength=1.10, tint=(0.95, 1.0, 1.04), sat=1.12)
+    sun = bpy.data.objects.get('SUN')
+    if sun is not None:
+        sun.data.energy = 3.2
+        sun.data.color = srgb('#FFE6D2')
+        sun.rotation_euler = (radians(58.0), 0.0, radians(-112.0))
+    mats = ep_mats()
+    add_overgrowth(sc, mats)
+    col = new_col('EP_AOVER')
+    add_wind(sc, col, ['EP_GRASS_0', 'EP_GRASS_1', 'EP_GRASS_2', 'EP_GRASS_3'], NF,
+             strength=0.13, scale=0.9, floor=0.02, span=0.80, speed=0.80, name='EP_WIND_GRASS')
+    add_wind(sc, col, ['TREE_01_green', 'TREE_03_maple'], NF,
+             strength=0.085, scale=2.2, floor=2.4, span=7.5, speed=0.62, name='EP_WIND_OVT')
+    add_drift(col, NF, kind='leaf', count=13, region=(3.6, 8.2, 11.9, 16.6, 0.30, 2.30), seed=41,
+              size=1.0, name='EP_LF_OVER')
+    cam, tgt, foc = make_cam(sc, col, lens=30.0, fstop=3.2)
+
+    def cam_fn(t):
+        u = smooth(clamp(t / T))
+        return (lerp(2.35, 3.10, u), lerp(8.95, 10.35, u), lerp(1.22, 1.02, u))
+
+    def aim_fn(t):
+        u = smooth(clamp(t / T))
+        return (lerp(7.45, 7.10, u), lerp(15.90, 16.50, u), lerp(1.34, 1.15, u))
+
+    key_cam(cam, tgt, foc, NF, cam_fn, aim_fn,
+            lambda t: (lerp(6.6, 6.8, smooth(clamp(t / T))), lerp(14.6, 15.2, smooth(clamp(t / T))), 1.1),
+            fstop_fn=lambda t: lerp(3.4, 3.0, smooth(clamp(t / T))),
+            lens_fn=lambda t: lerp(30.0, 32.5, smooth(clamp(t / T))))
+    sc.frame_start = 1
+    sc.frame_end = NF
+    ep_render_anim(sc, rx, ry, spp, exposure=0.40)
+    return sc, NF, rx, ry, spp, 'jpg'
+
+
+def rooftop_wide_pose(t, T=2.0):
+    u = smooth(clamp(t / T))
+    P = {'root': (0.0, 0.55, 0.0), 'yaw': 0.0,
+         'hips_loc': (0, 0, 0.98 + 0.005 * sin(2 * pi * 0.5 * t + 0.4))}
+    P['chest'] = (lerp(5.0, 1.0, u) + 0.9 * sin(2 * pi * 0.5 * t), 0, 0)
+    P['head'] = (lerp(16.0, 2.0, u), 0.0, lerp(3.0, -4.0, u))
+    P['sh_R'] = (-34.0, -6.0, 4.0)
+    P['el_R'] = (-88.0, 0.0, 0.0)
+    P['wr_R'] = (0.0, 0.0, 0.0)
+    P['sh_L'] = (2.0, 5.0, 0.0)
+    P['el_L'] = (-16.0, 0.0, 0.0)
+    P['brow'] = lerp(0.20, 0.45, u)
+    return P
+
+
+def build_anim_rooftop_wide(sc, rx=ANIM_RX, ry=ANIM_RY, spp=ANIM_SPP):
+    """Sunrise wide shot: camera cranes in on Ethan at the parapet while the sun swells and birds cross the sky."""
+    NF = ANIM_N['anim_rooftop_wide']
+    T = (NF - 1) / 24.0
+    mats = ep_mats()
+    roof = build_rooftop(sc, mats)
+    col, col_l = roof['col'], roof['lights']
+    eth = build_ethan(col, loc=(0.0, 0.55, 0.0), yaw=0.0)
+    key_ethan(eth, lambda t: rooftop_wide_pose(t, T), NF)
+    ph = build_phone(col, None, mats, mode='photo', photo_path=PHOTO_PATH)
+    ph['root'].location = ROOF_PHONE_POS
+    ph['root'].rotation_euler = (radians(-36.0), 0.0, radians(180.0))
+    sun = rooftop_lights(col_l, eth['chest'])
+    # sun swells gently during the push-in (frames 1..NF; the boomerang returns to 5.2)
+    for f in range(1, NF + 1):
+        t = (f - 1) / 24.0
+        u = 0.5 - 0.5 * cos(2 * pi * t / T)
+        sun.data.energy = 5.2 + 1.1 * u
+        sun.data.keyframe_insert('energy', frame=f)
+    M._linearize(sun.data)
+    if sc.world is not None and sc.world.node_tree is not None:
+        for nd in sc.world.node_tree.nodes:
+            if nd.bl_idname == 'ShaderNodeBackground':
+                for f in range(1, NF + 1):
+                    t = (f - 1) / 24.0
+                    u = 0.5 - 0.5 * cos(2 * pi * t / T)
+                    nd.inputs['Strength'].default_value = 1.0 + 0.12 * u
+                    nd.inputs['Strength'].keyframe_insert('default_value', frame=f)
+                M._linearize(sc.world.node_tree)
+    add_birds(col_l, NF, count=6, seed=5, name='EP_BIRD')
+    cam, tgt, foc = make_cam(sc, col_l, lens=28.0, fstop=5.6)
+
+    def cam_fn(t):
+        u = smooth(clamp(t / T))
+        return (lerp(3.80, 1.80, u), lerp(18.60, 13.40, u), lerp(6.40, 5.30, u))
+
+    def aim_fn(t):
+        u = smooth(clamp(t / T))
+        return (lerp(0.0, -0.4, u), lerp(-30.0, -24.0, u), lerp(8.2, 6.0, u))
+
+    key_cam(cam, tgt, foc, NF, cam_fn, aim_fn, lambda t: (0.0, 0.55, 1.55),
+            fstop_fn=lambda t: lerp(5.6, 4.8, smooth(clamp(t / T))),
+            lens_fn=lambda t: lerp(27.0, 32.5, smooth(clamp(t / T))))
+    sc.frame_start = 1
+    sc.frame_end = NF
+    ep_render_anim(sc, rx, ry, spp, exposure=0.08, mist=0.0)
+    return sc, NF, rx, ry, spp, 'jpg'
+
+
+ANIMS = {'anim_traffic': build_anim_traffic, 'anim_dusk': build_anim_dusk,
+         'anim_overgrown': build_anim_overgrown, 'anim_rooftop_wide': build_anim_rooftop_wide}
+
 
 def main():
     argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
@@ -1584,6 +1922,7 @@ def main():
     if mode == 'list':
         print('CLIPS', sorted(CLIPS))
         print('STILLS', sorted(STILLS))
+        print('ANIMS', sorted(ANIMS))
         return
     if mode == 'still':
         name = argv[1]
@@ -1627,6 +1966,32 @@ def main():
         t = time.time()
         bpy.ops.render.render(write_still=True)
         log('still_final %s done in %.1f s -> %s' % (name, time.time() - t, sc.render.filepath))
+    elif mode == 'anim':
+        name = argv[1]
+        f0 = int(argv[2]) if len(argv) > 2 else 1
+        f1 = int(argv[3]) if len(argv) > 3 else None
+        sc = open_base()
+        sc, nframes, rx, ry, spp, ext = ANIMS[name](sc)
+        if f1 is None or f1 > nframes:
+            f1 = nframes
+        render_frames(sc, ep_out(name), f0, f1)
+        log('ANIM_DONE', name, rx, ry, spp)
+    elif mode == 'anim_test':
+        name = argv[1]
+        f0 = int(argv[2]) if len(argv) > 2 else 1
+        f1 = int(argv[3]) if len(argv) > 3 else f0
+        rx = int(argv[4]) if len(argv) > 4 else 360
+        ry = int(argv[5]) if len(argv) > 5 else 640
+        spp = int(argv[6]) if len(argv) > 6 else 2
+        tag = argv[7] if len(argv) > 7 else 'test'
+        sc = open_base()
+        sc, nframes, rx, ry, spp, ext = ANIMS[name](sc, rx, ry, spp)
+        for f in range(f0, min(f1, nframes) + 1):
+            sc.frame_set(f)
+            sc.render.filepath = C.outpath('dbg', 'anim_%s_%s_f%03d.jpg' % (name, tag, f))
+            t = time.time()
+            bpy.ops.render.render(write_still=True)
+            log('anim_test %s f%d done in %.1f s' % (name, f, time.time() - t))
     else:
         log('unknown mode', mode)
 
