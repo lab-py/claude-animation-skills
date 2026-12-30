@@ -69,6 +69,174 @@
         "readme": "MASCOT_IDENTITY/README.md",
         "code": "MASCOT_IDENTITY/source/v4_mascot.py"
       }
+    },
+    {
+      "id": "tree_plane_street_v1",
+      "name": "Tree Plane Street V1",
+      "category": "06_trees_vegetation",
+      "approved": "2026-12-29",
+      "location": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_plane_street_v1",
+      "preview": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_plane_street_v1/tree_plane_street_v1_preview.jpg",
+      "description": "London plane street tree, early-autumn crown (olive green to gold), bent trunk, near-cinema leaf density.",
+      "files": {
+        "blend": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_plane_street_v1/tree_plane_street_v1.blend",
+        "glb": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_plane_street_v1/tree_plane_street_v1.glb",
+        "preview": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_plane_street_v1/tree_plane_street_v1_preview.jpg",
+        "readme": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_plane_street_v1/README.md"
+      }
+    },
+    {
+      "id": "tree_maple_autumn_v1",
+      "name": "Tree Maple Autumn V1",
+      "category": "06_trees_vegetation",
+      "approved": "2026-12-29",
+      "location": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_maple_autumn_v1",
+      "preview": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_maple_autumn_v1/tree_maple_autumn_v1_preview.jpg",
+      "description": "Autumn maple, orange and ember crown, slender trunk; the signature warm foliage of the V4 avenue.",
+      "files": {
+        "blend": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_maple_autumn_v1/tree_maple_autumn_v1.blend",
+        "glb": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_maple_autumn_v1/tree_maple_autumn_v1.glb",
+        "preview": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_maple_autumn_v1/tree_maple_autumn_v1_preview.jpg",
+        "views": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_maple_autumn_v1/tree_maple_autumn_v1_views.jpg",
+        "readme": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_maple_autumn_v1/README.md"
+      }
+    },
+    {
+      "id": "tree_green_avenue_v1",
+      "name": "Tree Green Avenue V1",
+      "category": "06_trees_vegetation",
+      "approved": "2026-12-29",
+      "location": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_green_avenue_v1",
+      "preview": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_green_avenue_v1/tree_green_avenue_v1_preview.jpg",
+      "description": "Green avenue tree with a dense rounded crown and bright green foliage.",
+      "files": {
+        "blend": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_green_avenue_v1/tree_green_avenue_v1.blend",
+        "glb": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_green_avenue_v1/tree_green_avenue_v1.glb",
+        "preview": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_green_avenue_v1/tree_green_avenue_v1_preview.jpg",
+        "readme": "3D_REFERENCE_LIBRARY/06_trees_vegetation/tree_green_avenue_v1/README.md"
+      }
+    },
+    {
+      "id": "street_lamp_swan_v1",
+      "name": "Street Lamp Swan V1",
+      "category": "04_street_objects",
+      "approved": "2026-12-29",
+      "location": "3D_REFERENCE_LIBRARY/04_street_objects/street_lamp_swan_v1",
+      "preview": "3D_REFERENCE_LIBRARY/04_street_objects/street_lamp_swan_v1/street_lamp_swan_v1_preview.jpg",
+      "description": "Parisian swan-neck street lamp: dark green cast-iron base and pole, curved neck, dish shade and warm glowing globe.",
+      "files": {
+        "blend": "3D_REFERENCE_LIBRARY/04_street_objects/street_lamp_swan_v1/street_lamp_swan_v1.blend",
+        "glb": "3D_REFERENCE_LIBRARY/04_street_objects/street_lamp_swan_v1/street_lamp_swan_v1.glb",
+        "preview": "3D_REFERENCE_LIBRARY/04_street_objects/street_lamp_swan_v1/street_lamp_swan_v1_preview.jpg",
+        "views": "3D_REFERENCE_LIBRARY/04_street_objects/street_lamp_swan_v1/street_lamp_swan_v1_views.jpg",
+        "readme": "3D_REFERENCE_LIBRARY/04_street_objects/street_lamp_swan_v1/README.md"
+      }
+    },
+    {
+      "id": "bench_park_v1",
+      "name": "Bench Park V1",
+      "category": "05_furniture",
+      "approved": "2026-12-29",
+      "location": "3D_REFERENCE_LIBRARY/05_furniture/bench_park_v1",
+      "preview": "3D_REFERENCE_LIBRARY/05_furniture/bench_park_v1/bench_park_v1_preview.jpg",
+      "description": "Park bench: three dark wood slats resting on two flat iron legs.",
+      "files": {
+        "blend": "3D_REFERENCE_LIBRARY/05_furniture/bench_park_v1/bench_park_v1.blend",
+        "glb": "3D_REFERENCE_LIBRARY/05_furniture/bench_park_v1/bench_park_v1.glb",
+        "preview": "3D_REFERENCE_LIBRARY/05_furniture/bench_park_v1/bench_park_v1_preview.jpg",
+        "readme": "3D_REFERENCE_LIBRARY/05_furniture/bench_park_v1/README.md"
+      }
+    },
+    {
+      "id": "litter_bin_v1",
+      "name": "Litter Bin V1",
+      "category": "04_street_objects",
+      "approved": "2026-12-29",
+      "location": "3D_REFERENCE_LIBRARY/04_street_objects/litter_bin_v1",
+      "preview": "3D_REFERENCE_LIBRARY/04_street_objects/litter_bin_v1/litter_bin_v1_preview.jpg",
+      "description": "Open-top public litter bin, dark green cast-iron body with iron rim ring.",
+      "files": {
+        "blend": "3D_REFERENCE_LIBRARY/04_street_objects/litter_bin_v1/litter_bin_v1.blend",
+        "glb": "3D_REFERENCE_LIBRARY/04_street_objects/litter_bin_v1/litter_bin_v1.glb",
+        "preview": "3D_REFERENCE_LIBRARY/04_street_objects/litter_bin_v1/litter_bin_v1_preview.jpg",
+        "readme": "3D_REFERENCE_LIBRARY/04_street_objects/litter_bin_v1/README.md"
+      }
+    },
+    {
+      "id": "bollard_kerb_v1",
+      "name": "Bollard Kerb V1",
+      "category": "04_street_objects",
+      "approved": "2026-12-29",
+      "location": "3D_REFERENCE_LIBRARY/04_street_objects/bollard_kerb_v1",
+      "preview": "3D_REFERENCE_LIBRARY/04_street_objects/bollard_kerb_v1/bollard_kerb_v1_preview.jpg",
+      "description": "Kerb bollard: tapered dark green iron post with ball finial and base ring.",
+      "files": {
+        "blend": "3D_REFERENCE_LIBRARY/04_street_objects/bollard_kerb_v1/bollard_kerb_v1.blend",
+        "glb": "3D_REFERENCE_LIBRARY/04_street_objects/bollard_kerb_v1/bollard_kerb_v1.glb",
+        "preview": "3D_REFERENCE_LIBRARY/04_street_objects/bollard_kerb_v1/bollard_kerb_v1_preview.jpg",
+        "readme": "3D_REFERENCE_LIBRARY/04_street_objects/bollard_kerb_v1/README.md"
+      }
+    },
+    {
+      "id": "morris_column_v1",
+      "name": "Morris Column V1",
+      "category": "04_street_objects",
+      "approved": "2026-12-29",
+      "location": "3D_REFERENCE_LIBRARY/04_street_objects/morris_column_v1",
+      "preview": "3D_REFERENCE_LIBRARY/04_street_objects/morris_column_v1/morris_column_v1_preview.jpg",
+      "description": "Morris advertising column: dark green cylinder, moulded base, domed crown with finial.",
+      "files": {
+        "blend": "3D_REFERENCE_LIBRARY/04_street_objects/morris_column_v1/morris_column_v1.blend",
+        "glb": "3D_REFERENCE_LIBRARY/04_street_objects/morris_column_v1/morris_column_v1.glb",
+        "preview": "3D_REFERENCE_LIBRARY/04_street_objects/morris_column_v1/morris_column_v1_preview.jpg",
+        "readme": "3D_REFERENCE_LIBRARY/04_street_objects/morris_column_v1/README.md"
+      }
+    },
+    {
+      "id": "cafe_table_stools_v1",
+      "name": "Cafe Table Stools V1",
+      "category": "05_furniture",
+      "approved": "2026-12-29",
+      "location": "3D_REFERENCE_LIBRARY/05_furniture/cafe_table_stools_v1",
+      "preview": "3D_REFERENCE_LIBRARY/05_furniture/cafe_table_stools_v1/cafe_table_stools_v1_preview.jpg",
+      "description": "Café terrace set: round bistro table with two stools (dark top, green iron stem and feet).",
+      "files": {
+        "blend": "3D_REFERENCE_LIBRARY/05_furniture/cafe_table_stools_v1/cafe_table_stools_v1.blend",
+        "glb": "3D_REFERENCE_LIBRARY/05_furniture/cafe_table_stools_v1/cafe_table_stools_v1.glb",
+        "preview": "3D_REFERENCE_LIBRARY/05_furniture/cafe_table_stools_v1/cafe_table_stools_v1_preview.jpg",
+        "views": "3D_REFERENCE_LIBRARY/05_furniture/cafe_table_stools_v1/cafe_table_stools_v1_views.jpg",
+        "readme": "3D_REFERENCE_LIBRARY/05_furniture/cafe_table_stools_v1/README.md"
+      }
+    },
+    {
+      "id": "cafe_planter_box_v1",
+      "name": "Cafe Planter Box V1",
+      "category": "11_environmental_props",
+      "approved": "2026-12-29",
+      "location": "3D_REFERENCE_LIBRARY/11_environmental_props/cafe_planter_box_v1",
+      "preview": "3D_REFERENCE_LIBRARY/11_environmental_props/cafe_planter_box_v1/cafe_planter_box_v1_preview.jpg",
+      "description": "Terrace planter: dark box with two clipped box-shrub balls.",
+      "files": {
+        "blend": "3D_REFERENCE_LIBRARY/11_environmental_props/cafe_planter_box_v1/cafe_planter_box_v1.blend",
+        "glb": "3D_REFERENCE_LIBRARY/11_environmental_props/cafe_planter_box_v1/cafe_planter_box_v1.glb",
+        "preview": "3D_REFERENCE_LIBRARY/11_environmental_props/cafe_planter_box_v1/cafe_planter_box_v1_preview.jpg",
+        "readme": "3D_REFERENCE_LIBRARY/11_environmental_props/cafe_planter_box_v1/README.md"
+      }
+    },
+    {
+      "id": "traffic_light_v1",
+      "name": "Traffic Light V1",
+      "category": "04_street_objects",
+      "approved": "2026-12-29",
+      "location": "3D_REFERENCE_LIBRARY/04_street_objects/traffic_light_v1",
+      "preview": "3D_REFERENCE_LIBRARY/04_street_objects/traffic_light_v1/traffic_light_v1_preview.jpg",
+      "description": "Junction traffic light: iron pole, three-lamp head with dark red/amber/green lenses (unlit).",
+      "files": {
+        "blend": "3D_REFERENCE_LIBRARY/04_street_objects/traffic_light_v1/traffic_light_v1.blend",
+        "glb": "3D_REFERENCE_LIBRARY/04_street_objects/traffic_light_v1/traffic_light_v1.glb",
+        "preview": "3D_REFERENCE_LIBRARY/04_street_objects/traffic_light_v1/traffic_light_v1_preview.jpg",
+        "readme": "3D_REFERENCE_LIBRARY/04_street_objects/traffic_light_v1/README.md"
+      }
     }
   ]
 }

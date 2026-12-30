@@ -130,9 +130,12 @@ python3 v4_pipeline.py pending
 python3 v4_pipeline.py library
 ```
 
-The current pending catalogue (15 V4 street objects: 4 cars, 3 trees, swan-neck lamp, bench,
-litter bin, kerb bollard, Morris column, café table set, terrace planter, traffic light) is
-listed in `3D a valider/README.md`. None of them is approved yet.
+Approved by the owner on 2026-12-30 (11 objects, now in `3D_REFERENCE_LIBRARY/`): the 3 trees,
+swan-neck lamp, bench, litter bin, kerb bollard, Morris column, café table set, terrace planter
+and traffic light. The owner rejected the four v1 cars: they were removed from the catalogue
+and rebuilt with `v4_car_v2.py` as `_v2` objects (same names, same paint colours). The current
+pending catalogue is the 4 rebuilt cars (`car_sedan_sand_v2`, `car_hatch_crimson_v2`,
+`car_suv_navy_v2`, `car_van_cream_v2`), awaiting approval, in `3D a valider/README.md`.
 
 Note on buildings: the V4 street buildings are **facade kits** (front wall with windows, shop
 front and roof pieces, but no side or rear walls and no closed volume). They are set dressing
@@ -219,13 +222,13 @@ limitation, preserve completed work, switch to an alternative method, skip the b
 is not essential and continue. Never pretend an operation succeeded. Never delete working files
 to solve an unrelated problem. Deliverables come before endless experimentation.
 
-## 11. Current state (2026-12-29)
+## 11. Current state (2026-12-30)
 
 | Item | State |
 |---|---|
 | Mascot | V4 approved; identity folder `MASCOT_IDENTITY/` (`.blend`, `.glb`, sheet, still, 7.0 s reference, code, `identity.json`). |
 | V4 reference short | `v4_guide_432x768.mp4` (7.0 s, 432×768, 24 fps, H.264) + `v4_still_864x1536.png` + sheets + blends; no end card. |
-| Approved library | 1 asset: THE GUIDE (`MASCOT_IDENTITY/`, indexed in `3D_REFERENCE_LIBRARY/01_mascot/`). |
-| Pending review | 15 V4 street objects in `3D a valider/` (previews, sources, index); awaiting owner approval. |
+| Approved library | 12 assets: THE GUIDE (`MASCOT_IDENTITY/`, indexed in `3D_REFERENCE_LIBRARY/01_mascot/`) + 11 V4 street objects approved 2026-12-30 (3 trees, lamp, bench, bin, bollard, Morris column, café set, planter, traffic light). |
+| Pending review | 4 rebuilt cars (`car_*_v2`, builder `v4_car_v2.py`) in `3D a valider/` (previews, 4-view sheets, sources, index); awaiting owner approval. v1 cars rejected and removed 2026-12-30. |
 | Episode 001 | Ethan Carter remains protagonist; legacy masters are not compliant with the new ending rule (see §7). |
 | Mascot in Episode 001 | Role fixed (guide/presenter); integration into an EP001 render is the next production step. |

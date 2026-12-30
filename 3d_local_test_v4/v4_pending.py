@@ -7,7 +7,7 @@ approved library: outputs go to `3D a valider/` and `3D a valider/_sources/`.
 
     ./bl45.sh -b --factory-startup -P v4_pending.py -- all --probe     # build only, print stats
     ./bl45.sh -b --factory-startup -P v4_pending.py -- all              # build + export + render
-    ./bl45.sh -b --factory-startup -P v4_pending.py -- car_sedan_sand_v1 tree_maple_autumn_v1
+    ./bl45.sh -b --factory-startup -P v4_pending.py -- car_sedan_sand_v2 tree_maple_autumn_v1
     ./bl45.sh -b --factory-startup -P v4_pending.py -- all --force      # redo existing outputs
     ./bl45.sh -b --factory-startup -P v4_pending.py -- all --hero-only  # skip 4-view tiles
 
@@ -27,6 +27,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from v4_core import reset, get_col, srgb, simple, box, join, log, peak_mb
 import v4_car
+import v4_car_v2
 import v4_env as E
 
 PEND = os.path.join(ROOT, '3D a valider')
@@ -35,7 +36,7 @@ MANIFEST = os.path.join(SRC, 'manifest.json')
 TODAY = '2026-12-29'
 
 # order = catalogue order
-ORDER = ['car_sedan_sand_v1', 'car_hatch_crimson_v1', 'car_suv_navy_v1', 'car_van_cream_v1',
+ORDER = ['car_sedan_sand_v2', 'car_hatch_crimson_v2', 'car_suv_navy_v2', 'car_van_cream_v2',
          'tree_plane_street_v1', 'tree_maple_autumn_v1', 'tree_green_avenue_v1',
          'street_lamp_swan_v1', 'bench_park_v1', 'litter_bin_v1', 'bollard_kerb_v1',
          'morris_column_v1', 'cafe_table_stools_v1', 'cafe_planter_box_v1', 'traffic_light_v1']
@@ -66,26 +67,26 @@ def add(c):
     CONFIG[c['name']] = c
 
 
-add(cfg('car_sedan_sand_v1', category='02_vehicles',
-        description='Four-door saloon, sand-gold metallic paint, dusty tyres; parked family car of the avenue.',
-        builder="v4_car.make_car(kind='sedan', paint='#A8895A', dust=0.25, seed=1)",
+add(cfg('car_sedan_sand_v2', category='02_vehicles',
+        description='Four-door saloon rebuilt (v2): crisp sand-gold body, chrome-window glazed cabin, alloy wheels, full lamp clusters.',
+        builder="v4_car_v2.make_car(kind='sedan', paint='#A8895A', dust=0.25, seed=1)",
         hero=(0.92, -1.20, 0.36), views=SHEET_STD,
-        notes='Wheelbase 2.68 m, 5 seats cabin, chrome trim, painted headlamps (unlit).'))
-add(cfg('car_hatch_crimson_v1', category='02_vehicles',
-        description='Compact five-door hatchback, deep crimson paint, dark rims.',
-        builder="v4_car.make_car(kind='hatch', paint='#9C2A1C', dust=0.30, seed=2, dark_rim=True)",
-        hero=(0.92, -1.20, 0.36),
-        notes='City car silhouette (3.98 m), tailgate closed.'))
-add(cfg('car_suv_navy_v1', category='02_vehicles',
-        description='Family SUV, navy blue paint, roof rails, larger wheels.',
-        builder="v4_car.make_car(kind='suv', paint='#1D3554', dust=0.35, seed=3, roof_rails=True)",
-        hero=(0.92, -1.20, 0.36),
-        notes='4.68 m, ground clearance of the SUV profile, roof rails.'))
-add(cfg('car_van_cream_v1', category='02_vehicles',
-        description='Panel van, cream-white paint, work vehicle of the street.',
-        builder="v4_car.make_car(kind='van', paint='#D6D0BE', dust=0.40, seed=4)",
-        hero=(0.92, -1.20, 0.36),
-        notes='5.05 m long, high roof (2.04 m), closed rear doors.'))
+        notes='Replaces car_sedan_sand_v1 (v1 rejected on 2026-12-30). 4.62 m, wheelbase 2.72 m, cut wheel arches, 10-spoke alloys.'))
+add(cfg('car_hatch_crimson_v2', category='02_vehicles',
+        description='Compact five-door hatchback rebuilt (v2): deep crimson paint, steep tailgate, dark alloy wheels.',
+        builder="v4_car_v2.make_car(kind='hatch', paint='#9C2A1C', dust=0.30, seed=2, dark_rim=True)",
+        hero=(0.92, -1.20, 0.36), views=SHEET_STD,
+        notes='Replaces car_hatch_crimson_v1 (v1 rejected on 2026-12-30). 4.02 m, wheelbase 2.56 m, rear wiper.'))
+add(cfg('car_suv_navy_v2', category='02_vehicles',
+        description='Family SUV rebuilt (v2): navy blue paint, roof rails, dark wheel-arch cladding, larger wheels.',
+        builder="v4_car_v2.make_car(kind='suv', paint='#1D3554', dust=0.35, seed=3, roof_rails=True)",
+        hero=(0.92, -1.20, 0.36), views=SHEET_STD,
+        notes='Replaces car_suv_navy_v1 (v1 rejected on 2026-12-30). 4.72 m, wheelbase 2.78 m, roof rails, arch cladding.'))
+add(cfg('car_van_cream_v2', category='02_vehicles',
+        description='Panel van rebuilt (v2): cream-white paint, glazed front doors, painted cargo sides and double rear doors.',
+        builder="v4_car_v2.make_car(kind='van', paint='#D6D0BE', dust=0.40, seed=4)",
+        hero=(0.92, -1.20, 0.36), views=SHEET_STD,
+        notes='Replaces car_van_cream_v1 (v1 rejected on 2026-12-30). 5.05 m, high roof 2.04 m, sliding door rail, rear door seam + handles.'))
 
 add(cfg('tree_plane_street_v1', category='06_trees_vegetation',
         description='London plane street tree, early-autumn crown (olive green to gold), bent trunk, near-cinema leaf density.',
@@ -178,7 +179,7 @@ def extract(col, name, pred):
 
 def clear_caches():
     """reset() wipes bpy data; the module-level material caches must be wiped too."""
-    for d in (v4_car._MC, E.MATS_G, E.WALL_MATS, E.ROOM_MATS, E.AWNING, E.LEAF_MATS):
+    for d in (v4_car._MC, v4_car_v2._MC, E.MATS_G, E.WALL_MATS, E.ROOM_MATS, E.AWNING, E.LEAF_MATS):
         d.clear()
 
 
@@ -189,12 +190,12 @@ def build(name):
     col = get_col('ASSET')
     if name.startswith('car_'):
         spec = {
-            'car_sedan_sand_v1': dict(kind='sedan', paint='#A8895A', dust=0.25, seed=1),
-            'car_hatch_crimson_v1': dict(kind='hatch', paint='#9C2A1C', dust=0.30, seed=2, dark_rim=True),
-            'car_suv_navy_v1': dict(kind='suv', paint='#1D3554', dust=0.35, seed=3, roof_rails=True),
-            'car_van_cream_v1': dict(kind='van', paint='#D6D0BE', dust=0.40, seed=4),
+            'car_sedan_sand_v2': dict(kind='sedan', paint='#A8895A', dust=0.25, seed=1),
+            'car_hatch_crimson_v2': dict(kind='hatch', paint='#9C2A1C', dust=0.30, seed=2, dark_rim=True),
+            'car_suv_navy_v2': dict(kind='suv', paint='#1D3554', dust=0.35, seed=3, roof_rails=True),
+            'car_van_cream_v2': dict(kind='van', paint='#D6D0BE', dust=0.40, seed=4),
         }[name]
-        ob = v4_car.make_car(col, name, loc=(0.0, 0.0, 0.0), rot_z=0.0, **spec)
+        ob = v4_car_v2.make_car(col, name, loc=(0.0, 0.0, 0.0), rot_z=0.0, **spec)
         recenter(ob)
     elif name.startswith('tree_'):
         E.env_mats()
@@ -332,6 +333,7 @@ def studio(scene, target, radius):
     m_soft = simple('ST_SOFTBOX', '#FFFFFF', rough=0.9, emit='#FFFFFF', emit_strength=1.5)
     sb = box('ST_SOFTBOX', (R * 3.2, R * 2.2, 0.02), (0.0, 0.0, R * 3.4), st, m_soft)
     sb.visible_camera = False
+    sb.visible_glossy = False       # no hard softbox rectangle reflected in car glass / paint
 
     k = 34.0 * R * R          # key power scales with object size^2
     tx, ty, tz = target

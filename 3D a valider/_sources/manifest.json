@@ -2,82 +2,42 @@
   "updated": "2026-12-29",
   "root": "3D a valider",
   "items": {
-    "car_hatch_crimson_v1": {
-      "name": "car_hatch_crimson_v1",
+    "car_sedan_sand_v2": {
+      "name": "car_sedan_sand_v2",
       "category": "02_vehicles",
-      "description": "Compact five-door hatchback, deep crimson paint, dark rims.",
-      "builder": "v4_car.make_car(kind='hatch', paint='#9C2A1C', dust=0.30, seed=2, dark_rim=True)",
-      "notes": "City car silhouette (3.98 m), tailgate closed.",
+      "description": "Four-door saloon rebuilt (v2): crisp sand-gold body, chrome-window glazed cabin, alloy wheels, full lamp clusters.",
+      "builder": "v4_car_v2.make_car(kind='sedan', paint='#A8895A', dust=0.25, seed=1)",
+      "notes": "Replaces car_sedan_sand_v1 (v1 rejected on 2026-12-30). 4.62 m, wheelbase 2.72 m, cut wheel arches, 10-spoke alloys.",
       "created": "2026-12-29",
       "status": "pending",
-      "source_blend": "3D a valider/_sources/car_hatch_crimson_v1/car_hatch_crimson_v1.blend",
-      "source_glb": "3D a valider/_sources/car_hatch_crimson_v1/car_hatch_crimson_v1.glb",
-      "preview": "3D a valider/car_hatch_crimson_v1_preview.jpg",
-      "views_sheet": null,
+      "source_blend": "3D a valider/_sources/car_sedan_sand_v2/car_sedan_sand_v2.blend",
+      "source_glb": "3D a valider/_sources/car_sedan_sand_v2/car_sedan_sand_v2.glb",
+      "preview": "3D a valider/car_sedan_sand_v2_preview.jpg",
+      "views_sheet": "3D a valider/car_sedan_sand_v2_views.jpg",
       "formats": [
         "blend",
         "glb"
       ],
       "dimensions_m": {
-        "width": 1.78,
-        "depth": 3.98,
-        "height": 1.59
+        "width": 2.11,
+        "depth": 4.7,
+        "height": 1.78
       },
-      "tris": 12962,
-      "verts": 6777,
-      "materials": [
-        "PAINT_9C2A1C_30",
-        "CAR_GLASS",
-        "CAR_TRIM",
-        "CAR_CHROME",
-        "CAR_RUBBER",
-        "CAR_RIM_DARK",
-        "CAR_HEAD_OFF",
-        "CAR_INDICATOR",
-        "CAR_PLATE",
-        "CAR_TAIL_OFF",
-        "CAR_INTERIOR"
-      ],
-      "preview_render": {
-        "engine": "Cycles CPU + OIDN (36 spp, 960x960, AgX Punchy)",
-        "backdrop": "neutral grey studio gradient (composited)"
-      }
-    },
-    "car_sedan_sand_v1": {
-      "name": "car_sedan_sand_v1",
-      "category": "02_vehicles",
-      "description": "Four-door saloon, sand-gold metallic paint, dusty tyres; parked family car of the avenue.",
-      "builder": "v4_car.make_car(kind='sedan', paint='#A8895A', dust=0.25, seed=1)",
-      "notes": "Wheelbase 2.68 m, 5 seats cabin, chrome trim, painted headlamps (unlit).",
-      "created": "2026-12-29",
-      "status": "pending",
-      "source_blend": "3D a valider/_sources/car_sedan_sand_v1/car_sedan_sand_v1.blend",
-      "source_glb": "3D a valider/_sources/car_sedan_sand_v1/car_sedan_sand_v1.glb",
-      "preview": "3D a valider/car_sedan_sand_v1_preview.jpg",
-      "views_sheet": "3D a valider/car_sedan_sand_v1_views.jpg",
-      "formats": [
-        "blend",
-        "glb"
-      ],
-      "dimensions_m": {
-        "width": 1.87,
-        "depth": 4.45,
-        "height": 1.52
-      },
-      "tris": 12972,
-      "verts": 6782,
+      "tris": 11994,
+      "verts": 6485,
       "materials": [
         "PAINT_A8895A_25",
         "CAR_GLASS",
+        "CAR_INTERIOR",
         "CAR_TRIM",
         "CAR_CHROME",
         "CAR_RUBBER",
+        "CAR_BRAKE",
         "CAR_RIM",
-        "CAR_HEAD_OFF",
-        "CAR_INDICATOR",
+        "CAR_HEAD",
+        "CAR_AMBER",
         "CAR_PLATE",
-        "CAR_TAIL_OFF",
-        "CAR_INTERIOR"
+        "CAR_TAIL"
       ],
       "preview_render": {
         "engine": "Cycles CPU + OIDN (36 spp, 960x960, AgX Punchy)",
@@ -90,154 +50,138 @@
         "34"
       ]
     },
-    "car_suv_navy_v1": {
-      "name": "car_suv_navy_v1",
+    "car_hatch_crimson_v2": {
+      "name": "car_hatch_crimson_v2",
       "category": "02_vehicles",
-      "description": "Family SUV, navy blue paint, roof rails, larger wheels.",
-      "builder": "v4_car.make_car(kind='suv', paint='#1D3554', dust=0.35, seed=3, roof_rails=True)",
-      "notes": "4.68 m, ground clearance of the SUV profile, roof rails.",
+      "description": "Compact five-door hatchback rebuilt (v2): deep crimson paint, steep tailgate, dark alloy wheels.",
+      "builder": "v4_car_v2.make_car(kind='hatch', paint='#9C2A1C', dust=0.30, seed=2, dark_rim=True)",
+      "notes": "Replaces car_hatch_crimson_v1 (v1 rejected on 2026-12-30). 4.02 m, wheelbase 2.56 m, rear wiper.",
       "created": "2026-12-29",
       "status": "pending",
-      "source_blend": "3D a valider/_sources/car_suv_navy_v1/car_suv_navy_v1.blend",
-      "source_glb": "3D a valider/_sources/car_suv_navy_v1/car_suv_navy_v1.glb",
-      "preview": "3D a valider/car_suv_navy_v1_preview.jpg",
-      "views_sheet": null,
+      "source_blend": "3D a valider/_sources/car_hatch_crimson_v2/car_hatch_crimson_v2.blend",
+      "source_glb": "3D a valider/_sources/car_hatch_crimson_v2/car_hatch_crimson_v2.glb",
+      "preview": "3D a valider/car_hatch_crimson_v2_preview.jpg",
+      "views_sheet": "3D a valider/car_hatch_crimson_v2_views.jpg",
       "formats": [
         "blend",
         "glb"
       ],
       "dimensions_m": {
-        "width": 2.03,
-        "depth": 4.68,
-        "height": 1.87
+        "width": 2.05,
+        "depth": 4.1,
+        "height": 1.85
       },
-      "tris": 13030,
-      "verts": 6815,
+      "tris": 12054,
+      "verts": 6517,
+      "materials": [
+        "PAINT_9C2A1C_30",
+        "CAR_GLASS",
+        "CAR_INTERIOR",
+        "CAR_TRIM",
+        "CAR_CHROME",
+        "CAR_RUBBER",
+        "CAR_BRAKE",
+        "CAR_RIM_DARK",
+        "CAR_HEAD",
+        "CAR_AMBER",
+        "CAR_PLATE",
+        "CAR_TAIL"
+      ],
+      "preview_render": {
+        "engine": "Cycles CPU + OIDN (36 spp, 960x960, AgX Punchy)",
+        "backdrop": "neutral grey studio gradient (composited)"
+      },
+      "views": [
+        "front",
+        "side",
+        "back",
+        "34"
+      ]
+    },
+    "car_suv_navy_v2": {
+      "name": "car_suv_navy_v2",
+      "category": "02_vehicles",
+      "description": "Family SUV rebuilt (v2): navy blue paint, roof rails, dark wheel-arch cladding, larger wheels.",
+      "builder": "v4_car_v2.make_car(kind='suv', paint='#1D3554', dust=0.35, seed=3, roof_rails=True)",
+      "notes": "Replaces car_suv_navy_v1 (v1 rejected on 2026-12-30). 4.72 m, wheelbase 2.78 m, roof rails, arch cladding.",
+      "created": "2026-12-29",
+      "status": "pending",
+      "source_blend": "3D a valider/_sources/car_suv_navy_v2/car_suv_navy_v2.blend",
+      "source_glb": "3D a valider/_sources/car_suv_navy_v2/car_suv_navy_v2.glb",
+      "preview": "3D a valider/car_suv_navy_v2_preview.jpg",
+      "views_sheet": "3D a valider/car_suv_navy_v2_views.jpg",
+      "formats": [
+        "blend",
+        "glb"
+      ],
+      "dimensions_m": {
+        "width": 2.19,
+        "depth": 4.8,
+        "height": 1.83
+      },
+      "tris": 12926,
+      "verts": 6971,
       "materials": [
         "PAINT_1D3554_35",
         "CAR_GLASS",
+        "CAR_INTERIOR",
         "CAR_TRIM",
-        "CAR_CHROME",
         "CAR_RUBBER",
+        "CAR_BRAKE",
         "CAR_RIM",
-        "CAR_HEAD_OFF",
-        "CAR_INDICATOR",
+        "CAR_CHROME",
+        "CAR_HEAD",
+        "CAR_AMBER",
         "CAR_PLATE",
-        "CAR_TAIL_OFF",
-        "CAR_INTERIOR"
+        "CAR_TAIL"
       ],
       "preview_render": {
         "engine": "Cycles CPU + OIDN (36 spp, 960x960, AgX Punchy)",
         "backdrop": "neutral grey studio gradient (composited)"
-      }
+      },
+      "views": [
+        "front",
+        "side",
+        "back",
+        "34"
+      ]
     },
-    "car_van_cream_v1": {
-      "name": "car_van_cream_v1",
+    "car_van_cream_v2": {
+      "name": "car_van_cream_v2",
       "category": "02_vehicles",
-      "description": "Panel van, cream-white paint, work vehicle of the street.",
-      "builder": "v4_car.make_car(kind='van', paint='#D6D0BE', dust=0.40, seed=4)",
-      "notes": "5.05 m long, high roof (2.04 m), closed rear doors.",
+      "description": "Panel van rebuilt (v2): cream-white paint, glazed front doors, painted cargo sides and double rear doors.",
+      "builder": "v4_car_v2.make_car(kind='van', paint='#D6D0BE', dust=0.40, seed=4)",
+      "notes": "Replaces car_van_cream_v1 (v1 rejected on 2026-12-30). 5.05 m, high roof 2.04 m, sliding door rail, rear door seam + handles.",
       "created": "2026-12-29",
       "status": "pending",
-      "source_blend": "3D a valider/_sources/car_van_cream_v1/car_van_cream_v1.blend",
-      "source_glb": "3D a valider/_sources/car_van_cream_v1/car_van_cream_v1.glb",
-      "preview": "3D a valider/car_van_cream_v1_preview.jpg",
-      "views_sheet": null,
+      "source_blend": "3D a valider/_sources/car_van_cream_v2/car_van_cream_v2.blend",
+      "source_glb": "3D a valider/_sources/car_van_cream_v2/car_van_cream_v2.glb",
+      "preview": "3D a valider/car_van_cream_v2_preview.jpg",
+      "views_sheet": "3D a valider/car_van_cream_v2_views.jpg",
       "formats": [
         "blend",
         "glb"
       ],
       "dimensions_m": {
-        "width": 2.16,
-        "depth": 5.16,
-        "height": 2.13
+        "width": 2.27,
+        "depth": 5.15,
+        "height": 2.09
       },
-      "tris": 12996,
-      "verts": 6794,
+      "tris": 13294,
+      "verts": 7163,
       "materials": [
         "PAINT_D6D0BE_40",
         "CAR_GLASS",
+        "CAR_INTERIOR",
         "CAR_TRIM",
-        "CAR_CHROME",
         "CAR_RUBBER",
+        "CAR_BRAKE",
         "CAR_RIM",
-        "CAR_HEAD_OFF",
-        "CAR_INDICATOR",
+        "CAR_CHROME",
+        "CAR_HEAD",
+        "CAR_AMBER",
         "CAR_PLATE",
-        "CAR_TAIL_OFF",
-        "CAR_INTERIOR"
-      ],
-      "preview_render": {
-        "engine": "Cycles CPU + OIDN (36 spp, 960x960, AgX Punchy)",
-        "backdrop": "neutral grey studio gradient (composited)"
-      }
-    },
-    "tree_plane_street_v1": {
-      "name": "tree_plane_street_v1",
-      "category": "06_trees_vegetation",
-      "description": "London plane street tree, early-autumn crown (olive green to gold), bent trunk, near-cinema leaf density.",
-      "builder": "v4_env.make_tree(height=10.2, crown=4.4, species='plane', seed=12, density=1.05, leaf_scale=1.03)",
-      "notes": "Full-detail LOD (near camera). Joined mesh: trunk + branches + leaf cards, 5 materials. Base at z=0.",
-      "created": "2026-12-29",
-      "status": "pending",
-      "source_blend": "3D a valider/_sources/tree_plane_street_v1/tree_plane_street_v1.blend",
-      "source_glb": "3D a valider/_sources/tree_plane_street_v1/tree_plane_street_v1.glb",
-      "preview": "3D a valider/tree_plane_street_v1_preview.jpg",
-      "views_sheet": null,
-      "formats": [
-        "blend",
-        "glb"
-      ],
-      "dimensions_m": {
-        "width": 6.45,
-        "depth": 5.66,
-        "height": 10.66
-      },
-      "tris": 14216,
-      "verts": 14074,
-      "materials": [
-        "ENV_BARK_plane",
-        "ENV_SOIL",
-        "ENV_LEAFTREE_5F7E2A",
-        "ENV_LEAFTREE_7E9231",
-        "ENV_LEAFTREE_9E9C38",
-        "ENV_LEAFTREE_B08A2C"
-      ],
-      "preview_render": {
-        "engine": "Cycles CPU + OIDN (36 spp, 960x960, AgX Punchy)",
-        "backdrop": "neutral grey studio gradient (composited)"
-      }
-    },
-    "tree_maple_autumn_v1": {
-      "name": "tree_maple_autumn_v1",
-      "category": "06_trees_vegetation",
-      "description": "Autumn maple, orange and ember crown, slender trunk; the signature warm foliage of the V4 avenue.",
-      "builder": "v4_env.make_tree(height=10.0, crown=4.2, species='maple', seed=26, density=1.05, leaf_scale=1.03)",
-      "notes": "Full-detail LOD; maple palette (#D2581C, #E68626, #B23A18, #EFB02E).",
-      "created": "2026-12-29",
-      "status": "pending",
-      "source_blend": "3D a valider/_sources/tree_maple_autumn_v1/tree_maple_autumn_v1.blend",
-      "source_glb": "3D a valider/_sources/tree_maple_autumn_v1/tree_maple_autumn_v1.glb",
-      "preview": "3D a valider/tree_maple_autumn_v1_preview.jpg",
-      "views_sheet": "3D a valider/tree_maple_autumn_v1_views.jpg",
-      "formats": [
-        "blend",
-        "glb"
-      ],
-      "dimensions_m": {
-        "width": 6.28,
-        "depth": 6.5,
-        "height": 9.49
-      },
-      "tris": 16688,
-      "verts": 16269,
-      "materials": [
-        "ENV_BARK_maple",
-        "ENV_SOIL",
-        "ENV_LEAFTREE_D2581C",
-        "ENV_LEAFTREE_E68626",
-        "ENV_LEAFTREE_B23A18",
-        "ENV_LEAFTREE_EFB02E"
+        "CAR_TAIL"
       ],
       "preview_render": {
         "engine": "Cycles CPU + OIDN (36 spp, 960x960, AgX Punchy)",
@@ -249,311 +193,6 @@
         "back",
         "34"
       ]
-    },
-    "tree_green_avenue_v1": {
-      "name": "tree_green_avenue_v1",
-      "category": "06_trees_vegetation",
-      "description": "Green avenue tree with a dense rounded crown and bright green foliage.",
-      "builder": "v4_env.make_tree(height=10.2, crown=4.4, species='green', seed=63, density=1.05, leaf_scale=1.03)",
-      "notes": "Full-detail LOD; green palette (#4E6E2A, #64842C, #3F5C24, #86962E).",
-      "created": "2026-12-29",
-      "status": "pending",
-      "source_blend": "3D a valider/_sources/tree_green_avenue_v1/tree_green_avenue_v1.blend",
-      "source_glb": "3D a valider/_sources/tree_green_avenue_v1/tree_green_avenue_v1.glb",
-      "preview": "3D a valider/tree_green_avenue_v1_preview.jpg",
-      "views_sheet": null,
-      "formats": [
-        "blend",
-        "glb"
-      ],
-      "dimensions_m": {
-        "width": 6.51,
-        "depth": 6.1,
-        "height": 11.28
-      },
-      "tris": 12772,
-      "verts": 12269,
-      "materials": [
-        "ENV_BARK_green",
-        "ENV_SOIL",
-        "ENV_LEAFTREE_4E6E2A",
-        "ENV_LEAFTREE_64842C",
-        "ENV_LEAFTREE_3F5C24",
-        "ENV_LEAFTREE_86962E"
-      ],
-      "preview_render": {
-        "engine": "Cycles CPU + OIDN (36 spp, 960x960, AgX Punchy)",
-        "backdrop": "neutral grey studio gradient (composited)"
-      }
-    },
-    "street_lamp_swan_v1": {
-      "name": "street_lamp_swan_v1",
-      "category": "04_street_objects",
-      "description": "Parisian swan-neck street lamp: dark green cast-iron base and pole, curved neck, dish shade and warm glowing globe.",
-      "builder": "v4_env.swan_lamp(side=+1, lit=True) after v4_env.env_mats()",
-      "notes": "Height 8.4 m; the neck reaches 1.55 m over the road; globe uses ENV_BULB emissive material (9 W).",
-      "created": "2026-12-29",
-      "status": "pending",
-      "source_blend": "3D a valider/_sources/street_lamp_swan_v1/street_lamp_swan_v1.blend",
-      "source_glb": "3D a valider/_sources/street_lamp_swan_v1/street_lamp_swan_v1.glb",
-      "preview": "3D a valider/street_lamp_swan_v1_preview.jpg",
-      "views_sheet": "3D a valider/street_lamp_swan_v1_views.jpg",
-      "formats": [
-        "blend",
-        "glb"
-      ],
-      "dimensions_m": {
-        "width": 3.42,
-        "depth": 0.74,
-        "height": 6.61
-      },
-      "tris": 1252,
-      "verts": 680,
-      "materials": [
-        "ENV_IRON_GREEN",
-        "ENV_BULB"
-      ],
-      "preview_render": {
-        "engine": "Cycles CPU + OIDN (36 spp, 960x960, AgX Punchy)",
-        "backdrop": "neutral grey studio gradient (composited)"
-      },
-      "views": [
-        "front",
-        "side",
-        "back",
-        "34"
-      ]
-    },
-    "bench_park_v1": {
-      "name": "bench_park_v1",
-      "category": "05_furniture",
-      "description": "Park bench: three dark wood slats resting on two flat iron legs.",
-      "builder": "v4_env.make_street_furniture() -> BENCH_S0_*, BENCH_L0_*",
-      "notes": "1.40 m wide, seat height 0.47 m. Three wood slats + two flat iron leg plates.",
-      "created": "2026-12-29",
-      "status": "pending",
-      "source_blend": "3D a valider/_sources/bench_park_v1/bench_park_v1.blend",
-      "source_glb": "3D a valider/_sources/bench_park_v1/bench_park_v1.glb",
-      "preview": "3D a valider/bench_park_v1_preview.jpg",
-      "views_sheet": null,
-      "formats": [
-        "blend",
-        "glb"
-      ],
-      "dimensions_m": {
-        "width": 1.4,
-        "depth": 0.26,
-        "height": 0.47
-      },
-      "tris": 60,
-      "verts": 40,
-      "materials": [
-        "ENV_BENCHWOOD",
-        "ENV_IRON"
-      ],
-      "preview_render": {
-        "engine": "Cycles CPU + OIDN (36 spp, 960x960, AgX Punchy)",
-        "backdrop": "neutral grey studio gradient (composited)"
-      }
-    },
-    "litter_bin_v1": {
-      "name": "litter_bin_v1",
-      "category": "04_street_objects",
-      "description": "Open-top public litter bin, dark green cast-iron body with iron rim ring.",
-      "builder": "v4_env.make_street_furniture() -> BIN_0, BIN_R_0",
-      "notes": "0.86 m tall, 0.54 m top diameter.",
-      "created": "2026-12-29",
-      "status": "pending",
-      "source_blend": "3D a valider/_sources/litter_bin_v1/litter_bin_v1.blend",
-      "source_glb": "3D a valider/_sources/litter_bin_v1/litter_bin_v1.glb",
-      "preview": "3D a valider/litter_bin_v1_preview.jpg",
-      "views_sheet": null,
-      "formats": [
-        "blend",
-        "glb"
-      ],
-      "dimensions_m": {
-        "width": 0.57,
-        "depth": 0.57,
-        "height": 0.88
-      },
-      "tris": 300,
-      "verts": 152,
-      "materials": [
-        "ENV_IRON_GREEN",
-        "ENV_IRON"
-      ],
-      "preview_render": {
-        "engine": "Cycles CPU + OIDN (36 spp, 960x960, AgX Punchy)",
-        "backdrop": "neutral grey studio gradient (composited)"
-      }
-    },
-    "bollard_kerb_v1": {
-      "name": "bollard_kerb_v1",
-      "category": "04_street_objects",
-      "description": "Kerb bollard: tapered dark green iron post with ball finial and base ring.",
-      "builder": "v4_env.make_street_furniture() -> BOLLARD_1_122, BOLLARD_T_1_122, BOLLARD_R_1_122",
-      "notes": "0.88 m tall, 0.15 m diameter.",
-      "created": "2026-12-29",
-      "status": "pending",
-      "source_blend": "3D a valider/_sources/bollard_kerb_v1/bollard_kerb_v1.blend",
-      "source_glb": "3D a valider/_sources/bollard_kerb_v1/bollard_kerb_v1.glb",
-      "preview": "3D a valider/bollard_kerb_v1_preview.jpg",
-      "views_sheet": null,
-      "formats": [
-        "blend",
-        "glb"
-      ],
-      "dimensions_m": {
-        "width": 0.19,
-        "depth": 0.19,
-        "height": 0.95
-      },
-      "tris": 256,
-      "verts": 134,
-      "materials": [
-        "ENV_IRON_GREEN"
-      ],
-      "preview_render": {
-        "engine": "Cycles CPU + OIDN (36 spp, 960x960, AgX Punchy)",
-        "backdrop": "neutral grey studio gradient (composited)"
-      }
-    },
-    "morris_column_v1": {
-      "name": "morris_column_v1",
-      "category": "04_street_objects",
-      "description": "Morris advertising column: dark green cylinder, moulded base, domed crown with finial.",
-      "builder": "v4_env.make_street_furniture() -> COLUMN_K, COLUMN_BASE, COLUMN_DOME, COLUMN_FINIAL",
-      "notes": "3.80 m tall, 1.56 m diameter; plain green surface (poster strips can be added per episode).",
-      "created": "2026-12-29",
-      "status": "pending",
-      "source_blend": "3D a valider/_sources/morris_column_v1/morris_column_v1.blend",
-      "source_glb": "3D a valider/_sources/morris_column_v1/morris_column_v1.glb",
-      "preview": "3D a valider/morris_column_v1_preview.jpg",
-      "views_sheet": null,
-      "formats": [
-        "blend",
-        "glb"
-      ],
-      "dimensions_m": {
-        "width": 1.84,
-        "depth": 1.84,
-        "height": 3.8
-      },
-      "tris": 720,
-      "verts": 381,
-      "materials": [
-        "ENV_IRON_GREEN"
-      ],
-      "preview_render": {
-        "engine": "Cycles CPU + OIDN (36 spp, 960x960, AgX Punchy)",
-        "backdrop": "neutral grey studio gradient (composited)"
-      }
-    },
-    "cafe_table_stools_v1": {
-      "name": "cafe_table_stools_v1",
-      "category": "05_furniture",
-      "description": "Café terrace set: round bistro table with two stools (dark top, green iron stem and feet).",
-      "builder": "v4_env.make_street_furniture() -> CAFE_T0_*, CAFE_ST0_*",
-      "notes": "Table top 0.66 m, height 0.75 m; stools 0.48 m high; table + two stools in one mesh.",
-      "created": "2026-12-29",
-      "status": "pending",
-      "source_blend": "3D a valider/_sources/cafe_table_stools_v1/cafe_table_stools_v1.blend",
-      "source_glb": "3D a valider/_sources/cafe_table_stools_v1/cafe_table_stools_v1.glb",
-      "preview": "3D a valider/cafe_table_stools_v1_preview.jpg",
-      "views_sheet": "3D a valider/cafe_table_stools_v1_views.jpg",
-      "formats": [
-        "blend",
-        "glb"
-      ],
-      "dimensions_m": {
-        "width": 1.34,
-        "depth": 0.92,
-        "height": 0.74
-      },
-      "tris": 540,
-      "verts": 288,
-      "materials": [
-        "ENV_CAFE_TOP",
-        "ENV_IRON_GREEN",
-        "ENV_CAFE_STOOL"
-      ],
-      "preview_render": {
-        "engine": "Cycles CPU + OIDN (36 spp, 960x960, AgX Punchy)",
-        "backdrop": "neutral grey studio gradient (composited)"
-      },
-      "views": [
-        "front",
-        "side",
-        "back",
-        "34"
-      ]
-    },
-    "cafe_planter_box_v1": {
-      "name": "cafe_planter_box_v1",
-      "category": "11_environmental_props",
-      "description": "Terrace planter: dark box with two clipped box-shrub balls.",
-      "builder": "v4_env.make_street_furniture() -> TERRACE_PLANTER_0, TERRACE_SHRUB_0, TERRACE_SHRUB_0_B",
-      "notes": "Box 0.64 x 0.64 x 0.56 m, shrub balls to 0.88 m.",
-      "created": "2026-12-29",
-      "status": "pending",
-      "source_blend": "3D a valider/_sources/cafe_planter_box_v1/cafe_planter_box_v1.blend",
-      "source_glb": "3D a valider/_sources/cafe_planter_box_v1/cafe_planter_box_v1.glb",
-      "preview": "3D a valider/cafe_planter_box_v1_preview.jpg",
-      "views_sheet": null,
-      "formats": [
-        "blend",
-        "glb"
-      ],
-      "dimensions_m": {
-        "width": 0.67,
-        "depth": 0.68,
-        "height": 1.37
-      },
-      "tris": 756,
-      "verts": 384,
-      "materials": [
-        "ENV_PLANTER",
-        "ENV_SHRUB"
-      ],
-      "preview_render": {
-        "engine": "Cycles CPU + OIDN (36 spp, 960x960, AgX Punchy)",
-        "backdrop": "neutral grey studio gradient (composited)"
-      }
-    },
-    "traffic_light_v1": {
-      "name": "traffic_light_v1",
-      "category": "04_street_objects",
-      "description": "Junction traffic light: iron pole, three-lamp head with dark red/amber/green lenses (unlit).",
-      "builder": "v4_env.make_street_furniture() -> TL_POLE_-1, TL_BOX_-1, TL_L-1_0..2",
-      "notes": "3.8 m tall; lenses are separate materials (ENV_TL_0..2) for switching colours per episode.",
-      "created": "2026-12-29",
-      "status": "pending",
-      "source_blend": "3D a valider/_sources/traffic_light_v1/traffic_light_v1.blend",
-      "source_glb": "3D a valider/_sources/traffic_light_v1/traffic_light_v1.glb",
-      "preview": "3D a valider/traffic_light_v1_preview.jpg",
-      "views_sheet": null,
-      "formats": [
-        "blend",
-        "glb"
-      ],
-      "dimensions_m": {
-        "width": 0.3,
-        "depth": 0.25,
-        "height": 3.68
-      },
-      "tris": 648,
-      "verts": 334,
-      "materials": [
-        "ENV_IRON",
-        "ENV_TL_0",
-        "ENV_TL_1",
-        "ENV_TL_2"
-      ],
-      "preview_render": {
-        "engine": "Cycles CPU + OIDN (36 spp, 960x960, AgX Punchy)",
-        "backdrop": "neutral grey studio gradient (composited)"
-      }
     }
   }
 }
